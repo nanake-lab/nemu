@@ -21,10 +21,10 @@
     "version": "request-utf8-bytes-v1",
     "capacity": 1000000,
     "proof": {
-      "tokenizer": "公开 tokenizer.json 的 SHA-256 为 c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b。ByteLevel 不补前导空格，普通 BPE 从非空字节符号合并。",
-      "template": "参考模板为普通非思考对话添加 BOS、角色、轮次结束和结束思考标记。",
+      "tokenizer": "公开 tokenizer.json 的 SHA-256 为 c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b。ByteLevel 不补前导空格，普通 BPE 从非空字节符号合并。 https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/tokenizer.json",
+      "template": "参考模板为普通非思考对话添加 BOS、角色、轮次结束和结束思考标记。 https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/encoding/README.md",
       "hosted_bound_proven": false,
-      "limitation": "公开模板不能证明托管服务额外包装的上限。measure 只返回请求体字节数。capacity 按官方 1M 取十进制保守值。"
+      "limitation": "公开模板不能证明托管服务额外包装的上限。measure 只返回请求体字节数。capacity 按官方 1M 取十进制保守值。 https://api-docs.deepseek.com/quick_start/pricing/"
     }
   },
   "sources": [
@@ -50,6 +50,10 @@
     },
     {
       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/encoding/README.md",
+      "accessed": "2026-11-30"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/guides/safety/",
       "accessed": "2026-11-30"
     }
   ]
