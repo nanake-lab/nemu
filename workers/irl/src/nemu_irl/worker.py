@@ -127,7 +127,7 @@ def _bind_sources(parsed: dict[str, Json], text: str, source: RecordVersion) -> 
 def parse_output(output: bytes, text: str, source: RecordVersion,
                  limits: Limits) -> tuple[dict[str, Json], NodeSources]:
     """Validate one complete wire output and locate its excerpts in the borrowed text."""
-    obj: object = json.loads(output, object_pairs_hook=_unique,
+    obj: object = json.loads(output.decode("utf-8"), object_pairs_hook=_unique,
                              parse_float=_finite_number, parse_constant=_finite_number)
     pending = [(obj, 0)]
     while pending:

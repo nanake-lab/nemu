@@ -27,7 +27,7 @@
 - **两条管道上，worker 都是客户端。** 管道由宿主建，宿主把它们的名字作为命令行参数传进来（`--core-pipe`、`--bridge-pipe`）。启动凭据和预算经 stdin 传入：先是每条链路一个 `IrlPipeAuth`，然后是一个 `IrlPipeBudget`，都按 gateway 同款的 u32 小端长度前缀加 Protobuf 编码（`core/crates/gateway/src/framing.rs`）。凭据不出现在命令行参数、环境变量和日志里。
 - **委派用的服务商字段从参数文件读。** `provider`、`requested_model`、`parameters`、`disclosure` 从命令行参数 `--profile <路径>` 指向的 IRL 参数文件读取。`parameters` 和 `disclosure` 的 `ObjectRef` 用 `nemu.storage.raw-bytes-v1` 类型，按文件原始字节算 SHA-256 和长度，规则同 `core-types/src/irl_pipe.rs` 的 `verify_raw`。真实的参数文件由 2/2 建；本卡测试用夹具文件。
 
-## 要做的
+## 要做的（含 12-01 用户决定）
 
 1. **读懂边界。** 读 ADR 0048、ADR 0051、`core/contracts/irl_pipe.proto`，`core-types` 的 `irl_pipe.rs`、`irl_pipe/provenance.rs`、`tests/irl_pipe.rs`、`tests/semantic_evidence/irl_adoption.rs`，以及 `core/contracts/fixture_irl.py`、`semantic-core/src/irl.rs`、`irl_graph.rs`、`irl_tests.rs`。worker 发出的每一帧、每一个对象，形状都照这些测试和夹具里的正例写，不自创字段。
 2. **入口。** 新增 `python -m nemu_irl`，参数为 `--core-pipe`、`--bridge-pipe`、`--profile`。
@@ -45,23 +45,24 @@
 5. **从模型输出到候选。**
    - 重构 `worker.py`：把「组提示词并消费本地流」（仅本地路径用）和「解析模型输出、按原文定位」（两条路径共用）拆开。原有测试保留并继续通过。
    - 远端路径解析 bridge 交来的输出文本：wire schema 校验、P5-50 的原文定位、JSON 深度和条目上限照旧。
-   - **正式映射：** 把 wire 候选映射为 `SemanticGraphV2`，并组 `SemanticCandidateV2`（`candidate_graph`、`producer`、`producer_version`、`actual_output`、`binding`）。
+   - **正式映射：** 把 wire 候选映射为 SemanticGraphV2。映射为确定的纯函数，规则写进 README，供核心逐字节重算。
      - 谓词、角色、值、模态和时间，只按借来的注册表和 `ClaimV2` 等正式操作数解析；注册表里没有的概念，只能提出治理申请（`ConceptProposalV2`），或者留作未解析。
      - 注册表为空，或者没有一项能解析时，交回合法的空图。空图是正常结果，不是错误。
-   - 按 `provenance.rs` 和测试夹具的正例组 `IrlProducer`，其中 `remote` 一项为 `IrlRemoteAttempt`，再组 `IrlCandidateReturn`，以 `IRL_CANDIDATE` 交回核心。核心会把这条记录和宿主独立观察到的记录逐字节比较，所以每个字段都只能来自 bridge 实际交来的东西。
-6. **失败。** 远端失败、解析失败、全部片段无法定位、预算超限，各自按 ADR 0051 的结局交回。原始输出照样保留进 `actual_output`。原始异常文本不进日志。
+   - 成功时以 IRL_CANDIDATE 交回：output 原样转回 bridge 给的模型文字，graph 为所算图的 ObjectRef。宿主按调用保管 bridge 的实际 IrlProducer。后续核心组装 IrlCandidateReturn，调用 receive_candidate，再用私有 binding 组 SemanticCandidateV2。核心从留存模型文字重算图，按字节比对。
+6. **失败。** 其他结局按桥上实况返回；解析失败只回 IRL_FAILURE 和原因。宿主保管实际输出，核心按调用取用。原始异常文本不进日志。
 7. **README。** 改写 `workers/irl/README.md`：说明生产入口、两条链路、启动参数和 stdin 帧，以及哪些属于 2/2 和 P5-19。
 
 ## 验收
 
 - **Python 端假宿主测试。** 测试里用 Python 写两个假对端：假核心和假 bridge。用真实的 Windows 命名管道和真实的 worker 子进程跑下面的用例；Ubuntu 上没有命名管道，这组测试跳过，并且注明原因。
-  - 正常：派发 → 三次取件 → 委派 → 输出 → 候选。核心收到的 `IrlCandidateReturn` 能被生成的运行时解码；`producer.delegation.inputs` 正好是 payload 和 facts；`producer.output` 等于 bridge 交来的输出对象。
+  - 正常：派发 → 三次取件 → 委派 → 输出 → 候选。核心收到的 IRL_CANDIDATE 帧能被生成的运行时解码；委派只带 payload 与 facts；output 与 bridge 给出的材料一致；graph 引用等于共享向量的期望。
   - 注册表为空：交回合法空图。
   - 截断、未发送、结果未知、服务故障：每种都对应正确的结局帧，并且没有生成候选。
   - 取消：委派前取消，以及委派后取消且 bridge 随后晚到成功。两种情况下核心都只收到已生效的取消。
   - 帧超预算、会话标识不符、凭据错误、方向错误：都被拒绝，没有任何材料外发。
   - 材料的摘要或长度被改动：拒绝。
 - 原有 `workers/irl/tests` 全部通过。`uv run ruff check .`、`uv run mypy --strict src tests`、`uv run pytest` 通过，`uv build` 通过。
+- `workers/irl/tests/vectors/irl-map/` 保存模型文字、源字段、注册表与期望图规范字节和摘要，覆盖空注册表、重复片段、无法定位及多字节字符。2/2 用同组向量对照 Rust。
 - 跨语言联测（Rust 核心 ↔ Python worker ↔ Rust bridge）不在本卡，在 2/2。
 
 ## 交付
