@@ -25,8 +25,8 @@ def graph_ref(graph: SemanticGraphV2, limits: Limits) -> ObjectRef:
 
 
 def map_output(output: bytes, text: str, source: RecordVersion, registry: ConceptRegistry,
-               registry_ref: ObjectRef, limits: Limits, *, producer: ObjectRef | None = None,
-               validity: ObjectRef | None = None) -> SemanticGraphV2:
+               registry_ref: ObjectRef, limits: Limits, *, irl_resource: ObjectRef,
+               irl_grant: ObjectRef) -> SemanticGraphV2:
     wire, locations = parse_output(output, text, source, limits)
     nodes = cast(list[dict[str, Json]], wire["nodes"])
     if not nodes:
@@ -36,15 +36,13 @@ def map_output(output: bytes, text: str, source: RecordVersion, registry: Concep
     targets: dict[str, tuple[SemanticNodeKind, ConceptRef | None]] = {}
 
     def metadata(node: dict[str, Json]) -> SourceMetadataV2:
-        if producer is None or validity is None:
-            raise ValueError("missing_source_provenance")
         location = cast(SourceLocation, locations[str(node["id"])])
         epistemic = str(node["epistemicType"]).upper()
         return SourceMetadataV2(
             1, Derivation[str(node["derivation"]).upper()],
             EpistemicType["EPISTEMIC_UNKNOWN" if epistemic == "UNKNOWN" else epistemic],
             ResolutionState.EXISTING, str(node["representationVersion"]), [location],
-            [source], [], producer, validity, None, None)
+            [source], [], irl_resource, irl_grant, None, None)
 
     for node in nodes:
         key = str(node["id"])

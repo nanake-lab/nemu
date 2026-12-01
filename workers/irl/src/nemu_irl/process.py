@@ -39,9 +39,11 @@ def frame(call: IrlCall, op: Op) -> IrlPipeFrame:
 
 class Session:
     def __init__(self, core: BinaryIO, bridge: BinaryIO, auth: tuple[IrlPipeAuth, IrlPipeAuth],
-                 budget: IrlPipeBudget, profile: Profile) -> None:
+                 budget: IrlPipeBudget, profile: Profile, irl_resource: ObjectRef, irl_grant: ObjectRef) -> None:
         self.core, self.bridge = core, bridge
         self.core_id, self.bridge_id = (item.session_id for item in auth)
+        self.irl_resource = irl_resource
+        self.irl_grant = irl_grant
         self.profile = profile
         self.budget = budget
         self.limits = replace(BOOT, max_bytes=budget.frame_bytes)
@@ -124,7 +126,8 @@ class Session:
             try:
                 graph = map_output(output.data, cast(UserText | UserUtterance, objects[0]).text,
                                    dispatch.target, registry,
-                                   dispatch.registry.object, self.limits)
+                                   dispatch.registry.object, self.limits, irl_resource=self.irl_resource,
+                                   irl_grant=self.irl_grant)
                 reply = replace(frame(call, Op.IRL_CANDIDATE), graph=graph_ref(graph, self.limits),
                                 output=output)
             except Exception:

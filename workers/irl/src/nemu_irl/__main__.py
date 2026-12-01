@@ -6,7 +6,7 @@ import sys
 from dataclasses import replace
 from pathlib import Path
 
-from echo.types import IrlPipeAuth, IrlPipeBudget, IrlPipeLink
+from echo.types import IrlPipeAuth, IrlPipeBudget, IrlPipeLink, ObjectRef
 
 from .process import Profile, Session
 from .transport import BOOT, ProtocolError, authenticate, local_pipe, read, require
@@ -25,8 +25,11 @@ def main() -> int:
         budget = read(sys.stdin.buffer, IrlPipeBudget, BOOT)
         require(core_auth.link == IrlPipeLink.IRL_CORE_WORKER and
                 bridge_auth.link == IrlPipeLink.IRL_WORKER_BRIDGE, "auth_link")
+        irl_resource = read(sys.stdin.buffer, ObjectRef, BOOT)
+        irl_grant = read(sys.stdin.buffer, ObjectRef, BOOT)
         code = "profile"
         profile = Profile.load(args.profile)
+        require(irl_grant == profile.disclosure, "irl_grant")
         left, right = local_pipe(args.core_pipe), local_pipe(args.bridge_pipe)
         require(left.casefold() != right.casefold(), "pipe_name")
         limits = replace(BOOT, max_bytes=budget.frame_bytes)
@@ -35,7 +38,7 @@ def main() -> int:
             authenticate(core, core_auth, limits)
             authenticate(bridge, bridge_auth, limits)
             code = "protocol"
-            Session(core, bridge, (core_auth, bridge_auth), budget, profile).run()
+            Session(core, bridge, (core_auth, bridge_auth), budget, profile, irl_resource, irl_grant).run()
     except ProtocolError as exc:
         code = str(exc)
     except Exception:

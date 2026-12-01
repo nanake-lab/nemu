@@ -55,15 +55,16 @@ def material(obj: object) -> IrlMaterial:
 
 
 @pytest.mark.parametrize("case", [
-    "serial", "empty", "unknown", "duplicate", "missing", "multibyte", "malformed", "truncated", "not_sent",
+    "serial", "empty", "unknown", "duplicate", "missing", "multibyte", "reported-claim", "malformed", "truncated", "not_sent",
     "sent_unknown", "failure", "cancel_before", "cancel_after", "oversize", "session",
     "request", "auth", "direction", "length", "digest", "object_budget", "output_budget",
 ])
 def test_worker_with_windows_peers(case: str, tmp_path: Path) -> None:
     if sys.platform != "win32":
         pytest.skip("requires real Windows named pipes")
-    vector = json.loads((VECTORS / ((case if case in {"empty", "unknown", "duplicate", "missing", "multibyte"}
-                                     else "empty") + ".json")).read_text("utf-8"))
+    shared_cases = {"empty", "unknown", "duplicate", "missing", "multibyte", "reported-claim"}
+    name = case if case in shared_cases else "empty"
+    vector = json.loads((VECTORS / f"{name}.json").read_text("utf-8"))
     text, registry = vector["text"], dto(ConceptRegistry, vector["registry"])
     materials = [material(UserText(1, text)),
                  material(FactProjection(1, "prefix", "v1", QueryStatus.OK, [], "v1", False)),
@@ -76,7 +77,7 @@ def test_worker_with_windows_peers(case: str, tmp_path: Path) -> None:
     loans = [IrlBorrow(1, str(i), m.object) for i, m in enumerate(materials)]
     target = replace(dto(RecordVersion, vector["source"]), content=loans[0].object)
     dispatch = IrlDispatch(1, target, *loans)
-    params, disclosure = b'{"temperature":0}\n', b'fixture authorization\n'
+    params, disclosure = b'{"temperature":0}\n', b'{"purpose":"fixture-irl"}\n'
     (tmp_path / "params").write_bytes(params)
     (tmp_path / "permit").write_bytes(disclosure)
     profile = tmp_path / "profile.json"
@@ -104,7 +105,9 @@ def test_worker_with_windows_peers(case: str, tmp_path: Path) -> None:
         timer.start()
         stack.callback(timer.cancel)
         assert proc.stdin and proc.stderr
-        for message in (*auth, budget):
+        resource = dto(ObjectRef, vector["irl_resource"])
+        grant = dto(ObjectRef, vector["irl_grant"])
+        for message in (*auth, budget, resource, grant):
             write(cast(BinaryIO, proc.stdin), message, BOOT)
         proc.stdin.close()
         import msvcrt
@@ -181,7 +184,7 @@ def test_worker_with_windows_peers(case: str, tmp_path: Path) -> None:
         result = read(core, IrlPipeFrame, BOOT)
         if case in outcomes:
             assert result == replace(outcomes[case], call=call)
-        elif case in {"malformed", "missing", "duplicate", "multibyte"}:
+        elif case in {"malformed", "missing", "duplicate"}:
             assert result == replace(frame(call, Op.IRL_FAILURE), reason=reason)
         else:
             expected_graph = dto(ObjectRef, vector["expected"]["graph"])
@@ -198,7 +201,10 @@ def test_worker_with_windows_peers(case: str, tmp_path: Path) -> None:
             assert read(core, IrlPipeFrame, BOOT) == replace(result, call=second)
 
 
-@pytest.mark.parametrize("case", ["invalid_budget", "missing_profile", "wrong_link"])
+@pytest.mark.parametrize("case", [
+    "invalid_budget", "missing_profile", "wrong_link", "missing_resource", "invalid_resource",
+    "missing_grant", "invalid_grant", "mismatched_grant",
+])
 def test_startup_fails_before_opening_any_pipe(case: str, tmp_path: Path) -> None:
     import io
 
@@ -214,8 +220,20 @@ def test_startup_fails_before_opening_any_pipe(case: str, tmp_path: Path) -> Non
         # A valid protobuf with an absent required frame_bytes.
         data = data.replace(bytes.fromhex("18808004"), b"")
     source.write(struct.pack("<I", len(data)) + data)
+    resource = raw_ref(b"synthetic interpreter")
+    grant = raw_ref(b"synthetic grant")
+    profile = tmp_path / "profile.json"
+    if case == "mismatched_grant":
+        (tmp_path / "disclosure").write_bytes(b"another grant")
+        profile.write_text(json.dumps(dict(provider="fixture", requested_model="fixture",
+                                           parameters="disclosure", disclosure="disclosure")), "utf-8")
+    if case != "missing_resource":
+        write(source, budget if case == "invalid_resource" else resource, BOOT)
+        if case != "missing_grant":
+            write(source, budget if case == "invalid_grant" else grant, BOOT)
     result = subprocess.run([sys.executable, "-m", "nemu_irl", "--core-pipe", "unused-core",
-                             "--bridge-pipe", "unused-bridge", "--profile", str(tmp_path / "missing")],
+                             "--bridge-pipe", "unused-bridge", "--profile", str(profile)],
                             input=source.getvalue(), capture_output=True, timeout=10)
-    expected = {"invalid_budget": b"startup", "missing_profile": b"profile", "wrong_link": b"auth_link"}
-    assert result.returncode != 0 and result.stderr.strip() == expected[case]
+    expected = {"invalid_budget": b"startup", "missing_profile": b"profile", "wrong_link": b"auth_link",
+                "mismatched_grant": b"irl_grant"}
+    assert result.returncode != 0 and result.stderr.strip() == expected.get(case, b"startup")
