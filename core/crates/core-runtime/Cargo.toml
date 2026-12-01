@@ -5,6 +5,9 @@ edition.workspace = true
 publish.workspace = true
 
 [dependencies]
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = { version = "=1.0.154", features = ["float_roundtrip"] }
+sha2 = "=0.11.1"
 gateway.workspace = true
 core-store.workspace = true
 core-kernel.workspace = true
@@ -18,5 +21,4 @@ fact-view.workspace = true
 
 [target.'cfg(windows)'.dev-dependencies]
 rusqlite = { version = "=0.40.2", default-features = false, features = ["bundled"] }
-sha2 = "=0.11.1"
 tokio = { version = "=1.54.1", features = ["macros", "rt", "time", "sync"] }
