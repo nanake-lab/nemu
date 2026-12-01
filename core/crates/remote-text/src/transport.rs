@@ -35,7 +35,9 @@ impl Cancellation {
 }
 
 pub fn send(profile: &Profile, body: Arc<[u8]>, cancel: &Cancellation) -> Attempt {
+    let bound = profile.input_bound(&body);
     let mut result = dispatch(profile, body, cancel);
+    crate::meter::check(&mut result, bound);
     result.end_ns = crate::receipt::now();
     tracing::info!(status=?result.status,reason=result.reason,sent_bytes=result.sent.as_ref().map(|x|x.bytes.len()),
         received_bytes=result.response.as_ref().map(|x|x.bytes.len()),
@@ -44,7 +46,13 @@ pub fn send(profile: &Profile, body: Arc<[u8]>, cancel: &Cancellation) -> Attemp
 }
 
 fn dispatch(profile: &Profile, body: Arc<[u8]>, cancel: &Cancellation) -> Attempt {
-    let progress = Arc::new(Mutex::new(Progress::default()));
+    let progress = Arc::new(Mutex::new(Progress {
+        meter_version: profile.meter_version.clone(),
+        ..Default::default()
+    }));
+    if crate::meter::disabled(profile.meter_version()) {
+        return progress.lock().unwrap().finish(NOT_SENT, "meter_disabled");
+    }
     if !profile.production_send_enabled && !profile.loopback {
         return progress.lock().unwrap().finish(NOT_SENT, "meter_unproven");
     }
@@ -133,6 +141,7 @@ fn io_failure(progress: &Shared) -> Attempt {
 struct Request {
     model: String,
     stream: bool,
+    max_tokens: Option<u64>,
     #[serde(flatten)]
     rest: serde_json::Map<String, Value>,
 }
@@ -149,6 +158,13 @@ fn validate(body: &[u8], profile: &Profile) -> Result<(), &'static str> {
     }
     if req.stream {
         return Err("stream_unsupported");
+    }
+    // The hosted D5 decision needs an explicit output reserve before writing any bytes.
+    if !profile.loopback {
+        let max_tokens = req.max_tokens.ok_or("missing_output_reserve")?;
+        if !profile.fits(body, max_tokens) {
+            return Err("capacity_exceeded");
+        }
     }
     Ok(())
 }
@@ -181,6 +197,9 @@ fn exchange(
     let mut authorization =
         ureq::http::HeaderValue::from_str(&format!("Bearer {key}")).expect("validated ASCII");
     authorization.set_sensitive(true);
+    if crate::meter::disabled(profile.meter_version()) {
+        return p.lock().unwrap().finish(NOT_SENT, "meter_disabled");
+    }
     let response = agent
         .post(profile.endpoint.clone())
         .header("Content-Type", "application/json")
@@ -227,6 +246,12 @@ fn exchange(
     let parsed = serde_json::from_slice::<Reply>(raw);
     if !status.is_success() {
         result.reason = "http_status";
+    }
+    if parsed.is_err() {
+        // A malformed choice does not invalidate an independently reported input count.
+        if let Ok(envelope) = serde_json::from_slice::<UsageEnvelope>(raw) {
+            result.usage = envelope.usage.map(|u| u.get().as_bytes().to_vec());
+        }
     }
     if let Ok(reply) = parsed {
         result.model = reply.model;
@@ -280,6 +305,10 @@ struct Reply {
     model: Option<String>,
     system_fingerprint: Option<String>,
     choices: Option<Vec<Choice>>,
+    usage: Option<Box<RawValue>>,
+}
+#[derive(Deserialize)]
+struct UsageEnvelope {
     usage: Option<Box<RawValue>>,
 }
 #[derive(Deserialize)]

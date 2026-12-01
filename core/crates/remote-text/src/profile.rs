@@ -2,7 +2,7 @@ use crate::{METER_VERSION, measure, output_reserve};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
-use std::{net::IpAddr, time::Duration};
+use std::{net::IpAddr, sync::Arc, time::Duration};
 use ureq::http::Uri;
 
 #[derive(Deserialize)]
@@ -37,6 +37,63 @@ struct Meter {
     version: String,
     capacity: u64,
     proof: Proof,
+    server_overhead_tokens: Option<u64>,
+    server_overhead_basis: Option<String>,
+    calibration: Option<Calibration>,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Calibration {
+    groups: Vec<Group>,
+    margin_tokens: u64,
+    margin_reason: String,
+    evidence_path: String,
+    evidence_commit: String,
+    evidence_sha256: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Group {
+    users: u64,
+    system: bool,
+    count: u64,
+    max_extra: i64,
+}
+impl Meter {
+    fn valid(&self, production: bool) -> bool {
+        if self.version == METER_VERSION {
+            return !production
+                && self.server_overhead_tokens.is_none()
+                && self.server_overhead_basis.is_none()
+                && self.calibration.is_none();
+        }
+        let Some(c) = &self.calibration else {
+            return false;
+        };
+        let max = c.groups.iter().map(|g| g.max_extra).max();
+        !self.version.trim().is_empty()
+            && self.server_overhead_basis.as_deref() == Some("measured")
+            && max.is_some_and(|m| {
+                self.server_overhead_tokens
+                    .is_some_and(|n| i128::from(n) == i128::from(m) + i128::from(c.margin_tokens))
+            })
+            && c.margin_tokens > 0
+            && !c.margin_reason.trim().is_empty()
+            && [1, 2, 4].into_iter().all(|n| {
+                [false, true].into_iter().all(|s| {
+                    c.groups
+                        .iter()
+                        .any(|g| g.users == n && g.system == s && g.count >= 5)
+                })
+            })
+            && !c.evidence_path.is_empty()
+            && [
+                (c.evidence_commit.as_str(), 40),
+                (c.evidence_sha256.as_str(), 64),
+            ]
+            .iter()
+            .all(|(s, len)| s.len() == *len && s.bytes().all(|b| b.is_ascii_hexdigit()))
+    }
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -65,6 +122,8 @@ pub struct Profile {
     pub(crate) idle: Duration,
     pub(crate) max_response_bytes: usize,
     capacity: u64,
+    pub(crate) meter_version: Arc<str>,
+    server_overhead_tokens: u64,
 }
 
 impl Profile {
@@ -97,14 +156,13 @@ impl Profile {
             || d.requested_model.is_empty()
             || d.fixed_parameters != json!({"stream":false})
             || !valid_env
-            || d.production_send_enabled
             || d.timeouts.connect_ms == 0
             || d.timeouts.idle_ms == 0
             || d.timeouts.connect_reason.is_empty()
             || d.timeouts.idle_reason.is_empty()
             || d.max_response_bytes == 0
             || d.max_response_bytes_reason.is_empty()
-            || d.meter.version != METER_VERSION
+            || !d.meter.valid(d.production_send_enabled)
             || d.meter.capacity == 0
             || d.meter.proof.hosted_bound_proven
             || d.meter.proof.tokenizer.is_empty()
@@ -127,6 +185,8 @@ impl Profile {
             idle: Duration::from_millis(d.timeouts.idle_ms),
             max_response_bytes: d.max_response_bytes,
             capacity: d.meter.capacity,
+            meter_version: d.meter.version.into(),
+            server_overhead_tokens: d.meter.server_overhead_tokens.unwrap_or(0),
         })
     }
 
@@ -136,10 +196,15 @@ impl Profile {
     pub fn capacity(&self) -> u64 {
         self.capacity
     }
-    /// Local arithmetic only. This predicate cannot authorize hosted sends.
+    pub fn meter_version(&self) -> &str {
+        &self.meter_version
+    }
+    pub(crate) fn input_bound(&self, request: &[u8]) -> u128 {
+        measure(request) as u128 + u128::from(self.server_overhead_tokens)
+    }
+    /// D5: request bytes, measured server overhead and the caller's output reserve.
     pub fn fits(&self, request: &[u8], max_tokens: u64) -> bool {
-        self.capacity
-            .checked_sub(output_reserve(max_tokens))
-            .is_some_and(|room| measure(request) as u64 <= room)
+        self.input_bound(request) + u128::from(output_reserve(max_tokens))
+            <= u128::from(self.capacity)
     }
 }
