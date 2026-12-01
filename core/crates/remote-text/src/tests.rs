@@ -17,11 +17,19 @@ fn digest(bytes: &[u8]) -> [u8; 32] {
     Sha256::digest(bytes).into()
 }
 fn profile(endpoint: String, idle_ms: u64) -> Profile {
+    configured_profile(endpoint, idle_ms, |_| {})
+}
+fn configured_profile(
+    endpoint: String,
+    idle_ms: u64,
+    configure: impl FnOnce(&mut Value),
+) -> Profile {
     let mut doc: Value = serde_json::from_slice(PROFILE).unwrap();
     doc["endpoint"] = json!(endpoint);
     // Cargo supplies this known non-secret value in each test process.
     doc["key_env"] = json!("CARGO_PKG_NAME");
     doc["timeouts"]["idle_ms"] = json!(idle_ms);
+    configure(&mut doc);
     let bytes = serde_json::to_vec(&doc).unwrap();
     Profile::parse(&bytes, digest(&bytes)).unwrap()
 }
@@ -79,14 +87,22 @@ fn headers(s: &mut TcpStream, status: u16, len: usize) {
     write!(s, "HTTP/1.1 {status} Test\r\nContent-Length: {len}\r\n\r\n").unwrap();
 }
 fn run(idle_ms: u64, server: impl FnOnce(TcpStream) + Send + 'static) -> Attempt {
+    run_with(BODY, idle_ms, |_| {}, server)
+}
+fn run_with(
+    body: &'static [u8],
+    idle_ms: u64,
+    configure: impl FnOnce(&mut Value),
+    server: impl FnOnce(TcpStream) + Send + 'static,
+) -> Attempt {
     let l = listener();
-    let p = profile(endpoint(&l), idle_ms);
+    let p = configured_profile(endpoint(&l), idle_ms, configure);
     let thread = thread::spawn(move || {
         let socket = l.accept().unwrap().0;
-        assert_eq!(request(&socket), BODY);
+        assert_eq!(request(&socket), body);
         server(socket);
     });
-    let attempt = send(&p, BODY.into(), &Cancellation::default());
+    let attempt = send(&p, body.into(), &Cancellation::default());
     // A preflight regression must fail here, without waiting for accept().
     assert!(attempt.sent.is_some(), "{attempt:?}");
     thread.join().unwrap();
@@ -337,4 +353,63 @@ fn redirect_cannot_forward_a_loopback_request() {
         destination.accept().unwrap_err().kind(),
         std::io::ErrorKind::WouldBlock
     );
+}
+
+#[test]
+fn caller_can_enable_or_omit_thinking_on_a_compatible_provider() {
+    for body in [
+        br#"{"model":"deepseek-flash","stream":false,"thinking":{"type":"enabled"}}"#.as_slice(),
+        br#"{"model":"deepseek-flash","stream":false}"#,
+    ] {
+        let r = run_with(
+            body,
+            2000,
+            |doc| doc["provider"] = json!("compatible"),
+            |mut s| {
+                headers(&mut s, 200, REPLY.len());
+                s.write_all(REPLY).unwrap();
+            },
+        );
+        assert_eq!(r.status, REMOTE_ATTEMPT_COMPLETED);
+        assert_eq!(r.sent.unwrap().bytes.as_slice(), body);
+    }
+}
+
+#[test]
+fn response_limit_accepts_exact_fit_and_closes_unfinished_chunked_response_on_overflow() {
+    for overflow in [false, true] {
+        let r = run_with(
+            BODY,
+            2000,
+            |doc| doc["max_response_bytes"] = json!(REPLY.len()),
+            move |mut s| {
+                write!(
+                    s,
+                    "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n{:x}\r\n",
+                    REPLY.len()
+                )
+                .unwrap();
+                s.write_all(REPLY).unwrap();
+                if overflow {
+                    s.write_all(b"\r\n1\r\nx\r\n").unwrap();
+                    // No terminal chunk: the client must close without waiting for EOF or idle timeout.
+                    s.set_read_timeout(Some(Duration::from_secs(1))).unwrap();
+                    assert_eq!(s.read(&mut [0]).unwrap(), 0);
+                } else {
+                    s.write_all(b"\r\n0\r\n\r\n").unwrap();
+                }
+            },
+        );
+        let raw = r.response.unwrap();
+        assert_eq!(raw.bytes.as_slice(), REPLY);
+        assert_eq!(raw.sha256, digest(REPLY));
+        assert_eq!(raw.complete, !overflow);
+        if overflow {
+            assert_eq!(r.status, REMOTE_ATTEMPT_SERVICE_FAULT);
+            assert_eq!(r.reason, "response_too_large");
+            assert!(r.model.is_none() && r.finish_reason.is_none() && r.usage.is_none());
+        } else {
+            assert_eq!(r.status, REMOTE_ATTEMPT_COMPLETED);
+        }
+    }
 }

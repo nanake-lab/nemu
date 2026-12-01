@@ -4,9 +4,6 @@
   "endpoint": "https://api.deepseek.com/chat/completions",
   "requested_model": "deepseek-flash",
   "fixed_parameters": {
-    "thinking": {
-      "type": "disabled"
-    },
     "stream": false
   },
   "key_env": "DEEPSEEK_API_KEY",
@@ -17,6 +14,8 @@
     "idle_ms": 660000,
     "idle_reason": "官方说明排队期间可持续收到空行，未开始推理满 10 分钟会断开。工程默认仅在连续 11 分钟未收到字节时判为断线，给服务端关闭留一分钟余量。"
   },
+  "max_response_bytes": 16777216,
+  "max_response_bytes_reason": "每次调用最多保留 16 MiB 的 HTTP 实体，为非流式正文、思考内容、JSON 转义和元数据留出空间，同时限制持续来包的内存占用。",
   "meter": {
     "version": "request-utf8-bytes-v1",
     "capacity": 1000000,

@@ -16,6 +16,8 @@ struct Document {
     key_env: String,
     production_send_enabled: bool,
     timeouts: Timeouts,
+    max_response_bytes: usize,
+    max_response_bytes_reason: String,
     meter: Meter,
     sources: Vec<Source>,
 }
@@ -61,6 +63,7 @@ pub struct Profile {
     pub(crate) loopback: bool,
     pub(crate) connect: Duration,
     pub(crate) idle: Duration,
+    pub(crate) max_response_bytes: usize,
     capacity: u64,
 }
 
@@ -90,15 +93,17 @@ impl Profile {
                 b == b'_' || b.is_ascii_alphabetic() || (i > 0 && b.is_ascii_digit())
             });
         if d.version != 1
-            || d.provider != "deepseek"
+            || d.provider.is_empty()
             || d.requested_model.is_empty()
-            || d.fixed_parameters != json!({"thinking":{"type":"disabled"},"stream":false})
+            || d.fixed_parameters != json!({"stream":false})
             || !valid_env
             || d.production_send_enabled
             || d.timeouts.connect_ms == 0
             || d.timeouts.idle_ms == 0
             || d.timeouts.connect_reason.is_empty()
             || d.timeouts.idle_reason.is_empty()
+            || d.max_response_bytes == 0
+            || d.max_response_bytes_reason.is_empty()
             || d.meter.version != METER_VERSION
             || d.meter.capacity == 0
             || d.meter.proof.hosted_bound_proven
@@ -120,6 +125,7 @@ impl Profile {
             loopback,
             connect: Duration::from_millis(d.timeouts.connect_ms),
             idle: Duration::from_millis(d.timeouts.idle_ms),
+            max_response_bytes: d.max_response_bytes,
             capacity: d.meter.capacity,
         })
     }

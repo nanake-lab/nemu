@@ -133,7 +133,6 @@ fn io_failure(progress: &Shared) -> Attempt {
 struct Request {
     model: String,
     stream: bool,
-    thinking: Value,
     #[serde(flatten)]
     rest: serde_json::Map<String, Value>,
 }
@@ -150,9 +149,6 @@ fn validate(body: &[u8], profile: &Profile) -> Result<(), &'static str> {
     }
     if req.stream {
         return Err("stream_unsupported");
-    }
-    if req.thinking != serde_json::json!({"type":"disabled"}) {
-        return Err("thinking_mismatch");
     }
     Ok(())
 }
@@ -213,10 +209,17 @@ fn exchange(
             break;
         }
         let check_start = raw.bytes.len().saturating_sub(key.len() - 1);
-        raw.append(&chunk[..count]);
-        if contains(&raw.bytes[check_start..], key.as_bytes()) {
+        // Scan even the last, over-limit read before handing out its bounded prefix.
+        let window = [&raw.bytes[check_start..], &chunk[..count]].concat();
+        if contains(&window, key.as_bytes()) {
             state.response = None;
             return state.finish(FAULT, "key_in_response");
+        }
+        let retained = count.min(profile.max_response_bytes - raw.bytes.len());
+        raw.append(&chunk[..retained]);
+        if retained < count {
+            agent.shutdown();
+            return state.finish(FAULT, "response_too_large");
         }
     }
     let mut result = p.lock().unwrap().finish(FAULT, "invalid_response");
@@ -247,6 +250,7 @@ fn exchange(
             state.response = None;
             return state.finish(FAULT, "key_in_response");
         }
+        // DeepSeek Chat Completions: https://api-docs.deepseek.com/guides/safety/
         if status.as_u16() == 400
             && reply
                 .error

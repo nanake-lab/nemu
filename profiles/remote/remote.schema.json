@@ -11,6 +11,8 @@
     "key_env",
     "production_send_enabled",
     "timeouts",
+    "max_response_bytes",
+    "max_response_bytes_reason",
     "meter",
     "sources"
   ],
@@ -19,7 +21,8 @@
       "const": 1
     },
     "provider": {
-      "const": "deepseek"
+      "type": "string",
+      "minLength": 1
     },
     "endpoint": {
       "type": "string",
@@ -32,9 +35,6 @@
     },
     "fixed_parameters": {
       "const": {
-        "thinking": {
-          "type": "disabled"
-        },
         "stream": false
       }
     },
@@ -72,6 +72,14 @@
           "minLength": 1
         }
       }
+    },
+    "max_response_bytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_response_bytes_reason": {
+      "type": "string",
+      "minLength": 1
     },
     "meter": {
       "type": "object",
