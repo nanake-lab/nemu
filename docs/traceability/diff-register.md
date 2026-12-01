@@ -843,3 +843,9 @@ V2-184 编号核对：2026-11-18 main `9a35cad2` 与全部 18 个开放 PR 的 d
 | 编号 | 依据 | 提议与状态 |
 | --- | --- | --- |
 | V2-195 | v2.0 §§1、2.4、4、8、9.4；V2-79、V2-117；ADR 0004 §6、0033、0043 §4.1、0045 D1/D2、0047、0048 G05；11-26 用户决定及[11-28 仓库所有者确认](https://github.com/nanake-lab/nemu/pull/276#issuecomment-7234540631) | [ADR 0053](../adr/0053-expression-cards.md) 提议以固定卡片显示选择、单件材料与既有审批，跨窗默认开且可总关。只有绑定原投递的真实人类手势按外源回应入 H；显示和到期各记其可观察事实，失联不明记 UNKNOWN。Nemu 对 QO 要求创建者决定审批、原样载荷、带来源的结果与按游标恢复。**用户已定三项体验。** 首批同时上选择卡和单件展示卡，沿用现有审批卡。三种卡默认静音，独立轻提示音开关默认关闭，用户开启后仅在本次提示实际获准时才可响。她以后可以提起到期，只说已核实的事实，不推断用户看见、没看见或故意忽略。见[报告](../../reports/DESIGN-SURFACE-01/REPORT.md) |
+
+## IRL-CLOUD-01　IRL 图节点的解释资源与授权
+
+| 编号 | 依据 | 提议与状态 |
+| --- | --- | --- |
+| V2-197 | [ADR 0051](../adr/0051-irl-pipe-contract.md)；[来源授权核验](../../core/crates/core-types/tests/semantic_evidence/resolved.rs)；[#279 复核](https://github.com/nanake-lab/nemu/pull/279#issuecomment-7300164996) | IRL 图节点的 `SourceMetadataV2.producer` 取 `binding.environment.irl`，`validity` 取本次生效的 IRL 授权对象。远端使用 `profiles/remote/irl.disclosure.json` 原始字节的 `nemu.storage.raw-bytes-v1` 引用。宿主在启动时依次交给 worker，任一值变化即重新拉起；核心重算使用同一对引用。**待用户确认，随本 PR 合并。** |
