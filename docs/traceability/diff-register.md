@@ -849,3 +849,9 @@ V2-184 编号核对：2026-11-18 main `9a35cad2` 与全部 18 个开放 PR 的 d
 | 编号 | 依据 | 提议与状态 |
 | --- | --- | --- |
 | V2-197 | [ADR 0051](../adr/0051-irl-pipe-contract.md)；[来源授权核验](../../core/crates/core-types/tests/semantic_evidence/resolved.rs)；[#279 复核](https://github.com/nanake-lab/nemu/pull/279#issuecomment-7300164996) | IRL 图节点的 `SourceMetadataV2.producer` 取 `binding.environment.irl`，`validity` 取本次生效的 IRL 授权对象。远端使用 `profiles/remote/irl.disclosure.json` 原始字节的 `nemu.storage.raw-bytes-v1` 引用。宿主在启动时依次交给 worker，任一值变化即重新拉起；核心重算使用同一对引用。**待用户确认，随本 PR 合并。** |
+
+## REMOTE-01　远端文字通道
+
+| 编号 | 依据 | 提议与状态 |
+| --- | --- | --- |
+| V2-196 | 用户 11-30 决定；ADR 0042、ADR 0045 D5、ADR 0046 要求可逐字节重建实发请求；核心与 codex-bridge 之间没有说话管道契约。 | 过渡期模式 B 说话、IRL 远端后端与独处念头由 nemu-core 进程内的 `remote-text` 发出。codex-bridge 继续负责 Codex 模式 C 起草和助手。这调整了 ARCHITECTURE §4 进程表中 codex-bridge 的职责。待用户确认，随本 PR 合并。 |
