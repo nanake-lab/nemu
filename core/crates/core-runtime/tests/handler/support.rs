@@ -1,5 +1,5 @@
 use crate::common::*;
-use core_runtime::{binding::digest, handler::EventInputs, stages::Snapshot, store};
+use core_runtime::{binding::digest, handler::EventInputs, rehearsal_start, store};
 use core_store::{CommitCapability, Rehearsal, Store, StoreConfig, TemporaryRoot};
 use core_types::{generated::*, scalar::DecimalU64};
 use std::time::Duration;
@@ -24,26 +24,7 @@ pub fn initial(temp: &TemporaryRoot) -> (Store<Rehearsal>, CommitCapability<Rehe
     let mut writer =
         Store::<Rehearsal>::create_temporary(temp, "handler", header, "test", config()).unwrap();
     let cap = writer.take_commit_capability().unwrap();
-    let resource = writer.prepare_raw(b"synthetic handler resource").unwrap();
-    let mut state = Snapshot {
-        x: fixture(),
-        r: fixture(),
-        theta: fixture(),
-    };
-    let law = writer
-        .prepare(
-            &with_refs::<LawVersion>(resource.reference()),
-            &state.theta.parameters.law_id,
-        )
-        .unwrap();
-    state.r.tendencies.clear();
-    state.x.learned.clear();
-    state.r.law_version = law.reference().clone();
-    state.theta.law_version = law.reference().clone();
-    let mut env: VersionedEnvironmentV2 = with_refs(resource.reference());
-    env.implementations.clear();
-    env.law_version = None;
-    store::bootstrap_rehearsal(&mut writer, &cap, &env, &state).unwrap();
+    rehearsal_start::publish(&mut writer, &cap, limits()).unwrap();
     (writer, cap)
 }
 
@@ -68,7 +49,13 @@ pub fn inputs(
     binding.theta_revision = base.theta.revision;
     binding.environment = q.environment;
     binding.read_set = vec![
+        binding.validation_snapshot.clone(),
+        binding.environment.registry.clone(),
+        binding.environment.irl.clone(),
+        binding.environment.carrier.clone(),
         binding.environment.model.clone(),
+        binding.environment.tokenizer.clone(),
+        binding.environment.config.clone(),
         roots.h,
         roots.x,
         roots.r,

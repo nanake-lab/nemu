@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Disconnected REHEARSAL starting resource, version 1",
+  "x-sha256": "9b98bd1ec6e996ac6c81e0bf5ad0b44c1f79abbaaaec927682dbb7e6a5319c3f",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "source", "nature", "unconfigured_roles", "law_source", "law", "dynamics_source", "dynamics", "fuses_source", "fuses"],
+  "properties": {
+    "version": {"const": "rehearsal-start-v1"},
+    "source": {"type": "string"},
+    "nature": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {"type": "number"}
+    },
+    "unconfigured_roles": {
+      "const": ["registry", "irl", "carrier", "model", "tokenizer"]
+    },
+    "law_source": {"type": "string"},
+    "law": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "version", "reference_form", "parameters"],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "version": {
+          "const": 1
+        },
+        "reference_form": {"const": "rehearsal-disconnected-placeholder"},
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["schema_version", "n0", "kappa1", "w_max", "w_teach", "v_u", "r_min", "r_max", "h0", "n_h", "h0_theta", "h_hat_theta_min", "n_b", "n_sigma", "g_min", "g_max", "recovery_min_per_s", "recovery_max_per_s", "w_min", "t_x_s", "epsilon_x", "k_max"],
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "n0": {"type": "number"},
+            "kappa1": {"type": "number"},
+            "w_max": {"type": "number"},
+            "w_teach": {"type": "number"},
+            "v_u": {"type": "number"},
+            "r_min": {"type": "number"},
+            "r_max": {"type": "number"},
+            "h0": {"type": "number"},
+            "n_h": {"type": "number"},
+            "h0_theta": {"type": "number"},
+            "h_hat_theta_min": {"type": "number"},
+            "n_b": {"type": "number"},
+            "n_sigma": {"type": "number"},
+            "g_min": {"type": "number"},
+            "g_max": {"type": "number"},
+            "recovery_min_per_s": {"type": "number"},
+            "recovery_max_per_s": {"type": "number"},
+            "w_min": {"type": "number"},
+            "t_x_s": {"type": "number"},
+            "epsilon_x": {"type": "number"},
+            "k_max": {"type": "number"}
+          }
+        }
+      }
+    },
+    "dynamics_source": {"type": "string"},
+    "dynamics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "baseline_prior", "gain_prior", "tau_prior_s", "sigma_prior", "baseline_weight", "variance_weight", "duration_weight", "change_prior", "change_prior_weight", "change_min", "gain_min", "gain_max", "recovery_min", "recovery_max", "detector_shift_sigma", "detector_threshold"],
+      "properties": {
+        "version": {"const": "rehearsal-disconnected-placeholder-v1"},
+        "baseline_prior": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {"type": "number"}
+        },
+        "gain_prior": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {"type": "number"}
+        },
+        "tau_prior_s": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {"type": "number"}
+        },
+        "sigma_prior": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {"type": "number"}
+        },
+        "baseline_weight": {"type": "number"},
+        "variance_weight": {"type": "number"},
+        "duration_weight": {"type": "number"},
+        "change_prior": {"type": "number"},
+        "change_prior_weight": {"type": "number"},
+        "change_min": {"type": "number"},
+        "gain_min": {"type": "number"},
+        "gain_max": {"type": "number"},
+        "recovery_min": {"type": "number"},
+        "recovery_max": {"type": "number"},
+        "detector_shift_sigma": {"type": "number"},
+        "detector_threshold": {"type": "number"}
+      }
+    },
+    "fuses_source": {"type": "string"},
+    "fuses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["jump_notice", "drift_run", "drift_margin"],
+      "properties": {
+        "jump_notice": {"type": "number"},
+        "drift_run": {"type": "integer"},
+        "drift_margin": {"type": "number"}
+      }
+    }
+  }
+}

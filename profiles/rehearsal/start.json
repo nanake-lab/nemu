@@ -1,0 +1,62 @@
+{
+  "version": "rehearsal-start-v1",
+  "source": "https://github.com/nanake-lab/nemu/pull/282#issuecomment-7300860511",
+  "nature": [0.0, 0.0, 0.0, 0.0],
+  "unconfigured_roles": ["registry", "irl", "carrier", "model", "tokenizer"],
+  "law_source": "Review items 1 and 6. LawParameters from core/contracts/golden/legal.json, first legal LawVersion.",
+  "law": {
+    "schema_version": 1,
+    "version": 1,
+    "reference_form": "rehearsal-disconnected-placeholder",
+    "parameters": {
+      "schema_version": 1,
+      "n0": 0.0,
+      "kappa1": 0.0,
+      "w_max": 0.0,
+      "w_teach": 0.0,
+      "v_u": 0.0,
+      "r_min": 0.0,
+      "r_max": 0.0,
+      "h0": 0.0,
+      "n_h": 0.0,
+      "h0_theta": 0.0,
+      "h_hat_theta_min": 0.0,
+      "n_b": 0.0,
+      "n_sigma": 0.0,
+      "g_min": 0.0,
+      "g_max": 0.0,
+      "recovery_min_per_s": 0.0,
+      "recovery_max_per_s": 0.0,
+      "w_min": 0.0,
+      "t_x_s": 0.0,
+      "epsilon_x": 0.0,
+      "k_max": 0.0
+    }
+  },
+  "dynamics_source": "Review item 2. version from item 1; baseline_prior, gain_prior and reciprocal tau (seconds) from profiles/structural_fixture/fast/fixture.json b, g and lambda_per_s. All remaining fields from core/contracts/fixtures/theta-states.json prefix 0, in connection/empathy/curiosity/achievement order.",
+  "dynamics": {
+    "version": "rehearsal-disconnected-placeholder-v1",
+    "baseline_prior": [0.0, 0.0, 0.0, 0.0],
+    "gain_prior": [1.0, 1.0, 1.0, 1.0],
+    "tau_prior_s": [1.0, 1.0, 1.0, 1.0],
+    "sigma_prior": [0.3, 0.4, 0.2, 0.5],
+    "baseline_weight": 100.0,
+    "variance_weight": 10.0,
+    "duration_weight": 10.0,
+    "change_prior": 0.05,
+    "change_prior_weight": 10.0,
+    "change_min": 0.01,
+    "gain_min": 0.2,
+    "gain_max": 3.0,
+    "recovery_min": 0.001,
+    "recovery_max": 5.0,
+    "detector_shift_sigma": 1.0,
+    "detector_threshold": 2.0
+  },
+  "fuses_source": "Review item 2. core/contracts/fixtures/theta-states.json prefix 0 notification thresholds.",
+  "fuses": {
+    "jump_notice": 0.001,
+    "drift_run": 3,
+    "drift_margin": 0.0
+  }
+}
