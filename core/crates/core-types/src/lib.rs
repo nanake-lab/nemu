@@ -2,6 +2,7 @@
 //! Echo Core validated value types. No state transitions or storage access.
 
 mod canonical;
+mod clock_evidence;
 pub mod contract;
 pub mod irl_pipe;
 pub mod numeric;

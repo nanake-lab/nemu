@@ -250,7 +250,9 @@ def main() -> None:
             ),
         ],
     }
-    for vector in json.loads((HERE / "golden/ingress.json").read_text(encoding="utf-8")):
+    ingress = json.loads((HERE / "golden/ingress.json").read_text(encoding="utf-8"))
+    first_chunk = next(v["request"] for v in ingress if v["label"] == "upload-complete-chunk")
+    for vector in ingress:
         queries.append(vector["request"])
         expected.append(vector["expected"])
         if vector["label"] == "upload-complete-chunk":
@@ -266,7 +268,7 @@ def main() -> None:
             # domain digest. Only its upload authority is missing (ADR 0049).
             control = vector["request"]
             for name, definition in SCHEMA["messages"].items():
-                if definition["file"] != "initial_publication.proto":
+                if definition["file"] not in ("initial_publication.proto", "clock_evidence.proto"):
                     continue
                 encoded = next(v["expected"] for v in legal if v["request"]["name"] == name)
                 size = len(bytes.fromhex(encoded["canonical"]))
@@ -275,6 +277,13 @@ def main() -> None:
                     object_type=definition["tag"], byte_length=str(size), digest=encoded["digest"]
                 )
                 bad(control | dict(reference=ref, hex=encoded["canonical"]))
+                if definition["file"] == "clock_evidence.proto":
+                    data = bytes.fromhex(encoded["canonical"])
+                    first = data[:int(first_chunk["budget"]["max_chunk_bytes"])]
+                    payload = first_chunk["chunk"] | dict(
+                        object=ref, offset="0", data=first.hex(), final_chunk=len(first) == size
+                    )
+                    bad(first_chunk | dict(chunk=payload))
     for request, expectation in irl_cases():
         if request['op'] == 'ingress':
             queries.append(request)

@@ -10,6 +10,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from .clock_evidence import check_clock
+
 SCHEMA = json.loads(Path(__file__).with_name("schema.json").read_text(encoding="utf-8"))
 
 
@@ -124,6 +126,8 @@ def normalize(name: str, value: Any, limits: Limits, depth: int = 0) -> dict[str
         fail(out[key] > 0, "positive field required")
     for key, signed in SCHEMA["messages"][name]["rules"].get("at_least_abs", {}).items():
         fail(out[key] >= abs(out[signed]), "absolute evidence below signed magnitude")
+    if SCHEMA["messages"][name]["file"] == "clock_evidence.proto":
+        check_clock(name, out)
     return out
 
 

@@ -194,6 +194,7 @@ pub fn upload_type(tag: &str) -> Result<String> {
                         | "semantic_evidence.proto"
                         | "initial_publication.proto"
                         | "irl_pipe.proto"
+                        | "clock_evidence.proto"
                 )
         })
         .map(|(name, _)| name.clone())

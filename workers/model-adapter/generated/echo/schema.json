@@ -744,6 +744,800 @@
       },
       "supersedes": "LineageHeader"
     },
+    "ClockReading": {
+      "tag": "echo.clock-reading",
+      "source": "DESIGN-CLOCK-01 §4.1–4.2; U2",
+      "fields": [
+        {
+          "name": "schema_version",
+          "type": "uint32",
+          "number": 1,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "scale",
+          "type": "ClockScale",
+          "number": 2,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "source",
+          "type": "ObjectRef",
+          "number": 3,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "epoch",
+          "type": "string",
+          "number": 4,
+          "repeated": false,
+          "required": true,
+          "nonempty": true
+        },
+        {
+          "name": "boot_id",
+          "type": "string",
+          "number": 5,
+          "repeated": false,
+          "required": false,
+          "nonempty": true
+        },
+        {
+          "name": "instance_id",
+          "type": "string",
+          "number": 6,
+          "repeated": false,
+          "required": false,
+          "nonempty": true
+        },
+        {
+          "name": "lower_ns",
+          "type": "uint64",
+          "number": 7,
+          "repeated": false,
+          "required": false,
+          "nonempty": false
+        },
+        {
+          "name": "upper_ns",
+          "type": "uint64",
+          "number": 8,
+          "repeated": false,
+          "required": false,
+          "nonempty": false
+        },
+        {
+          "name": "lower_calendar_ns",
+          "type": "sint64",
+          "number": 9,
+          "repeated": false,
+          "required": false,
+          "nonempty": false
+        },
+        {
+          "name": "upper_calendar_ns",
+          "type": "sint64",
+          "number": 10,
+          "repeated": false,
+          "required": false,
+          "nonempty": false
+        }
+      ],
+      "file": "clock_evidence.proto",
+      "rules": {
+        "discriminator": "scale",
+        "common": [
+          "source",
+          "epoch",
+          "boot_id",
+          "instance_id"
+        ],
+        "cases": {
+          "1": {
+            "optional": [
+              "lower_ns",
+              "upper_ns"
+            ]
+          },
+          "2": {
+            "optional": [
+              "lower_calendar_ns",
+              "upper_calendar_ns"
+            ]
+          },
+          "3": {
+            "optional": [
+              "lower_ns",
+              "upper_ns"
+            ]
+          }
+        }
+      }
+    },
+    "ClockTimeFact": {
+      "tag": "echo.clock-time-fact",
+      "source": "DESIGN-CLOCK-01 §§4.2,5.2,9; U3",
+      "fields": [
+        {
+          "name": "schema_version",
+          "type": "uint32",
+          "number": 1,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "role",
+          "type": "ClockFactRole",
+          "number": 2,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "subject",
+          "type": "ObjectRef",
+          "number": 3,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "observer_id",
+          "type": "string",
+          "number": 4,
+          "repeated": false,
+          "required": true,
+          "nonempty": true
+        },
+        {
+          "name": "evidence",
+          "type": "ObjectRef",
+          "number": 5,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "effective_h",
+          "type": "ObjectRef",
+          "number": 6,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "corrects",
+          "type": "ObjectRef",
+          "number": 7,
+          "repeated": false,
+          "required": false,
+          "nonempty": false
+        },
+        {
+          "name": "reading",
+          "type": "ClockReading",
+          "number": 8,
+          "repeated": false,
+          "required": false,
+          "nonempty": false,
+          "oneof": "location"
+        },
+        {
+          "name": "unknown_reason",
+          "type": "string",
+          "number": 9,
+          "repeated": false,
+          "required": false,
+          "nonempty": true,
+          "oneof": "location"
+        }
+      ],
+      "file": "clock_evidence.proto",
+      "rules": {
+        "oneofs": {
+          "location": {
+            "fields": [
+              "reading",
+              "unknown_reason"
+            ],
+            "required": true
+          }
+        }
+      }
+    },
+    "ClockCheckpoint": {
+      "tag": "echo.clock-checkpoint",
+      "source": "DESIGN-CLOCK-01 §5.1; U1–U3",
+      "fields": [
+        {
+          "name": "schema_version",
+          "type": "uint32",
+          "number": 1,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "store_id",
+          "type": "string",
+          "number": 2,
+          "repeated": false,
+          "required": true,
+          "nonempty": true
+        },
+        {
+          "name": "branch_id",
+          "type": "string",
+          "number": 3,
+          "repeated": false,
+          "required": true,
+          "nonempty": true
+        },
+        {
+          "name": "lineage",
+          "type": "LineageHeaderV2",
+          "number": 4,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "commit_id",
+          "type": "string",
+          "number": 5,
+          "repeated": false,
+          "required": true,
+          "nonempty": true
+        },
+        {
+          "name": "committed_manifest",
+          "type": "ObjectRef",
+          "number": 6,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "durable_ingress_frontier",
+          "type": "ObjectRef",
+          "number": 7,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "evidence_h",
+          "type": "ObjectRef",
+          "number": 8,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "process_anchor_ns",
+          "type": "uint64",
+          "number": 9,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "anchor_sample",
+          "type": "ClockTimeFact",
+          "number": 10,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        }
+      ],
+      "file": "clock_evidence.proto",
+      "rules": {}
+    },
+    "ClockElapsedRange": {
+      "tag": "echo.clock-elapsed-range",
+      "source": "DESIGN-CLOCK-01 §5.3; U1–U2",
+      "fields": [
+        {
+          "name": "schema_version",
+          "type": "uint32",
+          "number": 1,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "lower_ns",
+          "type": "uint64",
+          "number": 2,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "upper_ns",
+          "type": "uint64",
+          "number": 3,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "nominal_ns",
+          "type": "uint64",
+          "number": 4,
+          "repeated": false,
+          "required": false,
+          "nonempty": false
+        }
+      ],
+      "file": "clock_evidence.proto",
+      "rules": {}
+    },
+    "ClockMappedEndpoints": {
+      "tag": "echo.clock-mapped-endpoints",
+      "source": "DESIGN-CLOCK-01 §§4.2–4.3",
+      "fields": [
+        {
+          "name": "schema_version",
+          "type": "uint32",
+          "number": 1,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "target_source",
+          "type": "ObjectRef",
+          "number": 2,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "target_epoch",
+          "type": "string",
+          "number": 3,
+          "repeated": false,
+          "required": true,
+          "nonempty": true
+        },
+        {
+          "name": "start_transform",
+          "type": "ObjectRef",
+          "number": 4,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "start_lower_ns",
+          "type": "sint64",
+          "number": 5,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "start_upper_ns",
+          "type": "sint64",
+          "number": 6,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "end_transform",
+          "type": "ObjectRef",
+          "number": 7,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "end_lower_ns",
+          "type": "sint64",
+          "number": 8,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "end_upper_ns",
+          "type": "sint64",
+          "number": 9,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        }
+      ],
+      "file": "clock_evidence.proto",
+      "rules": {}
+    },
+    "ClockRecoveryEvidence": {
+      "tag": "echo.clock-recovery-evidence",
+      "source": "DESIGN-CLOCK-01 §§4.3,5.3,8",
+      "fields": [
+        {
+          "name": "schema_version",
+          "type": "uint32",
+          "number": 1,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "method",
+          "type": "ClockRecoveryMethod",
+          "number": 2,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "checkpoint",
+          "type": "ObjectRef",
+          "number": 3,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "start",
+          "type": "ClockTimeFact",
+          "number": 4,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "end",
+          "type": "ClockTimeFact",
+          "number": 5,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "elapsed",
+          "type": "ClockElapsedRange",
+          "number": 6,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "proof",
+          "type": "ObjectRef",
+          "number": 7,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "mapping",
+          "type": "ClockMappedEndpoints",
+          "number": 8,
+          "repeated": false,
+          "required": false,
+          "nonempty": false
+        },
+        {
+          "name": "effective_h",
+          "type": "ObjectRef",
+          "number": 9,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        }
+      ],
+      "file": "clock_evidence.proto",
+      "rules": {
+        "discriminator": "method",
+        "common": [
+          "checkpoint",
+          "start",
+          "end",
+          "elapsed",
+          "proof",
+          "effective_h"
+        ],
+        "cases": {
+          "1": {},
+          "2": {
+            "required": [
+              "mapping"
+            ]
+          }
+        }
+      }
+    },
+    "ClockCoverage": {
+      "tag": "echo.clock-coverage",
+      "source": "DESIGN-CLOCK-01 §§4.3,6.1–6.4",
+      "fields": [
+        {
+          "name": "schema_version",
+          "type": "uint32",
+          "number": 1,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "kind",
+          "type": "ClockCoverageKind",
+          "number": 2,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "branch_id",
+          "type": "string",
+          "number": 3,
+          "repeated": false,
+          "required": true,
+          "nonempty": true
+        },
+        {
+          "name": "process_epoch",
+          "type": "string",
+          "number": 4,
+          "repeated": false,
+          "required": true,
+          "nonempty": true
+        },
+        {
+          "name": "start_ns",
+          "type": "uint64",
+          "number": 5,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "end_ns",
+          "type": "uint64",
+          "number": 6,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "proof",
+          "type": "ObjectRef",
+          "number": 7,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "effective_h",
+          "type": "ObjectRef",
+          "number": 8,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "boot_id",
+          "type": "string",
+          "number": 9,
+          "repeated": false,
+          "required": false,
+          "nonempty": true
+        },
+        {
+          "name": "instance_id",
+          "type": "string",
+          "number": 10,
+          "repeated": false,
+          "required": false,
+          "nonempty": true
+        },
+        {
+          "name": "gap_id",
+          "type": "string",
+          "number": 11,
+          "repeated": false,
+          "required": false,
+          "nonempty": true
+        }
+      ],
+      "file": "clock_evidence.proto",
+      "rules": {
+        "common": [
+          "branch_id",
+          "process_epoch",
+          "start_ns",
+          "end_ns",
+          "proof",
+          "effective_h"
+        ],
+        "cases": {
+          "1": {
+            "required": [
+              "boot_id",
+              "instance_id"
+            ]
+          },
+          "2": {},
+          "3": {
+            "required": [
+              "gap_id"
+            ]
+          }
+        }
+      }
+    },
+    "ClockGapBound": {
+      "tag": "echo.clock-gap-bound",
+      "source": "MATH-RANGE-C-01 §4; DESIGN-CLOCK-01 §6.4",
+      "fields": [
+        {
+          "name": "schema_version",
+          "type": "uint32",
+          "number": 1,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "branch_id",
+          "type": "string",
+          "number": 2,
+          "repeated": false,
+          "required": true,
+          "nonempty": true
+        },
+        {
+          "name": "gap_id",
+          "type": "string",
+          "number": 3,
+          "repeated": false,
+          "required": true,
+          "nonempty": true
+        },
+        {
+          "name": "lower_ns",
+          "type": "uint64",
+          "number": 4,
+          "repeated": false,
+          "required": false,
+          "nonempty": false
+        },
+        {
+          "name": "upper_ns",
+          "type": "uint64",
+          "number": 5,
+          "repeated": false,
+          "required": false,
+          "nonempty": false
+        },
+        {
+          "name": "evidence",
+          "type": "ObjectRef",
+          "number": 6,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "effective_h",
+          "type": "ObjectRef",
+          "number": 7,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "corrects",
+          "type": "ObjectRef",
+          "number": 8,
+          "repeated": false,
+          "required": false,
+          "nonempty": false
+        }
+      ],
+      "file": "clock_evidence.proto",
+      "rules": {}
+    },
+    "ClockGapTerm": {
+      "tag": "echo.clock-gap-term",
+      "source": "MATH-RANGE-C-01 §4 eqs. 3–4",
+      "fields": [
+        {
+          "name": "schema_version",
+          "type": "uint32",
+          "number": 1,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "gap_id",
+          "type": "string",
+          "number": 2,
+          "repeated": false,
+          "required": true,
+          "nonempty": true
+        },
+        {
+          "name": "coefficient",
+          "type": "sint64",
+          "number": 3,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        }
+      ],
+      "file": "clock_evidence.proto",
+      "rules": {}
+    },
+    "ClockSegmentDuration": {
+      "tag": "echo.clock-segment-duration",
+      "source": "MATH-RANGE-C-01 §4; U4 option B, candidate A",
+      "fields": [
+        {
+          "name": "schema_version",
+          "type": "uint32",
+          "number": 1,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "branch_id",
+          "type": "string",
+          "number": 2,
+          "repeated": false,
+          "required": true,
+          "nonempty": true
+        },
+        {
+          "name": "segment",
+          "type": "ObjectRef",
+          "number": 3,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "effective_h",
+          "type": "ObjectRef",
+          "number": 4,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "constant_ns",
+          "type": "uint64",
+          "number": 5,
+          "repeated": false,
+          "required": true,
+          "nonempty": false
+        },
+        {
+          "name": "terms",
+          "type": "ClockGapTerm",
+          "number": 6,
+          "repeated": true,
+          "required": true,
+          "nonempty": false,
+          "set": "gap_id"
+        }
+      ],
+      "file": "clock_evidence.proto",
+      "rules": {}
+    },
     "CognitionBinding": {
       "tag": "echo.cognition-binding",
       "source": "ADR 0026 §§4-6; ADR 0030 field table",
@@ -18877,6 +19671,32 @@
       "RELATION_UNSPECIFIED": 0,
       "CLOSENESS": 1,
       "TRUST": 2
+    },
+    "ClockScale": {
+      "CLOCK_SCALE_UNSPECIFIED": 0,
+      "CLOCK_MONOTONIC": 1,
+      "CLOCK_CALENDAR": 2,
+      "CLOCK_PROCESS": 3
+    },
+    "ClockFactRole": {
+      "CLOCK_ROLE_UNSPECIFIED": 0,
+      "CLOCK_OCCURRED": 1,
+      "CLOCK_OBSERVED": 2,
+      "CLOCK_RECEIVED": 3,
+      "CLOCK_PROCESS_CAPTURE": 4,
+      "CLOCK_COMPLETION_OBSERVED": 5,
+      "CLOCK_CREDENTIAL_BOUNDARY": 6
+    },
+    "ClockCoverageKind": {
+      "CLOCK_COVERAGE_UNSPECIFIED": 0,
+      "CLOCK_RUNNING": 1,
+      "CLOCK_STOPPED": 2,
+      "CLOCK_UNKNOWN_COVERAGE": 3
+    },
+    "ClockRecoveryMethod": {
+      "CLOCK_METHOD_UNSPECIFIED": 0,
+      "CLOCK_SAME_EPOCH": 1,
+      "CLOCK_MAPPED": 2
     },
     "CognitiveCompletion": {
       "COG_COMPLETION_UNSPECIFIED": 0,

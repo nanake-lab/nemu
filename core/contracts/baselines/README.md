@@ -18,3 +18,5 @@ change to a frozen golden vector. Baselines are append-only: never edit one.
 | `p5-42/` | Published P5-42 IDL and all four golden prefixes at `fea7d2fec12a1026b0a773fc030f9849631403e9`, frozen before CONTRACT-WIRE-01 |
 | `contract-wire-01/` | Published IDL and four golden prefixes at `c56363617d13191deb55a66c3193bee0d5ceaeda`, frozen before P5-40 |
 | `p5-49/` | P5-49 3/3 final contract on #270 (`ecee0b0e`), including all 17 IDLs and all four golden prefixes. |
+
+P5-52 part 2 reuses the published `p5-49/` baseline. All 17 IDLs and all four golden prefix counts and digests match main `817e89ef287e7c7f9dbd1bd11a2f4502fc6c6894` before the clock contract.

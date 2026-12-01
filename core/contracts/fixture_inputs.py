@@ -12,6 +12,10 @@ LIMITS = dict(max_bytes=1048576, max_items=4096, max_depth=32)
 
 
 def sample(name: str, seed: int, depth: int = 0) -> dict[str, Any]:
+    if SCHEMA["messages"][name]["file"] == "clock_evidence.proto":
+        from fixture_clock import sample_clock
+
+        return sample_clock(name, seed)
     if SCHEMA["messages"][name]["file"] == "irl_pipe.proto":
         from fixture_irl import sample_irl
 
@@ -148,6 +152,7 @@ def unit(c: float, e: float, q: float, a: float) -> dict[str, Any]:
 
 def targeted_legal() -> list[dict[str, Any]]:
     from fixture_evidence import evidence_legal
+    from fixture_clock import clock_legal
     from fixture_initial_publication import initial_legal
     from fixture_cognition import legal_cognition
     from fixture_speak_think import legal_wire
@@ -220,6 +225,7 @@ def targeted_legal() -> list[dict[str, Any]]:
         + permission_legal()
         + evidence_legal()
         + initial_legal()
+        + clock_legal()
     )
 
 
@@ -472,6 +478,7 @@ def targeted_legal_p5_22() -> list[dict[str, Any]]:
 
 
 def targeted_illegal() -> list[dict[str, Any]]:
+    from fixture_clock import clock_illegal
     from fixture_initial_publication import initial_illegal
     from fixture_j import illegal_j
     from fixture_cognition import illegal_cognition
@@ -591,5 +598,6 @@ def targeted_illegal() -> list[dict[str, Any]]:
         + illegal_wire()
         + permission_illegal()
         + initial_illegal()
+        + clock_illegal()
         + illegal_j()
     )

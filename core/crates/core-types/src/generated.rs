@@ -385,6 +385,82 @@ impl RelationKind {
 #[allow(non_camel_case_types)]
 #[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(try_from = "u32", into = "u32")]
+pub enum ClockScale {
+    CLOCK_MONOTONIC = 1,
+    CLOCK_CALENDAR = 2,
+    CLOCK_PROCESS = 3,
+}
+impl TryFrom<u32> for ClockScale { type Error = String; fn try_from(v:u32)->Result<Self,String>{match v {
+1 => Ok(Self::CLOCK_MONOTONIC),
+2 => Ok(Self::CLOCK_CALENDAR),
+3 => Ok(Self::CLOCK_PROCESS),
+_ => Err("unknown enum".into()), }}}
+impl From<ClockScale> for u32 {fn from(v:ClockScale)->Self{v as u32}}
+impl ClockScale {
+    /// Superseded values stay decodable for old data and tests; producers must not emit them (P5-21).
+    pub const fn is_superseded(self) -> bool { false }
+}
+#[allow(non_camel_case_types)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(try_from = "u32", into = "u32")]
+pub enum ClockFactRole {
+    CLOCK_OCCURRED = 1,
+    CLOCK_OBSERVED = 2,
+    CLOCK_RECEIVED = 3,
+    CLOCK_PROCESS_CAPTURE = 4,
+    CLOCK_COMPLETION_OBSERVED = 5,
+    CLOCK_CREDENTIAL_BOUNDARY = 6,
+}
+impl TryFrom<u32> for ClockFactRole { type Error = String; fn try_from(v:u32)->Result<Self,String>{match v {
+1 => Ok(Self::CLOCK_OCCURRED),
+2 => Ok(Self::CLOCK_OBSERVED),
+3 => Ok(Self::CLOCK_RECEIVED),
+4 => Ok(Self::CLOCK_PROCESS_CAPTURE),
+5 => Ok(Self::CLOCK_COMPLETION_OBSERVED),
+6 => Ok(Self::CLOCK_CREDENTIAL_BOUNDARY),
+_ => Err("unknown enum".into()), }}}
+impl From<ClockFactRole> for u32 {fn from(v:ClockFactRole)->Self{v as u32}}
+impl ClockFactRole {
+    /// Superseded values stay decodable for old data and tests; producers must not emit them (P5-21).
+    pub const fn is_superseded(self) -> bool { false }
+}
+#[allow(non_camel_case_types)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(try_from = "u32", into = "u32")]
+pub enum ClockCoverageKind {
+    CLOCK_RUNNING = 1,
+    CLOCK_STOPPED = 2,
+    CLOCK_UNKNOWN_COVERAGE = 3,
+}
+impl TryFrom<u32> for ClockCoverageKind { type Error = String; fn try_from(v:u32)->Result<Self,String>{match v {
+1 => Ok(Self::CLOCK_RUNNING),
+2 => Ok(Self::CLOCK_STOPPED),
+3 => Ok(Self::CLOCK_UNKNOWN_COVERAGE),
+_ => Err("unknown enum".into()), }}}
+impl From<ClockCoverageKind> for u32 {fn from(v:ClockCoverageKind)->Self{v as u32}}
+impl ClockCoverageKind {
+    /// Superseded values stay decodable for old data and tests; producers must not emit them (P5-21).
+    pub const fn is_superseded(self) -> bool { false }
+}
+#[allow(non_camel_case_types)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(try_from = "u32", into = "u32")]
+pub enum ClockRecoveryMethod {
+    CLOCK_SAME_EPOCH = 1,
+    CLOCK_MAPPED = 2,
+}
+impl TryFrom<u32> for ClockRecoveryMethod { type Error = String; fn try_from(v:u32)->Result<Self,String>{match v {
+1 => Ok(Self::CLOCK_SAME_EPOCH),
+2 => Ok(Self::CLOCK_MAPPED),
+_ => Err("unknown enum".into()), }}}
+impl From<ClockRecoveryMethod> for u32 {fn from(v:ClockRecoveryMethod)->Self{v as u32}}
+impl ClockRecoveryMethod {
+    /// Superseded values stay decodable for old data and tests; producers must not emit them (P5-21).
+    pub const fn is_superseded(self) -> bool { false }
+}
+#[allow(non_camel_case_types)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(try_from = "u32", into = "u32")]
 pub enum CognitiveCompletion {
     COG_COMPLETED = 1,
     COG_TRUNCATED = 2,
@@ -2180,6 +2256,162 @@ pub r#world_id: Option<String>,
 pub r#world_seed: Option<DecimalU64>,
 }
 impl super::WireMessage for LineageHeaderV2 {const NAME: &'static str = "LineageHeaderV2";}
+/// DESIGN-CLOCK-01 §4.1–4.2; U2; frozen tag `echo.clock-reading`.
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ClockReading {
+pub r#schema_version: u32,
+pub r#scale: ClockScale,
+pub r#source: ObjectRef,
+pub r#epoch: String,
+#[serde(default, skip_serializing_if = "Option::is_none")]
+pub r#boot_id: Option<String>,
+#[serde(default, skip_serializing_if = "Option::is_none")]
+pub r#instance_id: Option<String>,
+#[serde(default, skip_serializing_if = "Option::is_none")]
+pub r#lower_ns: Option<DecimalU64>,
+#[serde(default, skip_serializing_if = "Option::is_none")]
+pub r#upper_ns: Option<DecimalU64>,
+#[serde(default, skip_serializing_if = "Option::is_none")]
+pub r#lower_calendar_ns: Option<DecimalI64>,
+#[serde(default, skip_serializing_if = "Option::is_none")]
+pub r#upper_calendar_ns: Option<DecimalI64>,
+}
+impl super::WireMessage for ClockReading {const NAME: &'static str = "ClockReading";}
+/// DESIGN-CLOCK-01 §§4.2,5.2,9; U3; frozen tag `echo.clock-time-fact`.
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ClockTimeFact {
+pub r#schema_version: u32,
+pub r#role: ClockFactRole,
+pub r#subject: ObjectRef,
+pub r#observer_id: String,
+pub r#evidence: ObjectRef,
+pub r#effective_h: ObjectRef,
+#[serde(default, skip_serializing_if = "Option::is_none")]
+pub r#corrects: Option<ObjectRef>,
+#[serde(default, skip_serializing_if = "Option::is_none")]
+pub r#reading: Option<ClockReading>,
+#[serde(default, skip_serializing_if = "Option::is_none")]
+pub r#unknown_reason: Option<String>,
+}
+impl super::WireMessage for ClockTimeFact {const NAME: &'static str = "ClockTimeFact";}
+/// DESIGN-CLOCK-01 §5.1; U1–U3; frozen tag `echo.clock-checkpoint`.
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ClockCheckpoint {
+pub r#schema_version: u32,
+pub r#store_id: String,
+pub r#branch_id: String,
+pub r#lineage: LineageHeaderV2,
+pub r#commit_id: String,
+pub r#committed_manifest: ObjectRef,
+pub r#durable_ingress_frontier: ObjectRef,
+pub r#evidence_h: ObjectRef,
+pub r#process_anchor_ns: DecimalU64,
+pub r#anchor_sample: ClockTimeFact,
+}
+impl super::WireMessage for ClockCheckpoint {const NAME: &'static str = "ClockCheckpoint";}
+/// DESIGN-CLOCK-01 §5.3; U1–U2; frozen tag `echo.clock-elapsed-range`.
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ClockElapsedRange {
+pub r#schema_version: u32,
+pub r#lower_ns: DecimalU64,
+pub r#upper_ns: DecimalU64,
+#[serde(default, skip_serializing_if = "Option::is_none")]
+pub r#nominal_ns: Option<DecimalU64>,
+}
+impl super::WireMessage for ClockElapsedRange {const NAME: &'static str = "ClockElapsedRange";}
+/// DESIGN-CLOCK-01 §§4.2–4.3; frozen tag `echo.clock-mapped-endpoints`.
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ClockMappedEndpoints {
+pub r#schema_version: u32,
+pub r#target_source: ObjectRef,
+pub r#target_epoch: String,
+pub r#start_transform: ObjectRef,
+pub r#start_lower_ns: DecimalI64,
+pub r#start_upper_ns: DecimalI64,
+pub r#end_transform: ObjectRef,
+pub r#end_lower_ns: DecimalI64,
+pub r#end_upper_ns: DecimalI64,
+}
+impl super::WireMessage for ClockMappedEndpoints {const NAME: &'static str = "ClockMappedEndpoints";}
+/// DESIGN-CLOCK-01 §§4.3,5.3,8; frozen tag `echo.clock-recovery-evidence`.
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ClockRecoveryEvidence {
+pub r#schema_version: u32,
+pub r#method: ClockRecoveryMethod,
+pub r#checkpoint: ObjectRef,
+pub r#start: ClockTimeFact,
+pub r#end: ClockTimeFact,
+pub r#elapsed: ClockElapsedRange,
+pub r#proof: ObjectRef,
+#[serde(default, skip_serializing_if = "Option::is_none")]
+pub r#mapping: Option<ClockMappedEndpoints>,
+pub r#effective_h: ObjectRef,
+}
+impl super::WireMessage for ClockRecoveryEvidence {const NAME: &'static str = "ClockRecoveryEvidence";}
+/// DESIGN-CLOCK-01 §§4.3,6.1–6.4; frozen tag `echo.clock-coverage`.
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ClockCoverage {
+pub r#schema_version: u32,
+pub r#kind: ClockCoverageKind,
+pub r#branch_id: String,
+pub r#process_epoch: String,
+pub r#start_ns: DecimalU64,
+pub r#end_ns: DecimalU64,
+pub r#proof: ObjectRef,
+pub r#effective_h: ObjectRef,
+#[serde(default, skip_serializing_if = "Option::is_none")]
+pub r#boot_id: Option<String>,
+#[serde(default, skip_serializing_if = "Option::is_none")]
+pub r#instance_id: Option<String>,
+#[serde(default, skip_serializing_if = "Option::is_none")]
+pub r#gap_id: Option<String>,
+}
+impl super::WireMessage for ClockCoverage {const NAME: &'static str = "ClockCoverage";}
+/// MATH-RANGE-C-01 §4; DESIGN-CLOCK-01 §6.4; frozen tag `echo.clock-gap-bound`.
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ClockGapBound {
+pub r#schema_version: u32,
+pub r#branch_id: String,
+pub r#gap_id: String,
+#[serde(default, skip_serializing_if = "Option::is_none")]
+pub r#lower_ns: Option<DecimalU64>,
+#[serde(default, skip_serializing_if = "Option::is_none")]
+pub r#upper_ns: Option<DecimalU64>,
+pub r#evidence: ObjectRef,
+pub r#effective_h: ObjectRef,
+#[serde(default, skip_serializing_if = "Option::is_none")]
+pub r#corrects: Option<ObjectRef>,
+}
+impl super::WireMessage for ClockGapBound {const NAME: &'static str = "ClockGapBound";}
+/// MATH-RANGE-C-01 §4 eqs. 3–4; frozen tag `echo.clock-gap-term`.
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ClockGapTerm {
+pub r#schema_version: u32,
+pub r#gap_id: String,
+pub r#coefficient: DecimalI64,
+}
+impl super::WireMessage for ClockGapTerm {const NAME: &'static str = "ClockGapTerm";}
+/// MATH-RANGE-C-01 §4; U4 option B, candidate A; frozen tag `echo.clock-segment-duration`.
+#[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ClockSegmentDuration {
+pub r#schema_version: u32,
+pub r#branch_id: String,
+pub r#segment: ObjectRef,
+pub r#effective_h: ObjectRef,
+pub r#constant_ns: DecimalU64,
+pub r#terms: Vec<ClockGapTerm>,
+}
+impl super::WireMessage for ClockSegmentDuration {const NAME: &'static str = "ClockSegmentDuration";}
 /// ADR 0026 §§4-6; ADR 0030 field table; frozen tag `echo.cognition-binding`.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -5860,6 +6092,16 @@ pub fn verify_typed(name: &str, value: &serde_json::Value, limits: super::contra
 "PersonRelation" => super::verify_typed::<PersonRelation>(value, limits),
 "VersionedEnvironmentV2" => super::verify_typed::<VersionedEnvironmentV2>(value, limits),
 "LineageHeaderV2" => super::verify_typed::<LineageHeaderV2>(value, limits),
+"ClockReading" => super::verify_typed::<ClockReading>(value, limits),
+"ClockTimeFact" => super::verify_typed::<ClockTimeFact>(value, limits),
+"ClockCheckpoint" => super::verify_typed::<ClockCheckpoint>(value, limits),
+"ClockElapsedRange" => super::verify_typed::<ClockElapsedRange>(value, limits),
+"ClockMappedEndpoints" => super::verify_typed::<ClockMappedEndpoints>(value, limits),
+"ClockRecoveryEvidence" => super::verify_typed::<ClockRecoveryEvidence>(value, limits),
+"ClockCoverage" => super::verify_typed::<ClockCoverage>(value, limits),
+"ClockGapBound" => super::verify_typed::<ClockGapBound>(value, limits),
+"ClockGapTerm" => super::verify_typed::<ClockGapTerm>(value, limits),
+"ClockSegmentDuration" => super::verify_typed::<ClockSegmentDuration>(value, limits),
 "CognitionBinding" => super::verify_typed::<CognitionBinding>(value, limits),
 "CognitiveMaterial" => super::verify_typed::<CognitiveMaterial>(value, limits),
 "CognitiveReturnedResult" => super::verify_typed::<CognitiveReturnedResult>(value, limits),

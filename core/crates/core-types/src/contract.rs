@@ -202,6 +202,9 @@ impl Schema {
                 .ok_or("signed evidence")?;
             require(v >= a.abs(), "absolute evidence below signed magnitude")?;
         }
+        if m.file == "clock_evidence.proto" {
+            crate::clock_evidence::validate(name, &out)?;
+        }
         Ok(Value::Object(out))
     }
     fn scalar(&self, f: &Field, v: &Value, l: Limits, d: usize) -> Result<Value> {
