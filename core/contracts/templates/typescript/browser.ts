@@ -1,5 +1,6 @@
 // Browser-safe structural validation and JSON resource projection from authority descriptors.
 // No encoding, hashing, storage or Node imports. Wire size budgets are enforced by the codecs.
+import { clockError } from './clock_evidence.js';
 import { z } from 'zod';
 import { schema, type MessageMap } from './schema.js';
 import type { Field } from './runtime.js';
@@ -118,6 +119,10 @@ function build(name: string, resource = false): z.ZodType {
     return z.strictObject(fields).superRefine((data, ctx) => {
       if (resource) return; // Resource constraints above come from the same field descriptors.
       const fail = (message: string) => ctx.addIssue({ code: 'custom', message });
+      if (m.file === 'clock_evidence.proto' && !ctx.issues.length) {
+        const problem = clockError(name, data);
+        if (problem) fail(problem);
+      }
       for (const key of m.rules.positive ?? [])
         if (!((data[key] as number) > 0)) fail('Positive field required');
       for (const [key, signed] of Object.entries(m.rules.at_least_abs ?? {}))

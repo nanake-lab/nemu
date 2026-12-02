@@ -119,6 +119,24 @@ class TrialOutcome(IntEnum):
 class RelationKind(IntEnum):
     CLOSENESS = 1
     TRUST = 2
+class ClockScale(IntEnum):
+    CLOCK_MONOTONIC = 1
+    CLOCK_CALENDAR = 2
+    CLOCK_PROCESS = 3
+class ClockFactRole(IntEnum):
+    CLOCK_OCCURRED = 1
+    CLOCK_OBSERVED = 2
+    CLOCK_RECEIVED = 3
+    CLOCK_PROCESS_CAPTURE = 4
+    CLOCK_COMPLETION_OBSERVED = 5
+    CLOCK_CREDENTIAL_BOUNDARY = 6
+class ClockCoverageKind(IntEnum):
+    CLOCK_RUNNING = 1
+    CLOCK_STOPPED = 2
+    CLOCK_UNKNOWN_COVERAGE = 3
+class ClockRecoveryMethod(IntEnum):
+    CLOCK_SAME_EPOCH = 1
+    CLOCK_MAPPED = 2
 class CognitiveCompletion(IntEnum):
     COG_COMPLETED = 1
     COG_TRUNCATED = 2
@@ -648,6 +666,105 @@ class LineageHeaderV2:
     genesis_manifest_digest: bytes | None
     world_id: str | None
     world_seed: int | None
+@dataclass(frozen=True)
+class ClockReading:
+    schema_version: int
+    scale: ClockScale
+    source: ObjectRef
+    epoch: str
+    boot_id: str | None
+    instance_id: str | None
+    lower_ns: int | None
+    upper_ns: int | None
+    lower_calendar_ns: int | None
+    upper_calendar_ns: int | None
+@dataclass(frozen=True)
+class ClockTimeFact:
+    schema_version: int
+    role: ClockFactRole
+    subject: ObjectRef
+    observer_id: str
+    evidence: ObjectRef
+    effective_h: ObjectRef
+    corrects: ObjectRef | None
+    reading: ClockReading | None
+    unknown_reason: str | None
+@dataclass(frozen=True)
+class ClockCheckpoint:
+    schema_version: int
+    store_id: str
+    branch_id: str
+    lineage: LineageHeaderV2
+    commit_id: str
+    committed_manifest: ObjectRef
+    durable_ingress_frontier: ObjectRef
+    evidence_h: ObjectRef
+    process_anchor_ns: int
+    anchor_sample: ClockTimeFact
+@dataclass(frozen=True)
+class ClockElapsedRange:
+    schema_version: int
+    lower_ns: int
+    upper_ns: int
+    nominal_ns: int | None
+@dataclass(frozen=True)
+class ClockMappedEndpoints:
+    schema_version: int
+    target_source: ObjectRef
+    target_epoch: str
+    start_transform: ObjectRef
+    start_lower_ns: int
+    start_upper_ns: int
+    end_transform: ObjectRef
+    end_lower_ns: int
+    end_upper_ns: int
+@dataclass(frozen=True)
+class ClockRecoveryEvidence:
+    schema_version: int
+    method: ClockRecoveryMethod
+    checkpoint: ObjectRef
+    start: ClockTimeFact
+    end: ClockTimeFact
+    elapsed: ClockElapsedRange
+    proof: ObjectRef
+    mapping: ClockMappedEndpoints | None
+    effective_h: ObjectRef
+@dataclass(frozen=True)
+class ClockCoverage:
+    schema_version: int
+    kind: ClockCoverageKind
+    branch_id: str
+    process_epoch: str
+    start_ns: int
+    end_ns: int
+    proof: ObjectRef
+    effective_h: ObjectRef
+    boot_id: str | None
+    instance_id: str | None
+    gap_id: str | None
+@dataclass(frozen=True)
+class ClockGapBound:
+    schema_version: int
+    branch_id: str
+    gap_id: str
+    lower_ns: int | None
+    upper_ns: int | None
+    evidence: ObjectRef
+    effective_h: ObjectRef
+    corrects: ObjectRef | None
+@dataclass(frozen=True)
+class ClockGapTerm:
+    schema_version: int
+    gap_id: str
+    coefficient: int
+@dataclass(frozen=True)
+class ClockSegmentDuration:
+    schema_version: int
+    branch_id: str
+    segment: ObjectRef
+    effective_h: ObjectRef
+    constant_ns: int
+    terms: list[ClockGapTerm]
 @dataclass(frozen=True)
 class CognitionBinding:
     schema_version: int
