@@ -3,4 +3,5 @@
 
 pub mod cause_projection;
 pub mod cognition;
+pub mod generate;
 pub mod task;

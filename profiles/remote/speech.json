@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "provider_resource": {
+    "file": "deepseek.json",
+    "version": 1
+  },
+  "requested_model": "deepseek-flash",
+  "response_format": {
+    "type": "json_object"
+  },
+  "thinking": {
+    "type": "disabled"
+  },
+  "material_budget": 8192,
+  "material_budget_reason": "待 3/5 实测替换。沿用 task-layer 离线组包夹具的 8192 单位容量，供完整包装和首个超容用例使用。",
+  "format": {
+    "selected": "purpose",
+    "purpose": {
+      "version": "purpose-v1",
+      "text": "这份回答会逐条核对，再按原顺序拼成你说的话。讲过去发生的事（past_event）或自己说过、想过的话（past_self）时，在 cites 标出依据的记录编号，方便对回原话。对不上的那句不会说出口。此刻的想法（now）和其他话（other）用空的 cites。每条 text 写你想说出口的那一段。请返回 JSON，格式为 {\"points\":[{\"type\":\"other\",\"text\":\"...\",\"cites\":[]}]}。"
+    },
+    "rules": {
+      "version": "rules-v1",
+      "text": "Return JSON {\"points\":[{\"type\":\"past_event|past_self|now|other\",\"text\":\"...\",\"cites\":[]}]}. Cite visible record IDs for past claims. Use empty cites for current thoughts and other speech. Each text is the exact speech segment, in order."
+    }
+  }
+}

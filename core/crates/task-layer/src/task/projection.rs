@@ -138,6 +138,10 @@ impl CloudRequest {
 /// The P6-04 renderer serializes the complete vendor request, including these
 /// format instructions. Its meter must bound the actual model and wrapping (D5).
 pub trait SpeechCodec {
+    fn instructions(&self) -> &str {
+        crate::generate::remote::legacy_instructions()
+    }
+
     /// Convert the requested generation limit into this codec's proven meter units.
     fn output_reserve(&self, max_tokens: u64) -> Result<u64, String>;
     fn encode(
@@ -169,9 +173,12 @@ impl<C: SpeechCodec> RequestCodec for MeasuredSpeech<'_, C> {
             .filter(|id| ids.contains(&RecordId(id.as_bytes().to_vec())))
             .cloned()
             .collect::<Vec<_>>();
-        self.codec.encode(plan,records,
-          r#"Return JSON {"points":[{"type":"past_event|past_self|now|other","text":"...","cites":[]}]}. Cite visible record IDs for past claims. Use empty cites for current thoughts and other speech. Each text is the exact speech segment, in order."#,
-          &missing_hints(self.settings.missing,&selected))
+        self.codec.encode(
+            plan,
+            records,
+            self.codec.instructions(),
+            &missing_hints(self.settings.missing, &selected),
+        )
     }
     fn measure(&self, bytes: &[u8]) -> u64 {
         self.codec.measure(bytes)

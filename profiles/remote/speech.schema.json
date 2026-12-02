@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "provider_resource",
+        "requested_model",
+        "response_format",
+        "thinking",
+        "material_budget",
+        "material_budget_reason",
+        "format"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "provider_resource": {
+          "const": {
+            "file": "deepseek.json",
+            "version": 1
+          }
+        },
+        "requested_model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "response_format": {
+          "const": {
+            "type": "json_object"
+          }
+        },
+        "thinking": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "disabled",
+                "enabled"
+              ]
+            }
+          }
+        },
+        "material_budget": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "material_budget_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "selected",
+            "purpose",
+            "rules"
+          ],
+          "properties": {
+            "selected": {
+              "enum": [
+                "purpose",
+                "rules"
+              ]
+            },
+            "purpose": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "version",
+                "text"
+              ],
+              "properties": {
+                "version": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "rules": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "version",
+                "text"
+              ],
+              "properties": {
+                "version": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "purpose",
+        "provider",
+        "allowed",
+        "materials"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "purpose": {
+          "const": "speech"
+        },
+        "provider": {
+          "const": "deepseek"
+        },
+        "allowed": {
+          "type": "boolean"
+        },
+        "materials": {
+          "const": [
+            "protocol",
+            "delivered_dialogue",
+            "eligible_experience",
+            "current_input"
+          ]
+        }
+      }
+    }
+  ]
+}
