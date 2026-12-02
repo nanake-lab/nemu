@@ -43,7 +43,7 @@
       "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
     },
     "production_send_enabled": {
-      "const": false
+      "type": "boolean"
     },
     "timeouts": {
       "type": "object",
@@ -91,7 +91,8 @@
       ],
       "properties": {
         "version": {
-          "const": "request-utf8-bytes-v1"
+          "type": "string",
+          "minLength": 1
         },
         "capacity": {
           "type": "integer",
@@ -123,6 +124,77 @@
               "minLength": 1
             }
           }
+        },
+        "server_overhead_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "server_overhead_basis": {
+          "const": "measured"
+        },
+        "calibration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "groups",
+            "margin_tokens",
+            "margin_reason",
+            "evidence_path",
+            "evidence_commit",
+            "evidence_sha256"
+          ],
+          "properties": {
+            "groups": {
+              "type": "array",
+              "minItems": 6,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "users",
+                  "system",
+                  "count",
+                  "max_extra"
+                ],
+                "properties": {
+                  "users": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "system": {
+                    "type": "boolean"
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 5
+                  },
+                  "max_extra": {
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "margin_tokens": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "margin_reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence_commit": {
+              "type": "string",
+              "pattern": "^[0-9A-Fa-f]{40}$"
+            },
+            "evidence_sha256": {
+              "type": "string",
+              "pattern": "^[0-9A-Fa-f]{64}$"
+            }
+          }
         }
       }
     },
@@ -146,6 +218,56 @@
             "format": "date"
           }
         }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "meter": {
+        "properties": {
+          "version": {
+            "const": "request-utf8-bytes-v1"
+          }
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "production_send_enabled": {
+        "const": false
+      },
+      "meter": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "server_overhead_tokens"
+              ]
+            },
+            {
+              "required": [
+                "server_overhead_basis"
+              ]
+            },
+            {
+              "required": [
+                "calibration"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "meter": {
+        "required": [
+          "server_overhead_tokens",
+          "server_overhead_basis",
+          "calibration"
+        ]
       }
     }
   }

@@ -19,6 +19,8 @@ pub struct Payload {
 }
 
 pub struct Attempt {
+    pub meter_version: Arc<str>,
+    pub meter_check: crate::MeterCheck,
     pub status: RemoteAttemptStatus,
     pub reason: &'static str,
     pub sent: Option<Payload>,
@@ -62,6 +64,7 @@ impl Captured {
 }
 #[derive(Default)]
 pub(crate) struct Progress {
+    pub meter_version: Arc<str>,
     pub send: Option<(u128, SystemTime)>,
     pub first: Option<u128>,
     pub sent: Option<Captured>,
@@ -72,6 +75,8 @@ pub(crate) struct Progress {
 impl Progress {
     pub fn finish(&self, status: RemoteAttemptStatus, reason: &'static str) -> Attempt {
         Attempt {
+            meter_version: self.meter_version.clone(),
+            meter_check: crate::MeterCheck::Unchecked,
             status,
             reason,
             sent: self.sent.as_ref().map(Captured::payload),

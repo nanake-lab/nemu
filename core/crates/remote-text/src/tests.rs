@@ -302,13 +302,15 @@ fn response_key_across_reads_redacts_even_on_http_error() {
 fn digest_protocol_production_gate_and_meter_boundaries() {
     assert!(Profile::parse(PROFILE, [0; 32]).is_err());
     let p = Profile::parse(PROFILE, digest(PROFILE)).unwrap();
-    let r = send(&p, Arc::from(BODY), &Cancellation::default());
+    let mut closed = p.clone();
+    closed.production_send_enabled = false;
+    let r = send(&closed, Arc::from(BODY), &Cancellation::default());
     assert_eq!(r.reason, "meter_unproven");
     assert!(r.sent.is_none() && r.http_status.is_none());
     assert_eq!(measure("竹".as_bytes()), 3);
     let n = p.capacity();
-    assert!(p.fits(b"ab", n - 2));
-    assert!(!p.fits(b"ab", n - 1));
+    assert!(p.fits(b"ab", n - 6));
+    assert!(!p.fits(b"ab", n - 5));
     assert!(!p.fits(b"", u64::MAX));
     for endpoint in [
         "http://example.org",
@@ -413,3 +415,5 @@ fn response_limit_accepts_exact_fit_and_closes_unfinished_chunked_response_on_ov
         }
     }
 }
+
+mod meter;
