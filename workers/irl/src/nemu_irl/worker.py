@@ -124,6 +124,26 @@ def _bind_sources(parsed: dict[str, Json], text: str, source: RecordVersion) -> 
     return sources
 
 
+def parse_output(output: bytes, text: str, source: RecordVersion,
+                 limits: Limits) -> tuple[dict[str, Json], NodeSources]:
+    """Validate one complete wire output and locate its excerpts in the borrowed text."""
+    obj: object = json.loads(output.decode("utf-8"), object_pairs_hook=_unique,
+                             parse_float=_finite_number, parse_constant=_finite_number)
+    pending = [(obj, 0)]
+    while pending:
+        item, depth = pending.pop()
+        if depth > limits.max_depth:
+            raise ValueError("output_depth")
+        if isinstance(item, (dict, list)):
+            if len(item) > limits.max_items:
+                raise ValueError("output_items")
+            pending.extend((child, depth + 1) for child in
+                           (item.values() if isinstance(item, dict) else item))
+    _validator(wire_schema()).validate(obj)
+    parsed = cast(dict[str, Json], obj)
+    return parsed, _bind_sources(parsed, text, source)
+
+
 async def interpret(view: IrlInput, infer_local: LocalInference, *, producer: str,
                     producer_version: str, limits: Limits, max_output_bytes: int,
                     deadline_monotonic: float | None = None) -> RecordedCandidate:
@@ -201,22 +221,8 @@ async def interpret(view: IrlInput, infer_local: LocalInference, *, producer: st
         if deadline_monotonic is not None and monotonic() >= deadline_monotonic:
             raise TimeoutError
         complete = True
-        obj: object = json.loads(captured, object_pairs_hook=_unique,
-                                 parse_float=_finite_number, parse_constant=_finite_number)
-        pending = [(obj, 0)]
-        while pending:
-            item, depth = pending.pop()
-            if depth > limits.max_depth:
-                raise ValueError("output_depth")
-            if isinstance(item, (dict, list)):
-                if len(item) > limits.max_items:
-                    raise ValueError("output_items")
-                pending.extend((child, depth + 1) for child in
-                               (item.values() if isinstance(item, dict) else item))
-        _validator(schema).validate(obj)
-        parsed = cast(dict[str, Json], obj)
         source = RecordVersion(1, view.binding.branch_id, view.event.id, view.event.payload_ref)
-        sources = _bind_sources(parsed, view.payload.text, source)
+        parsed, sources = parse_output(bytes(captured), view.payload.text, source, limits)
         if not parsed["nodes"]:
             reason = "unresolved_source"
     except TimeoutError:

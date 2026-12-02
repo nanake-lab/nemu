@@ -844,6 +844,24 @@ V2-184 编号核对：2026-11-18 main `9a35cad2` 与全部 18 个开放 PR 的 d
 | --- | --- | --- |
 | V2-195 | v2.0 §§1、2.4、4、8、9.4；V2-79、V2-117；ADR 0004 §6、0033、0043 §4.1、0045 D1/D2、0047、0048 G05；11-26 用户决定及[11-28 仓库所有者确认](https://github.com/nanake-lab/nemu/pull/276#issuecomment-7234540631) | [ADR 0053](../adr/0053-expression-cards.md) 提议以固定卡片显示选择、单件材料与既有审批，跨窗默认开且可总关。只有绑定原投递的真实人类手势按外源回应入 H；显示和到期各记其可观察事实，失联不明记 UNKNOWN。Nemu 对 QO 要求创建者决定审批、原样载荷、带来源的结果与按游标恢复。**用户已定三项体验。** 首批同时上选择卡和单件展示卡，沿用现有审批卡。三种卡默认静音，独立轻提示音开关默认关闭，用户开启后仅在本次提示实际获准时才可响。她以后可以提起到期，只说已核实的事实，不推断用户看见、没看见或故意忽略。见[报告](../../reports/DESIGN-SURFACE-01/REPORT.md) |
 
+## IRL-CLOUD-01　IRL 图节点的解释资源与授权
+
+| 编号 | 依据 | 提议与状态 |
+| --- | --- | --- |
+| V2-197 | [ADR 0051](../adr/0051-irl-pipe-contract.md)；[来源授权核验](../../core/crates/core-types/tests/semantic_evidence/resolved.rs)；[#279 复核](https://github.com/nanake-lab/nemu/pull/279#issuecomment-7300164996) | IRL 图节点的 `SourceMetadataV2.producer` 取 `binding.environment.irl`，`validity` 取本次生效的 IRL 授权对象。远端使用 `profiles/remote/irl.disclosure.json` 原始字节的 `nemu.storage.raw-bytes-v1` 引用。宿主在启动时依次交给 worker，任一值变化即重新拉起；核心重算使用同一对引用。**待用户确认，随本 PR 合并。** |
+
+## REMOTE-01　远端文字通道
+
+| 编号 | 依据 | 提议与状态 |
+| --- | --- | --- |
+| V2-196 | 用户 11-30 决定；ADR 0042、ADR 0045 D5、ADR 0046 要求可逐字节重建实发请求；核心与 codex-bridge 之间没有说话管道契约。 | 过渡期模式 B 说话、IRL 远端后端与独处念头由 nemu-core 进程内的 `remote-text` 发出。codex-bridge 继续负责 Codex 模式 C 起草和助手。这调整了 ARCHITECTURE §4 进程表中 codex-bridge 的职责。待用户确认，随本 PR 合并。 |
+
+## P5-53 4/6　排练起点资源
+
+| 编号 | 依据 | 提议与状态 |
+| --- | --- | --- |
+| V2-198 | v2.0 §§2、6、8、13、16；ADR 0005、0010、0049；[#282 审查决定](https://github.com/nanake-lab/nemu/pull/282#issuecomment-7300860511) | **待用户确认（不阻塞）**。[断开阶段的排练资源](../../profiles/rehearsal/start.json)固定空 R、零 x。θ 的 b、g、τ 取 F 结构夹具，其余先验与通知阈值取 θ 编解码样例的零事件参数；完整 law 参数取首个合法 LawVersion 黄金向量。五个 Ω 角色各自标明未配置，config 引用资源原字节。F、G、C、J 都没接通时，阶段计算不会读取这些 θ、law 或 Ω 占位值，仅用于校验、摘要及记录；行为校准与身份均无此证据。接通 F、G、C 或 J 前，须先用用户确认的规律和 θ 换版，从 H 重算。 |
+
 ### P5-52 第 2/3 部分　时钟与可信恢复证据
 
 | 编号 | 位置与依据 | 新读法与状态 |

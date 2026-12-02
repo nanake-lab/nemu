@@ -100,6 +100,15 @@ fn failed_publication_keeps_d_for_reopen_then_commits_once_from_initial_root() {
         q.fast.is_none() || q.compiler.is_none()
     );
     assert!(handler.process_next(&mut writer).unwrap().is_empty());
+
+    // The production bootstrap can be retried after a real event commit.
+    let event_head = writer.head().unwrap();
+    drop((reader, handler, writer));
+    let mut reopened = Store::<Rehearsal>::open_temporary(&temp, "handler", config()).unwrap();
+    let cap = reopened.take_commit_capability().unwrap();
+    let first = core_runtime::rehearsal_start::publish(&mut reopened, &cap, limits()).unwrap();
+    assert_eq!(Some(core_types::scalar::hex(&first.digest.0)), old.0);
+    assert_eq!(reopened.head().unwrap(), event_head);
 }
 
 #[path = "handler/history.rs"]
