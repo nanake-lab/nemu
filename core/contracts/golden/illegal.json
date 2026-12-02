@@ -82887,5 +82887,3305 @@
         "max_depth": 32
       }
     }
+  },
+  {
+    "label": "missing-version",
+    "request": {
+      "name": "ClockReading",
+      "op": "encode",
+      "value": {
+        "scale": 1,
+        "source": {
+          "schema_version": 1,
+          "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+          "object_type": "fixture.clock-source",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "epoch": "mono-A",
+        "boot_id": "A",
+        "instance_id": "core-A",
+        "lower_ns": "10",
+        "upper_ns": "10"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-version",
+    "request": {
+      "name": "ClockReading",
+      "op": "encode",
+      "value": {
+        "schema_version": 2,
+        "scale": 1,
+        "source": {
+          "schema_version": 1,
+          "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+          "object_type": "fixture.clock-source",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "epoch": "mono-A",
+        "boot_id": "A",
+        "instance_id": "core-A",
+        "lower_ns": "10",
+        "upper_ns": "10"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-field",
+    "request": {
+      "name": "ClockReading",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "scale": 1,
+        "source": {
+          "schema_version": 1,
+          "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+          "object_type": "fixture.clock-source",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "epoch": "mono-A",
+        "boot_id": "A",
+        "instance_id": "core-A",
+        "lower_ns": "10",
+        "upper_ns": "10",
+        "undeclared": 0
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "missing-version",
+    "request": {
+      "name": "ClockTimeFact",
+      "op": "encode",
+      "value": {
+        "role": 4,
+        "subject": {
+          "schema_version": 1,
+          "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+          "object_type": "fixture.capture",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "observer_id": "local",
+        "evidence": {
+          "schema_version": 1,
+          "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+          "object_type": "fixture.trace",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "reading": {
+          "schema_version": 1,
+          "scale": 1,
+          "source": {
+            "schema_version": 1,
+            "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+            "object_type": "fixture.clock-source",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "epoch": "mono-A",
+          "boot_id": "A",
+          "instance_id": "core-A",
+          "lower_ns": "10",
+          "upper_ns": "10"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-version",
+    "request": {
+      "name": "ClockTimeFact",
+      "op": "encode",
+      "value": {
+        "schema_version": 2,
+        "role": 4,
+        "subject": {
+          "schema_version": 1,
+          "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+          "object_type": "fixture.capture",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "observer_id": "local",
+        "evidence": {
+          "schema_version": 1,
+          "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+          "object_type": "fixture.trace",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "reading": {
+          "schema_version": 1,
+          "scale": 1,
+          "source": {
+            "schema_version": 1,
+            "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+            "object_type": "fixture.clock-source",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "epoch": "mono-A",
+          "boot_id": "A",
+          "instance_id": "core-A",
+          "lower_ns": "10",
+          "upper_ns": "10"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-field",
+    "request": {
+      "name": "ClockTimeFact",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "role": 4,
+        "subject": {
+          "schema_version": 1,
+          "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+          "object_type": "fixture.capture",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "observer_id": "local",
+        "evidence": {
+          "schema_version": 1,
+          "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+          "object_type": "fixture.trace",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "reading": {
+          "schema_version": 1,
+          "scale": 1,
+          "source": {
+            "schema_version": 1,
+            "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+            "object_type": "fixture.clock-source",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "epoch": "mono-A",
+          "boot_id": "A",
+          "instance_id": "core-A",
+          "lower_ns": "10",
+          "upper_ns": "10"
+        },
+        "undeclared": 0
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "missing-version",
+    "request": {
+      "name": "ClockCheckpoint",
+      "op": "encode",
+      "value": {
+        "store_id": "fixture",
+        "branch_id": "test-branch-0",
+        "lineage": {
+          "schema_version": 1,
+          "lineage": 1,
+          "created_at_ns": "0"
+        },
+        "commit_id": "c0",
+        "committed_manifest": {
+          "schema_version": 1,
+          "digest": "0606060606060606060606060606060606060606060606060606060606060606",
+          "object_type": "fixture.snapshot",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "durable_ingress_frontier": {
+          "schema_version": 1,
+          "digest": "0707070707070707070707070707070707070707070707070707070707070707",
+          "object_type": "fixture.ingress-frontier",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "evidence_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "process_anchor_ns": "10",
+        "anchor_sample": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-version",
+    "request": {
+      "name": "ClockCheckpoint",
+      "op": "encode",
+      "value": {
+        "schema_version": 2,
+        "store_id": "fixture",
+        "branch_id": "test-branch-0",
+        "lineage": {
+          "schema_version": 1,
+          "lineage": 1,
+          "created_at_ns": "0"
+        },
+        "commit_id": "c0",
+        "committed_manifest": {
+          "schema_version": 1,
+          "digest": "0606060606060606060606060606060606060606060606060606060606060606",
+          "object_type": "fixture.snapshot",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "durable_ingress_frontier": {
+          "schema_version": 1,
+          "digest": "0707070707070707070707070707070707070707070707070707070707070707",
+          "object_type": "fixture.ingress-frontier",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "evidence_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "process_anchor_ns": "10",
+        "anchor_sample": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-field",
+    "request": {
+      "name": "ClockCheckpoint",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "store_id": "fixture",
+        "branch_id": "test-branch-0",
+        "lineage": {
+          "schema_version": 1,
+          "lineage": 1,
+          "created_at_ns": "0"
+        },
+        "commit_id": "c0",
+        "committed_manifest": {
+          "schema_version": 1,
+          "digest": "0606060606060606060606060606060606060606060606060606060606060606",
+          "object_type": "fixture.snapshot",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "durable_ingress_frontier": {
+          "schema_version": 1,
+          "digest": "0707070707070707070707070707070707070707070707070707070707070707",
+          "object_type": "fixture.ingress-frontier",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "evidence_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "process_anchor_ns": "10",
+        "anchor_sample": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        },
+        "undeclared": 0
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "missing-version",
+    "request": {
+      "name": "ClockElapsedRange",
+      "op": "encode",
+      "value": {
+        "lower_ns": "604800000000000",
+        "upper_ns": "604800000000000",
+        "nominal_ns": "604800000000000"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-version",
+    "request": {
+      "name": "ClockElapsedRange",
+      "op": "encode",
+      "value": {
+        "schema_version": 2,
+        "lower_ns": "604800000000000",
+        "upper_ns": "604800000000000",
+        "nominal_ns": "604800000000000"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-field",
+    "request": {
+      "name": "ClockElapsedRange",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "lower_ns": "604800000000000",
+        "upper_ns": "604800000000000",
+        "nominal_ns": "604800000000000",
+        "undeclared": 0
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "missing-version",
+    "request": {
+      "name": "ClockMappedEndpoints",
+      "op": "encode",
+      "value": {
+        "target_source": {
+          "schema_version": 1,
+          "digest": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+          "object_type": "fixture.continuous-scale",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "target_epoch": "continuous-0",
+        "start_transform": {
+          "schema_version": 1,
+          "digest": "1010101010101010101010101010101010101010101010101010101010101010",
+          "object_type": "fixture.before-boot-map",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "start_lower_ns": "-10",
+        "start_upper_ns": "-10",
+        "end_transform": {
+          "schema_version": 1,
+          "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "object_type": "fixture.after-boot-map",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "end_lower_ns": "604799999999990",
+        "end_upper_ns": "604799999999990"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-version",
+    "request": {
+      "name": "ClockMappedEndpoints",
+      "op": "encode",
+      "value": {
+        "schema_version": 2,
+        "target_source": {
+          "schema_version": 1,
+          "digest": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+          "object_type": "fixture.continuous-scale",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "target_epoch": "continuous-0",
+        "start_transform": {
+          "schema_version": 1,
+          "digest": "1010101010101010101010101010101010101010101010101010101010101010",
+          "object_type": "fixture.before-boot-map",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "start_lower_ns": "-10",
+        "start_upper_ns": "-10",
+        "end_transform": {
+          "schema_version": 1,
+          "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "object_type": "fixture.after-boot-map",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "end_lower_ns": "604799999999990",
+        "end_upper_ns": "604799999999990"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-field",
+    "request": {
+      "name": "ClockMappedEndpoints",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "target_source": {
+          "schema_version": 1,
+          "digest": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+          "object_type": "fixture.continuous-scale",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "target_epoch": "continuous-0",
+        "start_transform": {
+          "schema_version": 1,
+          "digest": "1010101010101010101010101010101010101010101010101010101010101010",
+          "object_type": "fixture.before-boot-map",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "start_lower_ns": "-10",
+        "start_upper_ns": "-10",
+        "end_transform": {
+          "schema_version": 1,
+          "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "object_type": "fixture.after-boot-map",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "end_lower_ns": "604799999999990",
+        "end_upper_ns": "604799999999990",
+        "undeclared": 0
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "missing-version",
+    "request": {
+      "name": "ClockRecoveryEvidence",
+      "op": "encode",
+      "value": {
+        "method": 1,
+        "checkpoint": {
+          "schema_version": 1,
+          "object_type": "echo.clock-checkpoint",
+          "resource_version": "1",
+          "digest": "56ceeb5c5e208aab011bde51faad29782372314509f34c025bffafeee95f315f",
+          "byte_length": "1078"
+        },
+        "start": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        },
+        "end": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "604800000000010",
+            "upper_ns": "604800000000010"
+          }
+        },
+        "elapsed": {
+          "schema_version": 1,
+          "lower_ns": "604800000000000",
+          "upper_ns": "604800000000000",
+          "nominal_ns": "604800000000000"
+        },
+        "proof": {
+          "schema_version": 1,
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-version",
+    "request": {
+      "name": "ClockRecoveryEvidence",
+      "op": "encode",
+      "value": {
+        "schema_version": 2,
+        "method": 1,
+        "checkpoint": {
+          "schema_version": 1,
+          "object_type": "echo.clock-checkpoint",
+          "resource_version": "1",
+          "digest": "56ceeb5c5e208aab011bde51faad29782372314509f34c025bffafeee95f315f",
+          "byte_length": "1078"
+        },
+        "start": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        },
+        "end": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "604800000000010",
+            "upper_ns": "604800000000010"
+          }
+        },
+        "elapsed": {
+          "schema_version": 1,
+          "lower_ns": "604800000000000",
+          "upper_ns": "604800000000000",
+          "nominal_ns": "604800000000000"
+        },
+        "proof": {
+          "schema_version": 1,
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-field",
+    "request": {
+      "name": "ClockRecoveryEvidence",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "method": 1,
+        "checkpoint": {
+          "schema_version": 1,
+          "object_type": "echo.clock-checkpoint",
+          "resource_version": "1",
+          "digest": "56ceeb5c5e208aab011bde51faad29782372314509f34c025bffafeee95f315f",
+          "byte_length": "1078"
+        },
+        "start": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        },
+        "end": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "604800000000010",
+            "upper_ns": "604800000000010"
+          }
+        },
+        "elapsed": {
+          "schema_version": 1,
+          "lower_ns": "604800000000000",
+          "upper_ns": "604800000000000",
+          "nominal_ns": "604800000000000"
+        },
+        "proof": {
+          "schema_version": 1,
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "undeclared": 0
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "missing-version",
+    "request": {
+      "name": "ClockCoverage",
+      "op": "encode",
+      "value": {
+        "kind": 1,
+        "branch_id": "test-branch-0",
+        "process_epoch": "p",
+        "start_ns": "10",
+        "end_ns": "604800000000010",
+        "proof": {
+          "schema_version": 1,
+          "digest": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+          "object_type": "fixture.lifecycle-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "boot_id": "A",
+        "instance_id": "core-A"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-version",
+    "request": {
+      "name": "ClockCoverage",
+      "op": "encode",
+      "value": {
+        "schema_version": 2,
+        "kind": 1,
+        "branch_id": "test-branch-0",
+        "process_epoch": "p",
+        "start_ns": "10",
+        "end_ns": "604800000000010",
+        "proof": {
+          "schema_version": 1,
+          "digest": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+          "object_type": "fixture.lifecycle-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "boot_id": "A",
+        "instance_id": "core-A"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-field",
+    "request": {
+      "name": "ClockCoverage",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "kind": 1,
+        "branch_id": "test-branch-0",
+        "process_epoch": "p",
+        "start_ns": "10",
+        "end_ns": "604800000000010",
+        "proof": {
+          "schema_version": 1,
+          "digest": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+          "object_type": "fixture.lifecycle-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "boot_id": "A",
+        "instance_id": "core-A",
+        "undeclared": 0
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "missing-version",
+    "request": {
+      "name": "ClockGapBound",
+      "op": "encode",
+      "value": {
+        "branch_id": "test-branch-0",
+        "gap_id": "tail",
+        "lower_ns": "1",
+        "upper_ns": "4",
+        "evidence": {
+          "schema_version": 1,
+          "digest": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+          "object_type": "fixture.gap-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-version",
+    "request": {
+      "name": "ClockGapBound",
+      "op": "encode",
+      "value": {
+        "schema_version": 2,
+        "branch_id": "test-branch-0",
+        "gap_id": "tail",
+        "lower_ns": "1",
+        "upper_ns": "4",
+        "evidence": {
+          "schema_version": 1,
+          "digest": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+          "object_type": "fixture.gap-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-field",
+    "request": {
+      "name": "ClockGapBound",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "branch_id": "test-branch-0",
+        "gap_id": "tail",
+        "lower_ns": "1",
+        "upper_ns": "4",
+        "evidence": {
+          "schema_version": 1,
+          "digest": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+          "object_type": "fixture.gap-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "undeclared": 0
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "missing-version",
+    "request": {
+      "name": "ClockGapTerm",
+      "op": "encode",
+      "value": {
+        "gap_id": "gap-0",
+        "coefficient": "1"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-version",
+    "request": {
+      "name": "ClockGapTerm",
+      "op": "encode",
+      "value": {
+        "schema_version": 2,
+        "gap_id": "gap-0",
+        "coefficient": "1"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-field",
+    "request": {
+      "name": "ClockGapTerm",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "gap_id": "gap-0",
+        "coefficient": "1",
+        "undeclared": 0
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "missing-version",
+    "request": {
+      "name": "ClockSegmentDuration",
+      "op": "encode",
+      "value": {
+        "branch_id": "test-branch-0",
+        "segment": {
+          "schema_version": 1,
+          "digest": "0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d",
+          "object_type": "fixture.segment",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "constant_ns": "0",
+        "terms": [
+          {
+            "schema_version": 1,
+            "gap_id": "tail",
+            "coefficient": "1"
+          }
+        ]
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-version",
+    "request": {
+      "name": "ClockSegmentDuration",
+      "op": "encode",
+      "value": {
+        "schema_version": 2,
+        "branch_id": "test-branch-0",
+        "segment": {
+          "schema_version": 1,
+          "digest": "0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d",
+          "object_type": "fixture.segment",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "constant_ns": "0",
+        "terms": [
+          {
+            "schema_version": 1,
+            "gap_id": "tail",
+            "coefficient": "1"
+          }
+        ]
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown-field",
+    "request": {
+      "name": "ClockSegmentDuration",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "branch_id": "test-branch-0",
+        "segment": {
+          "schema_version": 1,
+          "digest": "0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d",
+          "object_type": "fixture.segment",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "constant_ns": "0",
+        "terms": [
+          {
+            "schema_version": 1,
+            "gap_id": "tail",
+            "coefficient": "1"
+          }
+        ],
+        "undeclared": 0
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "missing both bounds",
+    "request": {
+      "name": "ClockReading",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "scale": 1,
+        "source": {
+          "schema_version": 1,
+          "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+          "object_type": "fixture.clock-source",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "epoch": "mono-A",
+        "boot_id": "A",
+        "instance_id": "core-A"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "reversed adjacent large offsets",
+    "request": {
+      "name": "ClockReading",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "scale": 1,
+        "source": {
+          "schema_version": 1,
+          "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+          "object_type": "fixture.clock-source",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "epoch": "mono-A",
+        "boot_id": "A",
+        "instance_id": "core-A",
+        "lower_ns": "9223372036854775809",
+        "upper_ns": "9223372036854775808"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "calendar scalar on monotonic axis",
+    "request": {
+      "name": "ClockReading",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "scale": 1,
+        "source": {
+          "schema_version": 1,
+          "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+          "object_type": "fixture.clock-source",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "epoch": "mono-A",
+        "boot_id": "A",
+        "instance_id": "core-A",
+        "lower_ns": "10",
+        "upper_ns": "10",
+        "lower_calendar_ns": "-1"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "negative run interval",
+    "request": {
+      "name": "ClockCoverage",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "kind": 1,
+        "branch_id": "test-branch-0",
+        "process_epoch": "p",
+        "start_ns": "10",
+        "end_ns": "9",
+        "proof": {
+          "schema_version": 1,
+          "digest": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+          "object_type": "fixture.lifecycle-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "boot_id": "A",
+        "instance_id": "core-A"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "run without instance",
+    "request": {
+      "name": "ClockCoverage",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "kind": 1,
+        "branch_id": "test-branch-0",
+        "process_epoch": "p",
+        "start_ns": "10",
+        "end_ns": "604800000000010",
+        "proof": {
+          "schema_version": 1,
+          "digest": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+          "object_type": "fixture.lifecycle-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "boot_id": "A"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown promoted to run",
+    "request": {
+      "name": "ClockCoverage",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "kind": 1,
+        "branch_id": "test-branch-0",
+        "process_epoch": "p",
+        "start_ns": "10",
+        "end_ns": "604800000000010",
+        "proof": {
+          "schema_version": 1,
+          "digest": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+          "object_type": "fixture.lifecycle-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "boot_id": "A",
+        "instance_id": "core-A",
+        "gap_id": "tail"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "nominal outside credible bounds",
+    "request": {
+      "name": "ClockElapsedRange",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "lower_ns": "2",
+        "upper_ns": "4",
+        "nominal_ns": "5"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "single sided elapsed",
+    "request": {
+      "name": "ClockElapsedRange",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "lower_ns": "0"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "reversed gap bounds",
+    "request": {
+      "name": "ClockGapBound",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "branch_id": "test-branch-0",
+        "gap_id": "tail",
+        "lower_ns": "1",
+        "upper_ns": "0",
+        "evidence": {
+          "schema_version": 1,
+          "digest": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+          "object_type": "fixture.gap-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "duplicate shared gap in one expression",
+    "request": {
+      "name": "ClockSegmentDuration",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "branch_id": "test-branch-0",
+        "segment": {
+          "schema_version": 1,
+          "digest": "0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d",
+          "object_type": "fixture.segment",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "constant_ns": "0",
+        "terms": [
+          {
+            "schema_version": 1,
+            "gap_id": "tail",
+            "coefficient": "1"
+          },
+          {
+            "schema_version": 1,
+            "gap_id": "tail",
+            "coefficient": "1"
+          }
+        ]
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "zero gap coefficient",
+    "request": {
+      "name": "ClockGapTerm",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "gap_id": "tail",
+        "coefficient": "0"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "invalid direct endpoint boot_id",
+    "request": {
+      "name": "ClockRecoveryEvidence",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "method": 1,
+        "checkpoint": {
+          "schema_version": 1,
+          "object_type": "echo.clock-checkpoint",
+          "resource_version": "1",
+          "digest": "56ceeb5c5e208aab011bde51faad29782372314509f34c025bffafeee95f315f",
+          "byte_length": "1078"
+        },
+        "start": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        },
+        "end": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "B",
+            "instance_id": "core-A",
+            "lower_ns": "604800000000010",
+            "upper_ns": "604800000000010"
+          }
+        },
+        "elapsed": {
+          "schema_version": 1,
+          "lower_ns": "604800000000000",
+          "upper_ns": "604800000000000",
+          "nominal_ns": "604800000000000"
+        },
+        "proof": {
+          "schema_version": 1,
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "invalid direct endpoint epoch",
+    "request": {
+      "name": "ClockRecoveryEvidence",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "method": 1,
+        "checkpoint": {
+          "schema_version": 1,
+          "object_type": "echo.clock-checkpoint",
+          "resource_version": "1",
+          "digest": "56ceeb5c5e208aab011bde51faad29782372314509f34c025bffafeee95f315f",
+          "byte_length": "1078"
+        },
+        "start": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        },
+        "end": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "other",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "604800000000010",
+            "upper_ns": "604800000000010"
+          }
+        },
+        "elapsed": {
+          "schema_version": 1,
+          "lower_ns": "604800000000000",
+          "upper_ns": "604800000000000",
+          "nominal_ns": "604800000000000"
+        },
+        "proof": {
+          "schema_version": 1,
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "invalid direct endpoint source",
+    "request": {
+      "name": "ClockRecoveryEvidence",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "method": 1,
+        "checkpoint": {
+          "schema_version": 1,
+          "object_type": "echo.clock-checkpoint",
+          "resource_version": "1",
+          "digest": "56ceeb5c5e208aab011bde51faad29782372314509f34c025bffafeee95f315f",
+          "byte_length": "1078"
+        },
+        "start": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        },
+        "end": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+              "object_type": "fixture.wrong",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "604800000000010",
+            "upper_ns": "604800000000010"
+          }
+        },
+        "elapsed": {
+          "schema_version": 1,
+          "lower_ns": "604800000000000",
+          "upper_ns": "604800000000000",
+          "nominal_ns": "604800000000000"
+        },
+        "proof": {
+          "schema_version": 1,
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "invalid direct endpoint lower_ns",
+    "request": {
+      "name": "ClockRecoveryEvidence",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "method": 1,
+        "checkpoint": {
+          "schema_version": 1,
+          "object_type": "echo.clock-checkpoint",
+          "resource_version": "1",
+          "digest": "56ceeb5c5e208aab011bde51faad29782372314509f34c025bffafeee95f315f",
+          "byte_length": "1078"
+        },
+        "start": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        },
+        "end": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "0",
+            "upper_ns": "0"
+          }
+        },
+        "elapsed": {
+          "schema_version": 1,
+          "lower_ns": "604800000000000",
+          "upper_ns": "604800000000000",
+          "nominal_ns": "604800000000000"
+        },
+        "proof": {
+          "schema_version": 1,
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "invalid direct endpoint upper_ns",
+    "request": {
+      "name": "ClockRecoveryEvidence",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "method": 1,
+        "checkpoint": {
+          "schema_version": 1,
+          "object_type": "echo.clock-checkpoint",
+          "resource_version": "1",
+          "digest": "56ceeb5c5e208aab011bde51faad29782372314509f34c025bffafeee95f315f",
+          "byte_length": "1078"
+        },
+        "start": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        },
+        "end": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "604800000000010",
+            "upper_ns": "9"
+          }
+        },
+        "elapsed": {
+          "schema_version": 1,
+          "lower_ns": "604800000000000",
+          "upper_ns": "604800000000000",
+          "nominal_ns": "604800000000000"
+        },
+        "proof": {
+          "schema_version": 1,
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "cross-epoch without mapping",
+    "request": {
+      "name": "ClockRecoveryEvidence",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "method": 2,
+        "checkpoint": {
+          "schema_version": 1,
+          "object_type": "echo.clock-checkpoint",
+          "resource_version": "1",
+          "digest": "91fe992c35a3ad28115e9866291d0e5e628d859ffc8d95566ce5e69e31e752cf",
+          "byte_length": "1078"
+        },
+        "start": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        },
+        "end": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-B",
+            "boot_id": "B",
+            "instance_id": "core-B",
+            "lower_ns": "0",
+            "upper_ns": "0"
+          }
+        },
+        "elapsed": {
+          "schema_version": 1,
+          "lower_ns": "604800000000000",
+          "upper_ns": "604800000000000",
+          "nominal_ns": "604800000000000"
+        },
+        "proof": {
+          "schema_version": 1,
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unrelated object as checkpoint",
+    "request": {
+      "name": "ClockRecoveryEvidence",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "method": 2,
+        "checkpoint": {
+          "schema_version": 1,
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "start": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        },
+        "end": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-B",
+            "boot_id": "B",
+            "instance_id": "core-B",
+            "lower_ns": "0",
+            "upper_ns": "0"
+          }
+        },
+        "elapsed": {
+          "schema_version": 1,
+          "lower_ns": "604800000000000",
+          "upper_ns": "604800000000000",
+          "nominal_ns": "604800000000000"
+        },
+        "proof": {
+          "schema_version": 1,
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "mapping": {
+          "schema_version": 1,
+          "target_source": {
+            "schema_version": 1,
+            "digest": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+            "object_type": "fixture.continuous-scale",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "target_epoch": "continuous",
+          "start_transform": {
+            "schema_version": 1,
+            "digest": "1010101010101010101010101010101010101010101010101010101010101010",
+            "object_type": "fixture.before-boot-map",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "start_lower_ns": "-10",
+          "start_upper_ns": "-10",
+          "end_transform": {
+            "schema_version": 1,
+            "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "object_type": "fixture.after-boot-map",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "end_lower_ns": "604799999999990",
+          "end_upper_ns": "604799999999990"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "terminal self-declared trust",
+    "request": {
+      "name": "ClockRecoveryEvidence",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "method": 2,
+        "checkpoint": {
+          "schema_version": 1,
+          "object_type": "echo.clock-checkpoint",
+          "resource_version": "1",
+          "digest": "91fe992c35a3ad28115e9866291d0e5e628d859ffc8d95566ce5e69e31e752cf",
+          "byte_length": "1078"
+        },
+        "start": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        },
+        "end": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-B",
+            "boot_id": "B",
+            "instance_id": "core-B",
+            "lower_ns": "0",
+            "upper_ns": "0"
+          }
+        },
+        "elapsed": {
+          "schema_version": 1,
+          "lower_ns": "604800000000000",
+          "upper_ns": "604800000000000",
+          "nominal_ns": "604800000000000"
+        },
+        "proof": {
+          "schema_version": 1,
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "mapping": {
+          "schema_version": 1,
+          "target_source": {
+            "schema_version": 1,
+            "digest": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+            "object_type": "fixture.continuous-scale",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "target_epoch": "continuous",
+          "start_transform": {
+            "schema_version": 1,
+            "digest": "1010101010101010101010101010101010101010101010101010101010101010",
+            "object_type": "fixture.before-boot-map",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "start_lower_ns": "-10",
+          "start_upper_ns": "-10",
+          "end_transform": {
+            "schema_version": 1,
+            "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "object_type": "fixture.after-boot-map",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "end_lower_ns": "604799999999990",
+          "end_upper_ns": "604799999999990"
+        },
+        "trusted": true
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "unknown and located",
+    "request": {
+      "name": "ClockTimeFact",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "role": 4,
+        "subject": {
+          "schema_version": 1,
+          "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+          "object_type": "fixture.capture",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "observer_id": "local",
+        "evidence": {
+          "schema_version": 1,
+          "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+          "object_type": "fixture.trace",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "reading": {
+          "schema_version": 1,
+          "scale": 1,
+          "source": {
+            "schema_version": 1,
+            "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+            "object_type": "fixture.clock-source",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "epoch": "mono-B",
+          "boot_id": "B",
+          "instance_id": "core-B",
+          "lower_ns": "0",
+          "upper_ns": "0"
+        },
+        "unknown_reason": "no sample"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "completion is not the process anchor",
+    "request": {
+      "name": "ClockCheckpoint",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "store_id": "fixture",
+        "branch_id": "test-branch-0",
+        "lineage": {
+          "schema_version": 1,
+          "lineage": 1,
+          "created_at_ns": "0"
+        },
+        "commit_id": "c0",
+        "committed_manifest": {
+          "schema_version": 1,
+          "digest": "0606060606060606060606060606060606060606060606060606060606060606",
+          "object_type": "fixture.snapshot",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "durable_ingress_frontier": {
+          "schema_version": 1,
+          "digest": "0707070707070707070707070707070707070707070707070707070707070707",
+          "object_type": "fixture.ingress-frontier",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "evidence_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "process_anchor_ns": "10",
+        "anchor_sample": {
+          "schema_version": 1,
+          "role": 5,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-B",
+            "boot_id": "B",
+            "instance_id": "core-B",
+            "lower_ns": "0",
+            "upper_ns": "0"
+          }
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "reversed mapped endpoint",
+    "request": {
+      "name": "ClockRecoveryEvidence",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "method": 2,
+        "checkpoint": {
+          "schema_version": 1,
+          "object_type": "echo.clock-checkpoint",
+          "resource_version": "1",
+          "digest": "91fe992c35a3ad28115e9866291d0e5e628d859ffc8d95566ce5e69e31e752cf",
+          "byte_length": "1078"
+        },
+        "start": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        },
+        "end": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-B",
+            "boot_id": "B",
+            "instance_id": "core-B",
+            "lower_ns": "0",
+            "upper_ns": "0"
+          }
+        },
+        "elapsed": {
+          "schema_version": 1,
+          "lower_ns": "604800000000000",
+          "upper_ns": "604800000000000",
+          "nominal_ns": "604800000000000"
+        },
+        "proof": {
+          "schema_version": 1,
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "mapping": {
+          "schema_version": 1,
+          "target_source": {
+            "schema_version": 1,
+            "digest": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+            "object_type": "fixture.continuous-scale",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "target_epoch": "continuous",
+          "start_transform": {
+            "schema_version": 1,
+            "digest": "1010101010101010101010101010101010101010101010101010101010101010",
+            "object_type": "fixture.before-boot-map",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "start_lower_ns": "-10",
+          "start_upper_ns": "-10",
+          "end_transform": {
+            "schema_version": 1,
+            "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "object_type": "fixture.after-boot-map",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "end_lower_ns": "604799999999990",
+          "end_upper_ns": "0"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "range exceeds mapped endpoint evidence",
+    "request": {
+      "name": "ClockRecoveryEvidence",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "method": 2,
+        "checkpoint": {
+          "schema_version": 1,
+          "object_type": "echo.clock-checkpoint",
+          "resource_version": "1",
+          "digest": "91fe992c35a3ad28115e9866291d0e5e628d859ffc8d95566ce5e69e31e752cf",
+          "byte_length": "1078"
+        },
+        "start": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        },
+        "end": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-B",
+            "boot_id": "B",
+            "instance_id": "core-B",
+            "lower_ns": "0",
+            "upper_ns": "0"
+          }
+        },
+        "elapsed": {
+          "schema_version": 1,
+          "lower_ns": "0",
+          "upper_ns": "18446744073709551615"
+        },
+        "proof": {
+          "schema_version": 1,
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "mapping": {
+          "schema_version": 1,
+          "target_source": {
+            "schema_version": 1,
+            "digest": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+            "object_type": "fixture.continuous-scale",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "target_epoch": "continuous",
+          "start_transform": {
+            "schema_version": 1,
+            "digest": "1010101010101010101010101010101010101010101010101010101010101010",
+            "object_type": "fixture.before-boot-map",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "start_lower_ns": "-10",
+          "start_upper_ns": "-10",
+          "end_transform": {
+            "schema_version": 1,
+            "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "object_type": "fixture.after-boot-map",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "end_lower_ns": "604799999999990",
+          "end_upper_ns": "604799999999990"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
+  },
+  {
+    "label": "integer overflow",
+    "request": {
+      "name": "ClockElapsedRange",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "lower_ns": "0",
+        "upper_ns": "18446744073709551616"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    }
   }
 ]

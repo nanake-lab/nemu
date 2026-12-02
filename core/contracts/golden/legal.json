@@ -109175,5 +109175,3238 @@
         }
       }
     }
+  },
+  {
+    "request": {
+      "name": "ClockReading",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "scale": 1,
+        "source": {
+          "schema_version": 1,
+          "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+          "object_type": "fixture.clock-source",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "epoch": "mono-A",
+        "boot_id": "A",
+        "instance_id": "core-A",
+        "lower_ns": "10",
+        "upper_ns": "10"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000120000006563686f2e636c6f636b2d72656164696e6701000000740000004e435631010000000f0000006563686f2e6f626a6563742d726566200000001e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e14000000666978747572652e636c6f636b2d736f757263651100000073796e7468657469632d616472303033356400000000000000060000006d6f6e6f2d410101000000410106000000636f72652d41010a00000000000000010a000000000000000000",
+      "digest": "8436c1bb3b5e23b32e59611381683468768d87872435724230debc486d41b54b",
+      "ok": true,
+      "protobuf": "080110011a4f080112201e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1a14666978747572652e636c6f636b2d736f75726365221173796e7468657469632d61647230303335286422066d6f6e6f2d412a01413206636f72652d41380a400a",
+      "value": {
+        "boot_id": "A",
+        "epoch": "mono-A",
+        "instance_id": "core-A",
+        "lower_ns": "10",
+        "scale": 1,
+        "schema_version": 1,
+        "source": {
+          "byte_length": "100",
+          "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+          "object_type": "fixture.clock-source",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "upper_ns": "10"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockReading",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "scale": 1,
+        "source": {
+          "schema_version": 1,
+          "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+          "object_type": "fixture.clock-source",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "epoch": "mono-A",
+        "boot_id": "A",
+        "instance_id": "core-A",
+        "lower_ns": "10",
+        "upper_ns": "10"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000120000006563686f2e636c6f636b2d72656164696e6701000000740000004e435631010000000f0000006563686f2e6f626a6563742d726566200000001f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f14000000666978747572652e636c6f636b2d736f757263651100000073796e7468657469632d616472303033356400000000000000060000006d6f6e6f2d410101000000410106000000636f72652d41010a00000000000000010a000000000000000000",
+      "digest": "2a06139273b9cb2ec81f86f820cee19b05b6512b63e6c68320da6ef8478ef165",
+      "ok": true,
+      "protobuf": "080110011a4f080112201f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1a14666978747572652e636c6f636b2d736f75726365221173796e7468657469632d61647230303335286422066d6f6e6f2d412a01413206636f72652d41380a400a",
+      "value": {
+        "boot_id": "A",
+        "epoch": "mono-A",
+        "instance_id": "core-A",
+        "lower_ns": "10",
+        "scale": 1,
+        "schema_version": 1,
+        "source": {
+          "byte_length": "100",
+          "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+          "object_type": "fixture.clock-source",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "upper_ns": "10"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockReading",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "scale": 1,
+        "source": {
+          "schema_version": 1,
+          "digest": "2020202020202020202020202020202020202020202020202020202020202020",
+          "object_type": "fixture.clock-source",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "epoch": "mono-A",
+        "boot_id": "A",
+        "instance_id": "core-A",
+        "lower_ns": "10",
+        "upper_ns": "10"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000120000006563686f2e636c6f636b2d72656164696e6701000000740000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000202020202020202020202020202020202020202020202020202020202020202014000000666978747572652e636c6f636b2d736f757263651100000073796e7468657469632d616472303033356400000000000000060000006d6f6e6f2d410101000000410106000000636f72652d41010a00000000000000010a000000000000000000",
+      "digest": "e37bd473b05441838231ea8ef2098f23ebd2bf6282b10767a84c779767fe6328",
+      "ok": true,
+      "protobuf": "080110011a4f0801122020202020202020202020202020202020202020202020202020202020202020201a14666978747572652e636c6f636b2d736f75726365221173796e7468657469632d61647230303335286422066d6f6e6f2d412a01413206636f72652d41380a400a",
+      "value": {
+        "boot_id": "A",
+        "epoch": "mono-A",
+        "instance_id": "core-A",
+        "lower_ns": "10",
+        "scale": 1,
+        "schema_version": 1,
+        "source": {
+          "byte_length": "100",
+          "digest": "2020202020202020202020202020202020202020202020202020202020202020",
+          "object_type": "fixture.clock-source",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "upper_ns": "10"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockTimeFact",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "role": 4,
+        "subject": {
+          "schema_version": 1,
+          "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+          "object_type": "fixture.capture",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "observer_id": "local",
+        "evidence": {
+          "schema_version": 1,
+          "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+          "object_type": "fixture.trace",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "reading": {
+          "schema_version": 1,
+          "scale": 1,
+          "source": {
+            "schema_version": 1,
+            "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+            "object_type": "fixture.clock-source",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "epoch": "mono-A",
+          "boot_id": "A",
+          "instance_id": "core-A",
+          "lower_ns": "10",
+          "upper_ns": "10"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000140000006563686f2e636c6f636b2d74696d652d66616374040000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000004040404040404040404040404040404040404040404040404040404040404040f000000666978747572652e636170747572651100000073796e7468657469632d616472303033356400000000000000050000006c6f63616c6d0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000005050505050505050505050505050505050505050505050505050505050505050d000000666978747572652e74726163651100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000008000000c90000004e43563101000000120000006563686f2e636c6f636b2d72656164696e6701000000740000004e435631010000000f0000006563686f2e6f626a6563742d726566200000001e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e14000000666978747572652e636c6f636b2d736f757263651100000073796e7468657469632d616472303033356400000000000000060000006d6f6e6f2d410101000000410106000000636f72652d41010a00000000000000010a000000000000000000",
+      "digest": "bbdfa5b8de440fa35ac0f3db0f65fea47543957f46a75b1c39f7f7f78a8044c1",
+      "ok": true,
+      "protobuf": "080110041a4a0801122004040404040404040404040404040404040404040404040404040404040404041a0f666978747572652e63617074757265221173796e7468657469632d61647230303335286422056c6f63616c2a480801122005050505050505050505050505050505050505050505050505050505050505051a0d666978747572652e7472616365221173796e7468657469632d616472303033352864324a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864426c080110011a4f080112201e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1a14666978747572652e636c6f636b2d736f75726365221173796e7468657469632d61647230303335286422066d6f6e6f2d412a01413206636f72652d41380a400a",
+      "value": {
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "evidence": {
+          "byte_length": "100",
+          "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+          "object_type": "fixture.trace",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "observer_id": "local",
+        "reading": {
+          "boot_id": "A",
+          "epoch": "mono-A",
+          "instance_id": "core-A",
+          "lower_ns": "10",
+          "scale": 1,
+          "schema_version": 1,
+          "source": {
+            "byte_length": "100",
+            "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+            "object_type": "fixture.clock-source",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "upper_ns": "10"
+        },
+        "role": 4,
+        "schema_version": 1,
+        "subject": {
+          "byte_length": "100",
+          "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+          "object_type": "fixture.capture",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockTimeFact",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "role": 4,
+        "subject": {
+          "schema_version": 1,
+          "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+          "object_type": "fixture.capture",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "observer_id": "local",
+        "evidence": {
+          "schema_version": 1,
+          "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+          "object_type": "fixture.trace",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "reading": {
+          "schema_version": 1,
+          "scale": 1,
+          "source": {
+            "schema_version": 1,
+            "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+            "object_type": "fixture.clock-source",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "epoch": "mono-A",
+          "boot_id": "A",
+          "instance_id": "core-A",
+          "lower_ns": "10",
+          "upper_ns": "10"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000140000006563686f2e636c6f636b2d74696d652d66616374040000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000004040404040404040404040404040404040404040404040404040404040404040f000000666978747572652e636170747572651100000073796e7468657469632d616472303033356400000000000000050000006c6f63616c6d0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000005050505050505050505050505050505050505050505050505050505050505050d000000666978747572652e74726163651100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000008000000c90000004e43563101000000120000006563686f2e636c6f636b2d72656164696e6701000000740000004e435631010000000f0000006563686f2e6f626a6563742d726566200000001f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f14000000666978747572652e636c6f636b2d736f757263651100000073796e7468657469632d616472303033356400000000000000060000006d6f6e6f2d410101000000410106000000636f72652d41010a00000000000000010a000000000000000000",
+      "digest": "98b6cd7e916bbecbbb671505be37aa2005beb084bee8c838230b1faaf7e120fa",
+      "ok": true,
+      "protobuf": "080110041a4a0801122004040404040404040404040404040404040404040404040404040404040404041a0f666978747572652e63617074757265221173796e7468657469632d61647230303335286422056c6f63616c2a480801122005050505050505050505050505050505050505050505050505050505050505051a0d666978747572652e7472616365221173796e7468657469632d616472303033352864324a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864426c080110011a4f080112201f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1a14666978747572652e636c6f636b2d736f75726365221173796e7468657469632d61647230303335286422066d6f6e6f2d412a01413206636f72652d41380a400a",
+      "value": {
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "evidence": {
+          "byte_length": "100",
+          "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+          "object_type": "fixture.trace",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "observer_id": "local",
+        "reading": {
+          "boot_id": "A",
+          "epoch": "mono-A",
+          "instance_id": "core-A",
+          "lower_ns": "10",
+          "scale": 1,
+          "schema_version": 1,
+          "source": {
+            "byte_length": "100",
+            "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+            "object_type": "fixture.clock-source",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "upper_ns": "10"
+        },
+        "role": 4,
+        "schema_version": 1,
+        "subject": {
+          "byte_length": "100",
+          "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+          "object_type": "fixture.capture",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockTimeFact",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "role": 4,
+        "subject": {
+          "schema_version": 1,
+          "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+          "object_type": "fixture.capture",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "observer_id": "local",
+        "evidence": {
+          "schema_version": 1,
+          "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+          "object_type": "fixture.trace",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "reading": {
+          "schema_version": 1,
+          "scale": 1,
+          "source": {
+            "schema_version": 1,
+            "digest": "2020202020202020202020202020202020202020202020202020202020202020",
+            "object_type": "fixture.clock-source",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "epoch": "mono-A",
+          "boot_id": "A",
+          "instance_id": "core-A",
+          "lower_ns": "10",
+          "upper_ns": "10"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000140000006563686f2e636c6f636b2d74696d652d66616374040000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000004040404040404040404040404040404040404040404040404040404040404040f000000666978747572652e636170747572651100000073796e7468657469632d616472303033356400000000000000050000006c6f63616c6d0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000005050505050505050505050505050505050505050505050505050505050505050d000000666978747572652e74726163651100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000008000000c90000004e43563101000000120000006563686f2e636c6f636b2d72656164696e6701000000740000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000202020202020202020202020202020202020202020202020202020202020202014000000666978747572652e636c6f636b2d736f757263651100000073796e7468657469632d616472303033356400000000000000060000006d6f6e6f2d410101000000410106000000636f72652d41010a00000000000000010a000000000000000000",
+      "digest": "a3d63899d3fa49898fe905120ed0020fce414452d97d40ebd2e4ec15e5815dec",
+      "ok": true,
+      "protobuf": "080110041a4a0801122004040404040404040404040404040404040404040404040404040404040404041a0f666978747572652e63617074757265221173796e7468657469632d61647230303335286422056c6f63616c2a480801122005050505050505050505050505050505050505050505050505050505050505051a0d666978747572652e7472616365221173796e7468657469632d616472303033352864324a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864426c080110011a4f0801122020202020202020202020202020202020202020202020202020202020202020201a14666978747572652e636c6f636b2d736f75726365221173796e7468657469632d61647230303335286422066d6f6e6f2d412a01413206636f72652d41380a400a",
+      "value": {
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "evidence": {
+          "byte_length": "100",
+          "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+          "object_type": "fixture.trace",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "observer_id": "local",
+        "reading": {
+          "boot_id": "A",
+          "epoch": "mono-A",
+          "instance_id": "core-A",
+          "lower_ns": "10",
+          "scale": 1,
+          "schema_version": 1,
+          "source": {
+            "byte_length": "100",
+            "digest": "2020202020202020202020202020202020202020202020202020202020202020",
+            "object_type": "fixture.clock-source",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "upper_ns": "10"
+        },
+        "role": 4,
+        "schema_version": 1,
+        "subject": {
+          "byte_length": "100",
+          "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+          "object_type": "fixture.capture",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockCheckpoint",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "store_id": "fixture",
+        "branch_id": "test-branch-0",
+        "lineage": {
+          "schema_version": 1,
+          "lineage": 1,
+          "created_at_ns": "0"
+        },
+        "commit_id": "c0",
+        "committed_manifest": {
+          "schema_version": 1,
+          "digest": "0606060606060606060606060606060606060606060606060606060606060606",
+          "object_type": "fixture.snapshot",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "durable_ingress_frontier": {
+          "schema_version": 1,
+          "digest": "0707070707070707070707070707070707070707070707070707070707070707",
+          "object_type": "fixture.ingress-frontier",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "evidence_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "process_anchor_ns": "10",
+        "anchor_sample": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000150000006563686f2e636c6f636b2d636865636b706f696e7407000000666978747572650d000000746573742d6272616e63682d302a0000004e435631010000000f0000006563686f2e6c696e656167652d7632010000000000000000000000000000020000006330700000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000060606060606060606060606060606060606060606060606060606060606060610000000666978747572652e736e617073686f741100000073796e7468657469632d616472303033356400000000000000780000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000070707070707070707070707070707070707070707070707070707070707070718000000666978747572652e696e67726573732d66726f6e746965721100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000a00000000000000560200004e43563101000000140000006563686f2e636c6f636b2d74696d652d66616374040000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000004040404040404040404040404040404040404040404040404040404040404040f000000666978747572652e636170747572651100000073796e7468657469632d616472303033356400000000000000050000006c6f63616c6d0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000005050505050505050505050505050505050505050505050505050505050505050d000000666978747572652e74726163651100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000008000000c90000004e43563101000000120000006563686f2e636c6f636b2d72656164696e6701000000740000004e435631010000000f0000006563686f2e6f626a6563742d726566200000001e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e14000000666978747572652e636c6f636b2d736f757263651100000073796e7468657469632d616472303033356400000000000000060000006d6f6e6f2d410101000000410106000000636f72652d41010a00000000000000010a000000000000000000",
+      "digest": "56ceeb5c5e208aab011bde51faad29782372314509f34c025bffafeee95f315f",
+      "ok": true,
+      "protobuf": "08011207666978747572651a0d746573742d6272616e63682d3022060801100118002a026330324b0801122006060606060606060606060606060606060606060606060606060606060606061a10666978747572652e736e617073686f74221173796e7468657469632d6164723030333528643a530801122007070707070707070707070707070707070707070707070707070707070707071a18666978747572652e696e67726573732d66726f6e74696572221173796e7468657469632d616472303033352864424a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864480a52db02080110041a4a0801122004040404040404040404040404040404040404040404040404040404040404041a0f666978747572652e63617074757265221173796e7468657469632d61647230303335286422056c6f63616c2a480801122005050505050505050505050505050505050505050505050505050505050505051a0d666978747572652e7472616365221173796e7468657469632d616472303033352864324a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864426c080110011a4f080112201e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1a14666978747572652e636c6f636b2d736f75726365221173796e7468657469632d61647230303335286422066d6f6e6f2d412a01413206636f72652d41380a400a",
+      "value": {
+        "anchor_sample": {
+          "effective_h": {
+            "byte_length": "100",
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "evidence": {
+            "byte_length": "100",
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "observer_id": "local",
+          "reading": {
+            "boot_id": "A",
+            "epoch": "mono-A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "scale": 1,
+            "schema_version": 1,
+            "source": {
+              "byte_length": "100",
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "schema_version": 1
+            },
+            "upper_ns": "10"
+          },
+          "role": 4,
+          "schema_version": 1,
+          "subject": {
+            "byte_length": "100",
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          }
+        },
+        "branch_id": "test-branch-0",
+        "commit_id": "c0",
+        "committed_manifest": {
+          "byte_length": "100",
+          "digest": "0606060606060606060606060606060606060606060606060606060606060606",
+          "object_type": "fixture.snapshot",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "durable_ingress_frontier": {
+          "byte_length": "100",
+          "digest": "0707070707070707070707070707070707070707070707070707070707070707",
+          "object_type": "fixture.ingress-frontier",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "evidence_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "lineage": {
+          "created_at_ns": "0",
+          "lineage": 1,
+          "schema_version": 1
+        },
+        "process_anchor_ns": "10",
+        "schema_version": 1,
+        "store_id": "fixture"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockCheckpoint",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "store_id": "fixture",
+        "branch_id": "test-branch-1",
+        "lineage": {
+          "schema_version": 1,
+          "lineage": 1,
+          "created_at_ns": "0"
+        },
+        "commit_id": "c0",
+        "committed_manifest": {
+          "schema_version": 1,
+          "digest": "0606060606060606060606060606060606060606060606060606060606060606",
+          "object_type": "fixture.snapshot",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "durable_ingress_frontier": {
+          "schema_version": 1,
+          "digest": "0707070707070707070707070707070707070707070707070707070707070707",
+          "object_type": "fixture.ingress-frontier",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "evidence_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "process_anchor_ns": "10",
+        "anchor_sample": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000150000006563686f2e636c6f636b2d636865636b706f696e7407000000666978747572650d000000746573742d6272616e63682d312a0000004e435631010000000f0000006563686f2e6c696e656167652d7632010000000000000000000000000000020000006330700000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000060606060606060606060606060606060606060606060606060606060606060610000000666978747572652e736e617073686f741100000073796e7468657469632d616472303033356400000000000000780000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000070707070707070707070707070707070707070707070707070707070707070718000000666978747572652e696e67726573732d66726f6e746965721100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000a00000000000000560200004e43563101000000140000006563686f2e636c6f636b2d74696d652d66616374040000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000004040404040404040404040404040404040404040404040404040404040404040f000000666978747572652e636170747572651100000073796e7468657469632d616472303033356400000000000000050000006c6f63616c6d0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000005050505050505050505050505050505050505050505050505050505050505050d000000666978747572652e74726163651100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000008000000c90000004e43563101000000120000006563686f2e636c6f636b2d72656164696e6701000000740000004e435631010000000f0000006563686f2e6f626a6563742d726566200000001f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f14000000666978747572652e636c6f636b2d736f757263651100000073796e7468657469632d616472303033356400000000000000060000006d6f6e6f2d410101000000410106000000636f72652d41010a00000000000000010a000000000000000000",
+      "digest": "91fe992c35a3ad28115e9866291d0e5e628d859ffc8d95566ce5e69e31e752cf",
+      "ok": true,
+      "protobuf": "08011207666978747572651a0d746573742d6272616e63682d3122060801100118002a026330324b0801122006060606060606060606060606060606060606060606060606060606060606061a10666978747572652e736e617073686f74221173796e7468657469632d6164723030333528643a530801122007070707070707070707070707070707070707070707070707070707070707071a18666978747572652e696e67726573732d66726f6e74696572221173796e7468657469632d616472303033352864424a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864480a52db02080110041a4a0801122004040404040404040404040404040404040404040404040404040404040404041a0f666978747572652e63617074757265221173796e7468657469632d61647230303335286422056c6f63616c2a480801122005050505050505050505050505050505050505050505050505050505050505051a0d666978747572652e7472616365221173796e7468657469632d616472303033352864324a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864426c080110011a4f080112201f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1a14666978747572652e636c6f636b2d736f75726365221173796e7468657469632d61647230303335286422066d6f6e6f2d412a01413206636f72652d41380a400a",
+      "value": {
+        "anchor_sample": {
+          "effective_h": {
+            "byte_length": "100",
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "evidence": {
+            "byte_length": "100",
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "observer_id": "local",
+          "reading": {
+            "boot_id": "A",
+            "epoch": "mono-A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "scale": 1,
+            "schema_version": 1,
+            "source": {
+              "byte_length": "100",
+              "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "schema_version": 1
+            },
+            "upper_ns": "10"
+          },
+          "role": 4,
+          "schema_version": 1,
+          "subject": {
+            "byte_length": "100",
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          }
+        },
+        "branch_id": "test-branch-1",
+        "commit_id": "c0",
+        "committed_manifest": {
+          "byte_length": "100",
+          "digest": "0606060606060606060606060606060606060606060606060606060606060606",
+          "object_type": "fixture.snapshot",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "durable_ingress_frontier": {
+          "byte_length": "100",
+          "digest": "0707070707070707070707070707070707070707070707070707070707070707",
+          "object_type": "fixture.ingress-frontier",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "evidence_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "lineage": {
+          "created_at_ns": "0",
+          "lineage": 1,
+          "schema_version": 1
+        },
+        "process_anchor_ns": "10",
+        "schema_version": 1,
+        "store_id": "fixture"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockCheckpoint",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "store_id": "fixture",
+        "branch_id": "test-branch-2",
+        "lineage": {
+          "schema_version": 1,
+          "lineage": 1,
+          "created_at_ns": "0"
+        },
+        "commit_id": "c0",
+        "committed_manifest": {
+          "schema_version": 1,
+          "digest": "0606060606060606060606060606060606060606060606060606060606060606",
+          "object_type": "fixture.snapshot",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "durable_ingress_frontier": {
+          "schema_version": 1,
+          "digest": "0707070707070707070707070707070707070707070707070707070707070707",
+          "object_type": "fixture.ingress-frontier",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "evidence_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "process_anchor_ns": "10",
+        "anchor_sample": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "2020202020202020202020202020202020202020202020202020202020202020",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000150000006563686f2e636c6f636b2d636865636b706f696e7407000000666978747572650d000000746573742d6272616e63682d322a0000004e435631010000000f0000006563686f2e6c696e656167652d7632010000000000000000000000000000020000006330700000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000060606060606060606060606060606060606060606060606060606060606060610000000666978747572652e736e617073686f741100000073796e7468657469632d616472303033356400000000000000780000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000070707070707070707070707070707070707070707070707070707070707070718000000666978747572652e696e67726573732d66726f6e746965721100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000a00000000000000560200004e43563101000000140000006563686f2e636c6f636b2d74696d652d66616374040000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000004040404040404040404040404040404040404040404040404040404040404040f000000666978747572652e636170747572651100000073796e7468657469632d616472303033356400000000000000050000006c6f63616c6d0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000005050505050505050505050505050505050505050505050505050505050505050d000000666978747572652e74726163651100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000008000000c90000004e43563101000000120000006563686f2e636c6f636b2d72656164696e6701000000740000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000202020202020202020202020202020202020202020202020202020202020202014000000666978747572652e636c6f636b2d736f757263651100000073796e7468657469632d616472303033356400000000000000060000006d6f6e6f2d410101000000410106000000636f72652d41010a00000000000000010a000000000000000000",
+      "digest": "c13ad6ddb208a65d093820c2b2c9229a6726aa79da096e3f4347709a3b9796b8",
+      "ok": true,
+      "protobuf": "08011207666978747572651a0d746573742d6272616e63682d3222060801100118002a026330324b0801122006060606060606060606060606060606060606060606060606060606060606061a10666978747572652e736e617073686f74221173796e7468657469632d6164723030333528643a530801122007070707070707070707070707070707070707070707070707070707070707071a18666978747572652e696e67726573732d66726f6e74696572221173796e7468657469632d616472303033352864424a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864480a52db02080110041a4a0801122004040404040404040404040404040404040404040404040404040404040404041a0f666978747572652e63617074757265221173796e7468657469632d61647230303335286422056c6f63616c2a480801122005050505050505050505050505050505050505050505050505050505050505051a0d666978747572652e7472616365221173796e7468657469632d616472303033352864324a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864426c080110011a4f0801122020202020202020202020202020202020202020202020202020202020202020201a14666978747572652e636c6f636b2d736f75726365221173796e7468657469632d61647230303335286422066d6f6e6f2d412a01413206636f72652d41380a400a",
+      "value": {
+        "anchor_sample": {
+          "effective_h": {
+            "byte_length": "100",
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "evidence": {
+            "byte_length": "100",
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "observer_id": "local",
+          "reading": {
+            "boot_id": "A",
+            "epoch": "mono-A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "scale": 1,
+            "schema_version": 1,
+            "source": {
+              "byte_length": "100",
+              "digest": "2020202020202020202020202020202020202020202020202020202020202020",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "schema_version": 1
+            },
+            "upper_ns": "10"
+          },
+          "role": 4,
+          "schema_version": 1,
+          "subject": {
+            "byte_length": "100",
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          }
+        },
+        "branch_id": "test-branch-2",
+        "commit_id": "c0",
+        "committed_manifest": {
+          "byte_length": "100",
+          "digest": "0606060606060606060606060606060606060606060606060606060606060606",
+          "object_type": "fixture.snapshot",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "durable_ingress_frontier": {
+          "byte_length": "100",
+          "digest": "0707070707070707070707070707070707070707070707070707070707070707",
+          "object_type": "fixture.ingress-frontier",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "evidence_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "lineage": {
+          "created_at_ns": "0",
+          "lineage": 1,
+          "schema_version": 1
+        },
+        "process_anchor_ns": "10",
+        "schema_version": 1,
+        "store_id": "fixture"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockElapsedRange",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "lower_ns": "604800000000000",
+        "upper_ns": "604800000000000",
+        "nominal_ns": "604800000000000"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000180000006563686f2e636c6f636b2d656c61707365642d72616e6765000029f90f260200000029f90f26020001000029f90f260200",
+      "digest": "0e03b3deae9db2920537b3a10e5e58a9db53fcfdef6a74e67e17e72da83c4e55",
+      "ok": true,
+      "protobuf": "0801108080a4c9ffc18901188080a4c9ffc18901208080a4c9ffc18901",
+      "value": {
+        "lower_ns": "604800000000000",
+        "nominal_ns": "604800000000000",
+        "schema_version": 1,
+        "upper_ns": "604800000000000"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockElapsedRange",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "lower_ns": "0",
+        "upper_ns": "0"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000180000006563686f2e636c6f636b2d656c61707365642d72616e67650000000000000000000000000000000000",
+      "digest": "cac9a642dbc9e6108227c6626dd94d4390023d5c14bdfe7fd7c2f43775f8c6db",
+      "ok": true,
+      "protobuf": "080110001800",
+      "value": {
+        "lower_ns": "0",
+        "schema_version": 1,
+        "upper_ns": "0"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockElapsedRange",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "lower_ns": "0",
+        "upper_ns": "18446744073709551615"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000180000006563686f2e636c6f636b2d656c61707365642d72616e67650000000000000000ffffffffffffffff00",
+      "digest": "0f1a3ee1a906dcc8a738dfbedc75a36bd96484e707365b97d9555ed88a9715f0",
+      "ok": true,
+      "protobuf": "0801100018ffffffffffffffffff01",
+      "value": {
+        "lower_ns": "0",
+        "schema_version": 1,
+        "upper_ns": "18446744073709551615"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockMappedEndpoints",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "target_source": {
+          "schema_version": 1,
+          "digest": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+          "object_type": "fixture.continuous-scale",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "target_epoch": "continuous-0",
+        "start_transform": {
+          "schema_version": 1,
+          "digest": "1010101010101010101010101010101010101010101010101010101010101010",
+          "object_type": "fixture.before-boot-map",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "start_lower_ns": "-10",
+        "start_upper_ns": "-10",
+        "end_transform": {
+          "schema_version": 1,
+          "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "object_type": "fixture.after-boot-map",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "end_lower_ns": "604799999999990",
+        "end_upper_ns": "604799999999990"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e435631010000001b0000006563686f2e636c6f636b2d6d61707065642d656e64706f696e7473780000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f18000000666978747572652e636f6e74696e756f75732d7363616c651100000073796e7468657469632d6164723030333564000000000000000c000000636f6e74696e756f75732d30770000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000101010101010101010101010101010101010101010101010101010101010101017000000666978747572652e6265666f72652d626f6f742d6d61701100000073796e7468657469632d616472303033356400000000000000f6fffffffffffffff6ffffffffffffff760000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000111111111111111111111111111111111111111111111111111111111111111116000000666978747572652e61667465722d626f6f742d6d61701100000073796e7468657469632d616472303033356400000000000000f6ff28f90f260200f6ff28f90f260200",
+      "digest": "4823dfbb7e3cbf908d357e8e90832fce3a01acfc2184d82c1e60d65fe30b66bf",
+      "ok": true,
+      "protobuf": "08011253080112200f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f1a18666978747572652e636f6e74696e756f75732d7363616c65221173796e7468657469632d6164723030333528641a0c636f6e74696e756f75732d3022520801122010101010101010101010101010101010101010101010101010101010101010101a17666978747572652e6265666f72652d626f6f742d6d6170221173796e7468657469632d616472303033352864281330133a510801122011111111111111111111111111111111111111111111111111111111111111111a16666978747572652e61667465722d626f6f742d6d6170221173796e7468657469632d61647230303335286440ecffc792ff83930248ecffc792ff839302",
+      "value": {
+        "end_lower_ns": "604799999999990",
+        "end_transform": {
+          "byte_length": "100",
+          "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "object_type": "fixture.after-boot-map",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "end_upper_ns": "604799999999990",
+        "schema_version": 1,
+        "start_lower_ns": "-10",
+        "start_transform": {
+          "byte_length": "100",
+          "digest": "1010101010101010101010101010101010101010101010101010101010101010",
+          "object_type": "fixture.before-boot-map",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "start_upper_ns": "-10",
+        "target_epoch": "continuous-0",
+        "target_source": {
+          "byte_length": "100",
+          "digest": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+          "object_type": "fixture.continuous-scale",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockMappedEndpoints",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "target_source": {
+          "schema_version": 1,
+          "digest": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+          "object_type": "fixture.continuous-scale",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "target_epoch": "continuous-1",
+        "start_transform": {
+          "schema_version": 1,
+          "digest": "1010101010101010101010101010101010101010101010101010101010101010",
+          "object_type": "fixture.before-boot-map",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "start_lower_ns": "-10",
+        "start_upper_ns": "-10",
+        "end_transform": {
+          "schema_version": 1,
+          "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "object_type": "fixture.after-boot-map",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "end_lower_ns": "604799999999990",
+        "end_upper_ns": "604799999999990"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e435631010000001b0000006563686f2e636c6f636b2d6d61707065642d656e64706f696e7473780000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f18000000666978747572652e636f6e74696e756f75732d7363616c651100000073796e7468657469632d6164723030333564000000000000000c000000636f6e74696e756f75732d31770000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000101010101010101010101010101010101010101010101010101010101010101017000000666978747572652e6265666f72652d626f6f742d6d61701100000073796e7468657469632d616472303033356400000000000000f6fffffffffffffff6ffffffffffffff760000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000111111111111111111111111111111111111111111111111111111111111111116000000666978747572652e61667465722d626f6f742d6d61701100000073796e7468657469632d616472303033356400000000000000f6ff28f90f260200f6ff28f90f260200",
+      "digest": "31bd78852eb444d1053be3469cc2d384ce29b24f9cddf2b9d37fa16084aeec4f",
+      "ok": true,
+      "protobuf": "08011253080112200f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f1a18666978747572652e636f6e74696e756f75732d7363616c65221173796e7468657469632d6164723030333528641a0c636f6e74696e756f75732d3122520801122010101010101010101010101010101010101010101010101010101010101010101a17666978747572652e6265666f72652d626f6f742d6d6170221173796e7468657469632d616472303033352864281330133a510801122011111111111111111111111111111111111111111111111111111111111111111a16666978747572652e61667465722d626f6f742d6d6170221173796e7468657469632d61647230303335286440ecffc792ff83930248ecffc792ff839302",
+      "value": {
+        "end_lower_ns": "604799999999990",
+        "end_transform": {
+          "byte_length": "100",
+          "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "object_type": "fixture.after-boot-map",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "end_upper_ns": "604799999999990",
+        "schema_version": 1,
+        "start_lower_ns": "-10",
+        "start_transform": {
+          "byte_length": "100",
+          "digest": "1010101010101010101010101010101010101010101010101010101010101010",
+          "object_type": "fixture.before-boot-map",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "start_upper_ns": "-10",
+        "target_epoch": "continuous-1",
+        "target_source": {
+          "byte_length": "100",
+          "digest": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+          "object_type": "fixture.continuous-scale",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockMappedEndpoints",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "target_source": {
+          "schema_version": 1,
+          "digest": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+          "object_type": "fixture.continuous-scale",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "target_epoch": "continuous-2",
+        "start_transform": {
+          "schema_version": 1,
+          "digest": "1010101010101010101010101010101010101010101010101010101010101010",
+          "object_type": "fixture.before-boot-map",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "start_lower_ns": "-10",
+        "start_upper_ns": "-10",
+        "end_transform": {
+          "schema_version": 1,
+          "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "object_type": "fixture.after-boot-map",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "end_lower_ns": "604799999999990",
+        "end_upper_ns": "604799999999990"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e435631010000001b0000006563686f2e636c6f636b2d6d61707065642d656e64706f696e7473780000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f18000000666978747572652e636f6e74696e756f75732d7363616c651100000073796e7468657469632d6164723030333564000000000000000c000000636f6e74696e756f75732d32770000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000101010101010101010101010101010101010101010101010101010101010101017000000666978747572652e6265666f72652d626f6f742d6d61701100000073796e7468657469632d616472303033356400000000000000f6fffffffffffffff6ffffffffffffff760000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000111111111111111111111111111111111111111111111111111111111111111116000000666978747572652e61667465722d626f6f742d6d61701100000073796e7468657469632d616472303033356400000000000000f6ff28f90f260200f6ff28f90f260200",
+      "digest": "ad42840eb350b269f4cddf5e2ac5323a5028c2d47b5c4a1a1456a8fe822b646d",
+      "ok": true,
+      "protobuf": "08011253080112200f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f1a18666978747572652e636f6e74696e756f75732d7363616c65221173796e7468657469632d6164723030333528641a0c636f6e74696e756f75732d3222520801122010101010101010101010101010101010101010101010101010101010101010101a17666978747572652e6265666f72652d626f6f742d6d6170221173796e7468657469632d616472303033352864281330133a510801122011111111111111111111111111111111111111111111111111111111111111111a16666978747572652e61667465722d626f6f742d6d6170221173796e7468657469632d61647230303335286440ecffc792ff83930248ecffc792ff839302",
+      "value": {
+        "end_lower_ns": "604799999999990",
+        "end_transform": {
+          "byte_length": "100",
+          "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+          "object_type": "fixture.after-boot-map",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "end_upper_ns": "604799999999990",
+        "schema_version": 1,
+        "start_lower_ns": "-10",
+        "start_transform": {
+          "byte_length": "100",
+          "digest": "1010101010101010101010101010101010101010101010101010101010101010",
+          "object_type": "fixture.before-boot-map",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "start_upper_ns": "-10",
+        "target_epoch": "continuous-2",
+        "target_source": {
+          "byte_length": "100",
+          "digest": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+          "object_type": "fixture.continuous-scale",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockRecoveryEvidence",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "method": 1,
+        "checkpoint": {
+          "schema_version": 1,
+          "object_type": "echo.clock-checkpoint",
+          "resource_version": "1",
+          "digest": "56ceeb5c5e208aab011bde51faad29782372314509f34c025bffafeee95f315f",
+          "byte_length": "1078"
+        },
+        "start": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        },
+        "end": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "604800000000010",
+            "upper_ns": "604800000000010"
+          }
+        },
+        "elapsed": {
+          "schema_version": 1,
+          "lower_ns": "604800000000000",
+          "upper_ns": "604800000000000",
+          "nominal_ns": "604800000000000"
+        },
+        "proof": {
+          "schema_version": 1,
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e435631010000001c0000006563686f2e636c6f636b2d7265636f766572792d65766964656e636501000000650000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000056ceeb5c5e208aab011bde51faad29782372314509f34c025bffafeee95f315f150000006563686f2e636c6f636b2d636865636b706f696e7401000000313604000000000000560200004e43563101000000140000006563686f2e636c6f636b2d74696d652d66616374040000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000004040404040404040404040404040404040404040404040404040404040404040f000000666978747572652e636170747572651100000073796e7468657469632d616472303033356400000000000000050000006c6f63616c6d0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000005050505050505050505050505050505050505050505050505050505050505050d000000666978747572652e74726163651100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000008000000c90000004e43563101000000120000006563686f2e636c6f636b2d72656164696e6701000000740000004e435631010000000f0000006563686f2e6f626a6563742d726566200000001e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e14000000666978747572652e636c6f636b2d736f757263651100000073796e7468657469632d616472303033356400000000000000060000006d6f6e6f2d410101000000410106000000636f72652d41010a00000000000000010a000000000000000000560200004e43563101000000140000006563686f2e636c6f636b2d74696d652d66616374040000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000008080808080808080808080808080808080808080808080808080808080808080f000000666978747572652e636170747572651100000073796e7468657469632d616472303033356400000000000000050000006c6f63616c6d0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000009090909090909090909090909090909090909090909090909090909090909090d000000666978747572652e74726163651100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000008000000c90000004e43563101000000120000006563686f2e636c6f636b2d72656164696e6701000000740000004e435631010000000f0000006563686f2e6f626a6563742d726566200000001e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e14000000666978747572652e636c6f636b2d736f757263651100000073796e7468657469632d616472303033356400000000000000060000006d6f6e6f2d410101000000410106000000636f72652d41010a0029f90f260200010a0029f90f26020000003d0000004e43563101000000180000006563686f2e636c6f636b2d656c61707365642d72616e6765000029f90f260200000029f90f26020001000029f90f260200760000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a16000000666978747572652e6475726174696f6e2d70726f6f661100000073796e7468657469632d616472303033356400000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d616472303033356400000000000000",
+      "digest": "66b76af86e3da7d898c6c12f4f325efb3bc019dc5191a86ce29b9dfbf2fdb601",
+      "ok": true,
+      "protobuf": "080110011a410801122056ceeb5c5e208aab011bde51faad29782372314509f34c025bffafeee95f315f1a156563686f2e636c6f636b2d636865636b706f696e7422013128b60822db02080110041a4a0801122004040404040404040404040404040404040404040404040404040404040404041a0f666978747572652e63617074757265221173796e7468657469632d61647230303335286422056c6f63616c2a480801122005050505050505050505050505050505050505050505050505050505050505051a0d666978747572652e7472616365221173796e7468657469632d616472303033352864324a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864426c080110011a4f080112201e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1a14666978747572652e636c6f636b2d736f75726365221173796e7468657469632d61647230303335286422066d6f6e6f2d412a01413206636f72652d41380a400a2ae902080110041a4a0801122008080808080808080808080808080808080808080808080808080808080808081a0f666978747572652e63617074757265221173796e7468657469632d61647230303335286422056c6f63616c2a480801122009090909090909090909090909090909090909090909090909090909090909091a0d666978747572652e7472616365221173796e7468657469632d616472303033352864324a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864427a080110011a4f080112201e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1a14666978747572652e636c6f636b2d736f75726365221173796e7468657469632d61647230303335286422066d6f6e6f2d412a01413206636f72652d41388a80a4c9ffc18901408a80a4c9ffc18901321d0801108080a4c9ffc18901188080a4c9ffc18901208080a4c9ffc189013a51080112200a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a1a16666978747572652e6475726174696f6e2d70726f6f66221173796e7468657469632d6164723030333528644a4a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864",
+      "value": {
+        "checkpoint": {
+          "byte_length": "1078",
+          "digest": "56ceeb5c5e208aab011bde51faad29782372314509f34c025bffafeee95f315f",
+          "object_type": "echo.clock-checkpoint",
+          "resource_version": "1",
+          "schema_version": 1
+        },
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "elapsed": {
+          "lower_ns": "604800000000000",
+          "nominal_ns": "604800000000000",
+          "schema_version": 1,
+          "upper_ns": "604800000000000"
+        },
+        "end": {
+          "effective_h": {
+            "byte_length": "100",
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "evidence": {
+            "byte_length": "100",
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "observer_id": "local",
+          "reading": {
+            "boot_id": "A",
+            "epoch": "mono-A",
+            "instance_id": "core-A",
+            "lower_ns": "604800000000010",
+            "scale": 1,
+            "schema_version": 1,
+            "source": {
+              "byte_length": "100",
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "schema_version": 1
+            },
+            "upper_ns": "604800000000010"
+          },
+          "role": 4,
+          "schema_version": 1,
+          "subject": {
+            "byte_length": "100",
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          }
+        },
+        "method": 1,
+        "proof": {
+          "byte_length": "100",
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "schema_version": 1,
+        "start": {
+          "effective_h": {
+            "byte_length": "100",
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "evidence": {
+            "byte_length": "100",
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "observer_id": "local",
+          "reading": {
+            "boot_id": "A",
+            "epoch": "mono-A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "scale": 1,
+            "schema_version": 1,
+            "source": {
+              "byte_length": "100",
+              "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "schema_version": 1
+            },
+            "upper_ns": "10"
+          },
+          "role": 4,
+          "schema_version": 1,
+          "subject": {
+            "byte_length": "100",
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockRecoveryEvidence",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "method": 2,
+        "checkpoint": {
+          "schema_version": 1,
+          "object_type": "echo.clock-checkpoint",
+          "resource_version": "1",
+          "digest": "91fe992c35a3ad28115e9866291d0e5e628d859ffc8d95566ce5e69e31e752cf",
+          "byte_length": "1078"
+        },
+        "start": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        },
+        "end": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-B",
+            "boot_id": "B",
+            "instance_id": "core-B",
+            "lower_ns": "0",
+            "upper_ns": "0"
+          }
+        },
+        "elapsed": {
+          "schema_version": 1,
+          "lower_ns": "604800000000000",
+          "upper_ns": "604800000000000",
+          "nominal_ns": "604800000000000"
+        },
+        "proof": {
+          "schema_version": 1,
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "mapping": {
+          "schema_version": 1,
+          "target_source": {
+            "schema_version": 1,
+            "digest": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+            "object_type": "fixture.continuous-scale",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "target_epoch": "continuous",
+          "start_transform": {
+            "schema_version": 1,
+            "digest": "1010101010101010101010101010101010101010101010101010101010101010",
+            "object_type": "fixture.before-boot-map",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "start_lower_ns": "-10",
+          "start_upper_ns": "-10",
+          "end_transform": {
+            "schema_version": 1,
+            "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "object_type": "fixture.after-boot-map",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "end_lower_ns": "604799999999990",
+          "end_upper_ns": "604799999999990"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e435631010000001c0000006563686f2e636c6f636b2d7265636f766572792d65766964656e636502000000650000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000091fe992c35a3ad28115e9866291d0e5e628d859ffc8d95566ce5e69e31e752cf150000006563686f2e636c6f636b2d636865636b706f696e7401000000313604000000000000560200004e43563101000000140000006563686f2e636c6f636b2d74696d652d66616374040000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000004040404040404040404040404040404040404040404040404040404040404040f000000666978747572652e636170747572651100000073796e7468657469632d616472303033356400000000000000050000006c6f63616c6d0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000005050505050505050505050505050505050505050505050505050505050505050d000000666978747572652e74726163651100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000008000000c90000004e43563101000000120000006563686f2e636c6f636b2d72656164696e6701000000740000004e435631010000000f0000006563686f2e6f626a6563742d726566200000001f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f14000000666978747572652e636c6f636b2d736f757263651100000073796e7468657469632d616472303033356400000000000000060000006d6f6e6f2d410101000000410106000000636f72652d41010a00000000000000010a000000000000000000560200004e43563101000000140000006563686f2e636c6f636b2d74696d652d66616374040000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000008080808080808080808080808080808080808080808080808080808080808080f000000666978747572652e636170747572651100000073796e7468657469632d616472303033356400000000000000050000006c6f63616c6d0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000009090909090909090909090909090909090909090909090909090909090909090d000000666978747572652e74726163651100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000008000000c90000004e43563101000000120000006563686f2e636c6f636b2d72656164696e6701000000740000004e435631010000000f0000006563686f2e6f626a6563742d726566200000001f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f14000000666978747572652e636c6f636b2d736f757263651100000073796e7468657469632d616472303033356400000000000000060000006d6f6e6f2d420101000000420106000000636f72652d4201000000000000000001000000000000000000003d0000004e43563101000000180000006563686f2e636c6f636b2d656c61707365642d72616e6765000029f90f260200000029f90f26020001000029f90f260200760000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a16000000666978747572652e6475726174696f6e2d70726f6f661100000073796e7468657469632d61647230303335640000000000000001c60100004e435631010000001b0000006563686f2e636c6f636b2d6d61707065642d656e64706f696e7473780000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f18000000666978747572652e636f6e74696e756f75732d7363616c651100000073796e7468657469632d6164723030333564000000000000000a000000636f6e74696e756f7573770000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000101010101010101010101010101010101010101010101010101010101010101017000000666978747572652e6265666f72652d626f6f742d6d61701100000073796e7468657469632d616472303033356400000000000000f6fffffffffffffff6ffffffffffffff760000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000111111111111111111111111111111111111111111111111111111111111111116000000666978747572652e61667465722d626f6f742d6d61701100000073796e7468657469632d616472303033356400000000000000f6ff28f90f260200f6ff28f90f2602006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d616472303033356400000000000000",
+      "digest": "8df0e9ae0b4ae92c1bbd00b59eeb40d3c18438e900ea11fff65e7bc09a9df890",
+      "ok": true,
+      "protobuf": "080110021a410801122091fe992c35a3ad28115e9866291d0e5e628d859ffc8d95566ce5e69e31e752cf1a156563686f2e636c6f636b2d636865636b706f696e7422013128b60822db02080110041a4a0801122004040404040404040404040404040404040404040404040404040404040404041a0f666978747572652e63617074757265221173796e7468657469632d61647230303335286422056c6f63616c2a480801122005050505050505050505050505050505050505050505050505050505050505051a0d666978747572652e7472616365221173796e7468657469632d616472303033352864324a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864426c080110011a4f080112201f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1a14666978747572652e636c6f636b2d736f75726365221173796e7468657469632d61647230303335286422066d6f6e6f2d412a01413206636f72652d41380a400a2adb02080110041a4a0801122008080808080808080808080808080808080808080808080808080808080808081a0f666978747572652e63617074757265221173796e7468657469632d61647230303335286422056c6f63616c2a480801122009090909090909090909090909090909090909090909090909090909090909091a0d666978747572652e7472616365221173796e7468657469632d616472303033352864324a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864426c080110011a4f080112201f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1a14666978747572652e636c6f636b2d736f75726365221173796e7468657469632d61647230303335286422066d6f6e6f2d422a01423206636f72652d4238004000321d0801108080a4c9ffc18901188080a4c9ffc18901208080a4c9ffc189013a51080112200a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a1a16666978747572652e6475726174696f6e2d70726f6f66221173796e7468657469632d61647230303335286442a00208011253080112200f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f1a18666978747572652e636f6e74696e756f75732d7363616c65221173796e7468657469632d6164723030333528641a0a636f6e74696e756f757322520801122010101010101010101010101010101010101010101010101010101010101010101a17666978747572652e6265666f72652d626f6f742d6d6170221173796e7468657469632d616472303033352864281330133a510801122011111111111111111111111111111111111111111111111111111111111111111a16666978747572652e61667465722d626f6f742d6d6170221173796e7468657469632d61647230303335286440ecffc792ff83930248ecffc792ff8393024a4a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864",
+      "value": {
+        "checkpoint": {
+          "byte_length": "1078",
+          "digest": "91fe992c35a3ad28115e9866291d0e5e628d859ffc8d95566ce5e69e31e752cf",
+          "object_type": "echo.clock-checkpoint",
+          "resource_version": "1",
+          "schema_version": 1
+        },
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "elapsed": {
+          "lower_ns": "604800000000000",
+          "nominal_ns": "604800000000000",
+          "schema_version": 1,
+          "upper_ns": "604800000000000"
+        },
+        "end": {
+          "effective_h": {
+            "byte_length": "100",
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "evidence": {
+            "byte_length": "100",
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "observer_id": "local",
+          "reading": {
+            "boot_id": "B",
+            "epoch": "mono-B",
+            "instance_id": "core-B",
+            "lower_ns": "0",
+            "scale": 1,
+            "schema_version": 1,
+            "source": {
+              "byte_length": "100",
+              "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "schema_version": 1
+            },
+            "upper_ns": "0"
+          },
+          "role": 4,
+          "schema_version": 1,
+          "subject": {
+            "byte_length": "100",
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          }
+        },
+        "mapping": {
+          "end_lower_ns": "604799999999990",
+          "end_transform": {
+            "byte_length": "100",
+            "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "object_type": "fixture.after-boot-map",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "end_upper_ns": "604799999999990",
+          "schema_version": 1,
+          "start_lower_ns": "-10",
+          "start_transform": {
+            "byte_length": "100",
+            "digest": "1010101010101010101010101010101010101010101010101010101010101010",
+            "object_type": "fixture.before-boot-map",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "start_upper_ns": "-10",
+          "target_epoch": "continuous",
+          "target_source": {
+            "byte_length": "100",
+            "digest": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+            "object_type": "fixture.continuous-scale",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          }
+        },
+        "method": 2,
+        "proof": {
+          "byte_length": "100",
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "schema_version": 1,
+        "start": {
+          "effective_h": {
+            "byte_length": "100",
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "evidence": {
+            "byte_length": "100",
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "observer_id": "local",
+          "reading": {
+            "boot_id": "A",
+            "epoch": "mono-A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "scale": 1,
+            "schema_version": 1,
+            "source": {
+              "byte_length": "100",
+              "digest": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "schema_version": 1
+            },
+            "upper_ns": "10"
+          },
+          "role": 4,
+          "schema_version": 1,
+          "subject": {
+            "byte_length": "100",
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockRecoveryEvidence",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "method": 2,
+        "checkpoint": {
+          "schema_version": 1,
+          "object_type": "echo.clock-checkpoint",
+          "resource_version": "1",
+          "digest": "c13ad6ddb208a65d093820c2b2c9229a6726aa79da096e3f4347709a3b9796b8",
+          "byte_length": "1078"
+        },
+        "start": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "2020202020202020202020202020202020202020202020202020202020202020",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-A",
+            "boot_id": "A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "upper_ns": "10"
+          }
+        },
+        "end": {
+          "schema_version": 1,
+          "role": 4,
+          "subject": {
+            "schema_version": 1,
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "observer_id": "local",
+          "evidence": {
+            "schema_version": 1,
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "effective_h": {
+            "schema_version": 1,
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "reading": {
+            "schema_version": 1,
+            "scale": 1,
+            "source": {
+              "schema_version": 1,
+              "digest": "2020202020202020202020202020202020202020202020202020202020202020",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "byte_length": "100"
+            },
+            "epoch": "mono-B",
+            "boot_id": "B",
+            "instance_id": "core-B",
+            "lower_ns": "0",
+            "upper_ns": "0"
+          }
+        },
+        "elapsed": {
+          "schema_version": 1,
+          "lower_ns": "604800000000000",
+          "upper_ns": "604800000000000",
+          "nominal_ns": "604800000000000"
+        },
+        "proof": {
+          "schema_version": 1,
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "mapping": {
+          "schema_version": 1,
+          "target_source": {
+            "schema_version": 1,
+            "digest": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+            "object_type": "fixture.continuous-scale",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "target_epoch": "continuous",
+          "start_transform": {
+            "schema_version": 1,
+            "digest": "1010101010101010101010101010101010101010101010101010101010101010",
+            "object_type": "fixture.before-boot-map",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "start_lower_ns": "-10",
+          "start_upper_ns": "-10",
+          "end_transform": {
+            "schema_version": 1,
+            "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "object_type": "fixture.after-boot-map",
+            "resource_version": "synthetic-adr0035",
+            "byte_length": "100"
+          },
+          "end_lower_ns": "604799999999990",
+          "end_upper_ns": "604799999999990"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e435631010000001c0000006563686f2e636c6f636b2d7265636f766572792d65766964656e636502000000650000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000c13ad6ddb208a65d093820c2b2c9229a6726aa79da096e3f4347709a3b9796b8150000006563686f2e636c6f636b2d636865636b706f696e7401000000313604000000000000560200004e43563101000000140000006563686f2e636c6f636b2d74696d652d66616374040000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000004040404040404040404040404040404040404040404040404040404040404040f000000666978747572652e636170747572651100000073796e7468657469632d616472303033356400000000000000050000006c6f63616c6d0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000005050505050505050505050505050505050505050505050505050505050505050d000000666978747572652e74726163651100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000008000000c90000004e43563101000000120000006563686f2e636c6f636b2d72656164696e6701000000740000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000202020202020202020202020202020202020202020202020202020202020202014000000666978747572652e636c6f636b2d736f757263651100000073796e7468657469632d616472303033356400000000000000060000006d6f6e6f2d410101000000410106000000636f72652d41010a00000000000000010a000000000000000000560200004e43563101000000140000006563686f2e636c6f636b2d74696d652d66616374040000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000008080808080808080808080808080808080808080808080808080808080808080f000000666978747572652e636170747572651100000073796e7468657469632d616472303033356400000000000000050000006c6f63616c6d0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000009090909090909090909090909090909090909090909090909090909090909090d000000666978747572652e74726163651100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000008000000c90000004e43563101000000120000006563686f2e636c6f636b2d72656164696e6701000000740000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000202020202020202020202020202020202020202020202020202020202020202014000000666978747572652e636c6f636b2d736f757263651100000073796e7468657469632d616472303033356400000000000000060000006d6f6e6f2d420101000000420106000000636f72652d4201000000000000000001000000000000000000003d0000004e43563101000000180000006563686f2e636c6f636b2d656c61707365642d72616e6765000029f90f260200000029f90f26020001000029f90f260200760000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a16000000666978747572652e6475726174696f6e2d70726f6f661100000073796e7468657469632d61647230303335640000000000000001c60100004e435631010000001b0000006563686f2e636c6f636b2d6d61707065642d656e64706f696e7473780000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f18000000666978747572652e636f6e74696e756f75732d7363616c651100000073796e7468657469632d6164723030333564000000000000000a000000636f6e74696e756f7573770000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000101010101010101010101010101010101010101010101010101010101010101017000000666978747572652e6265666f72652d626f6f742d6d61701100000073796e7468657469632d616472303033356400000000000000f6fffffffffffffff6ffffffffffffff760000004e435631010000000f0000006563686f2e6f626a6563742d72656620000000111111111111111111111111111111111111111111111111111111111111111116000000666978747572652e61667465722d626f6f742d6d61701100000073796e7468657469632d616472303033356400000000000000f6ff28f90f260200f6ff28f90f2602006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d616472303033356400000000000000",
+      "digest": "fe3d09511e0a5e44c01a50c3255ae1f0fe6dc9039dd915ae58e6377dc1a8d979",
+      "ok": true,
+      "protobuf": "080110021a4108011220c13ad6ddb208a65d093820c2b2c9229a6726aa79da096e3f4347709a3b9796b81a156563686f2e636c6f636b2d636865636b706f696e7422013128b60822db02080110041a4a0801122004040404040404040404040404040404040404040404040404040404040404041a0f666978747572652e63617074757265221173796e7468657469632d61647230303335286422056c6f63616c2a480801122005050505050505050505050505050505050505050505050505050505050505051a0d666978747572652e7472616365221173796e7468657469632d616472303033352864324a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864426c080110011a4f0801122020202020202020202020202020202020202020202020202020202020202020201a14666978747572652e636c6f636b2d736f75726365221173796e7468657469632d61647230303335286422066d6f6e6f2d412a01413206636f72652d41380a400a2adb02080110041a4a0801122008080808080808080808080808080808080808080808080808080808080808081a0f666978747572652e63617074757265221173796e7468657469632d61647230303335286422056c6f63616c2a480801122009090909090909090909090909090909090909090909090909090909090909091a0d666978747572652e7472616365221173796e7468657469632d616472303033352864324a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864426c080110011a4f0801122020202020202020202020202020202020202020202020202020202020202020201a14666978747572652e636c6f636b2d736f75726365221173796e7468657469632d61647230303335286422066d6f6e6f2d422a01423206636f72652d4238004000321d0801108080a4c9ffc18901188080a4c9ffc18901208080a4c9ffc189013a51080112200a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a1a16666978747572652e6475726174696f6e2d70726f6f66221173796e7468657469632d61647230303335286442a00208011253080112200f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f1a18666978747572652e636f6e74696e756f75732d7363616c65221173796e7468657469632d6164723030333528641a0a636f6e74696e756f757322520801122010101010101010101010101010101010101010101010101010101010101010101a17666978747572652e6265666f72652d626f6f742d6d6170221173796e7468657469632d616472303033352864281330133a510801122011111111111111111111111111111111111111111111111111111111111111111a16666978747572652e61667465722d626f6f742d6d6170221173796e7468657469632d61647230303335286440ecffc792ff83930248ecffc792ff8393024a4a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864",
+      "value": {
+        "checkpoint": {
+          "byte_length": "1078",
+          "digest": "c13ad6ddb208a65d093820c2b2c9229a6726aa79da096e3f4347709a3b9796b8",
+          "object_type": "echo.clock-checkpoint",
+          "resource_version": "1",
+          "schema_version": 1
+        },
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "elapsed": {
+          "lower_ns": "604800000000000",
+          "nominal_ns": "604800000000000",
+          "schema_version": 1,
+          "upper_ns": "604800000000000"
+        },
+        "end": {
+          "effective_h": {
+            "byte_length": "100",
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "evidence": {
+            "byte_length": "100",
+            "digest": "0909090909090909090909090909090909090909090909090909090909090909",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "observer_id": "local",
+          "reading": {
+            "boot_id": "B",
+            "epoch": "mono-B",
+            "instance_id": "core-B",
+            "lower_ns": "0",
+            "scale": 1,
+            "schema_version": 1,
+            "source": {
+              "byte_length": "100",
+              "digest": "2020202020202020202020202020202020202020202020202020202020202020",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "schema_version": 1
+            },
+            "upper_ns": "0"
+          },
+          "role": 4,
+          "schema_version": 1,
+          "subject": {
+            "byte_length": "100",
+            "digest": "0808080808080808080808080808080808080808080808080808080808080808",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          }
+        },
+        "mapping": {
+          "end_lower_ns": "604799999999990",
+          "end_transform": {
+            "byte_length": "100",
+            "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+            "object_type": "fixture.after-boot-map",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "end_upper_ns": "604799999999990",
+          "schema_version": 1,
+          "start_lower_ns": "-10",
+          "start_transform": {
+            "byte_length": "100",
+            "digest": "1010101010101010101010101010101010101010101010101010101010101010",
+            "object_type": "fixture.before-boot-map",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "start_upper_ns": "-10",
+          "target_epoch": "continuous",
+          "target_source": {
+            "byte_length": "100",
+            "digest": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+            "object_type": "fixture.continuous-scale",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          }
+        },
+        "method": 2,
+        "proof": {
+          "byte_length": "100",
+          "digest": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+          "object_type": "fixture.duration-proof",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "schema_version": 1,
+        "start": {
+          "effective_h": {
+            "byte_length": "100",
+            "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+            "object_type": "fixture.history",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "evidence": {
+            "byte_length": "100",
+            "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+            "object_type": "fixture.trace",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          },
+          "observer_id": "local",
+          "reading": {
+            "boot_id": "A",
+            "epoch": "mono-A",
+            "instance_id": "core-A",
+            "lower_ns": "10",
+            "scale": 1,
+            "schema_version": 1,
+            "source": {
+              "byte_length": "100",
+              "digest": "2020202020202020202020202020202020202020202020202020202020202020",
+              "object_type": "fixture.clock-source",
+              "resource_version": "synthetic-adr0035",
+              "schema_version": 1
+            },
+            "upper_ns": "10"
+          },
+          "role": 4,
+          "schema_version": 1,
+          "subject": {
+            "byte_length": "100",
+            "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+            "object_type": "fixture.capture",
+            "resource_version": "synthetic-adr0035",
+            "schema_version": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockCoverage",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "kind": 1,
+        "branch_id": "test-branch-0",
+        "process_epoch": "p",
+        "start_ns": "10",
+        "end_ns": "604800000000010",
+        "proof": {
+          "schema_version": 1,
+          "digest": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+          "object_type": "fixture.lifecycle-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "boot_id": "A",
+        "instance_id": "core-A"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000130000006563686f2e636c6f636b2d636f766572616765010000000d000000746573742d6272616e63682d3001000000700a000000000000000a0029f90f260200770000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b17000000666978747572652e6c6966656379636c652d70726f6f661100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000101000000410106000000636f72652d4100",
+      "digest": "72bd50e246dea57de74bc1260fadebe88def9ce0dd1258626be314750fd5a886",
+      "ok": true,
+      "protobuf": "080110011a0d746573742d6272616e63682d30220170280a308a80a4c9ffc189013a52080112200b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b1a17666978747572652e6c6966656379636c652d70726f6f66221173796e7468657469632d616472303033352864424a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d6164723030333528644a01415206636f72652d41",
+      "value": {
+        "boot_id": "A",
+        "branch_id": "test-branch-0",
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "end_ns": "604800000000010",
+        "instance_id": "core-A",
+        "kind": 1,
+        "process_epoch": "p",
+        "proof": {
+          "byte_length": "100",
+          "digest": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+          "object_type": "fixture.lifecycle-proof",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "schema_version": 1,
+        "start_ns": "10"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockCoverage",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "kind": 2,
+        "branch_id": "test-branch-1",
+        "process_epoch": "p",
+        "start_ns": "10",
+        "end_ns": "604800000000010",
+        "proof": {
+          "schema_version": 1,
+          "digest": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+          "object_type": "fixture.lifecycle-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000130000006563686f2e636c6f636b2d636f766572616765020000000d000000746573742d6272616e63682d3101000000700a000000000000000a0029f90f260200770000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b17000000666978747572652e6c6966656379636c652d70726f6f661100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d616472303033356400000000000000000000",
+      "digest": "7660198eaf38841812eb33ec8c828b35bc2fccbe91a2a6c38afbf2de7b4c5eab",
+      "ok": true,
+      "protobuf": "080110021a0d746573742d6272616e63682d31220170280a308a80a4c9ffc189013a52080112200b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b1a17666978747572652e6c6966656379636c652d70726f6f66221173796e7468657469632d616472303033352864424a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864",
+      "value": {
+        "branch_id": "test-branch-1",
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "end_ns": "604800000000010",
+        "kind": 2,
+        "process_epoch": "p",
+        "proof": {
+          "byte_length": "100",
+          "digest": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+          "object_type": "fixture.lifecycle-proof",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "schema_version": 1,
+        "start_ns": "10"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockCoverage",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "kind": 3,
+        "branch_id": "test-branch-2",
+        "process_epoch": "p",
+        "start_ns": "10",
+        "end_ns": "604800000000010",
+        "proof": {
+          "schema_version": 1,
+          "digest": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+          "object_type": "fixture.lifecycle-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "gap_id": "tail"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000130000006563686f2e636c6f636b2d636f766572616765030000000d000000746573742d6272616e63682d3201000000700a000000000000000a0029f90f260200770000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b17000000666978747572652e6c6966656379636c652d70726f6f661100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d616472303033356400000000000000000001040000007461696c",
+      "digest": "0be558bd8a14b7b3e4e63fccb3e07adfa6a2f8b9984c13c92eec5a8f0b47948a",
+      "ok": true,
+      "protobuf": "080110031a0d746573742d6272616e63682d32220170280a308a80a4c9ffc189013a52080112200b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b1a17666978747572652e6c6966656379636c652d70726f6f66221173796e7468657469632d616472303033352864424a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d6164723030333528645a047461696c",
+      "value": {
+        "branch_id": "test-branch-2",
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "end_ns": "604800000000010",
+        "gap_id": "tail",
+        "kind": 3,
+        "process_epoch": "p",
+        "proof": {
+          "byte_length": "100",
+          "digest": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+          "object_type": "fixture.lifecycle-proof",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "schema_version": 1,
+        "start_ns": "10"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockGapBound",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "branch_id": "test-branch-0",
+        "gap_id": "tail",
+        "lower_ns": "1",
+        "upper_ns": "4",
+        "evidence": {
+          "schema_version": 1,
+          "digest": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+          "object_type": "fixture.gap-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000140000006563686f2e636c6f636b2d6761702d626f756e640d000000746573742d6272616e63682d30040000007461696c010100000000000000010400000000000000710000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c11000000666978747572652e6761702d70726f6f661100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d61647230303335640000000000000000",
+      "digest": "efc4f036591d06ef74396ece9086396c59f995f8e10c1cca82cfded51564c9fe",
+      "ok": true,
+      "protobuf": "0801120d746573742d6272616e63682d301a047461696c20012804324c080112200c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c1a11666978747572652e6761702d70726f6f66221173796e7468657469632d6164723030333528643a4a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864",
+      "value": {
+        "branch_id": "test-branch-0",
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "evidence": {
+          "byte_length": "100",
+          "digest": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+          "object_type": "fixture.gap-proof",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "gap_id": "tail",
+        "lower_ns": "1",
+        "schema_version": 1,
+        "upper_ns": "4"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockGapBound",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "branch_id": "test-branch-1",
+        "gap_id": "tail",
+        "lower_ns": "1",
+        "upper_ns": "4",
+        "evidence": {
+          "schema_version": 1,
+          "digest": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+          "object_type": "fixture.gap-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000140000006563686f2e636c6f636b2d6761702d626f756e640d000000746573742d6272616e63682d31040000007461696c010100000000000000010400000000000000710000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c11000000666978747572652e6761702d70726f6f661100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d61647230303335640000000000000000",
+      "digest": "bd950f9507cde23404315c2984cf3b739ca4750b8370bfc80c3ca1c87c5a7ccd",
+      "ok": true,
+      "protobuf": "0801120d746573742d6272616e63682d311a047461696c20012804324c080112200c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c1a11666978747572652e6761702d70726f6f66221173796e7468657469632d6164723030333528643a4a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864",
+      "value": {
+        "branch_id": "test-branch-1",
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "evidence": {
+          "byte_length": "100",
+          "digest": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+          "object_type": "fixture.gap-proof",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "gap_id": "tail",
+        "lower_ns": "1",
+        "schema_version": 1,
+        "upper_ns": "4"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockGapBound",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "branch_id": "test-branch-2",
+        "gap_id": "tail",
+        "lower_ns": "1",
+        "upper_ns": "4",
+        "evidence": {
+          "schema_version": 1,
+          "digest": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+          "object_type": "fixture.gap-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000140000006563686f2e636c6f636b2d6761702d626f756e640d000000746573742d6272616e63682d32040000007461696c010100000000000000010400000000000000710000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c11000000666978747572652e6761702d70726f6f661100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d61647230303335640000000000000000",
+      "digest": "e8078f691ca63897db79b0a84dec919b6e8bc02cf4162c56645b98c617832c2b",
+      "ok": true,
+      "protobuf": "0801120d746573742d6272616e63682d321a047461696c20012804324c080112200c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c1a11666978747572652e6761702d70726f6f66221173796e7468657469632d6164723030333528643a4a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864",
+      "value": {
+        "branch_id": "test-branch-2",
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "evidence": {
+          "byte_length": "100",
+          "digest": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+          "object_type": "fixture.gap-proof",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "gap_id": "tail",
+        "lower_ns": "1",
+        "schema_version": 1,
+        "upper_ns": "4"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockGapTerm",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "gap_id": "gap-0",
+        "coefficient": "1"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000130000006563686f2e636c6f636b2d6761702d7465726d050000006761702d300100000000000000",
+      "digest": "1ec69a48a5be35035103489e988d7de226bc94880f6e9d201445a2a746349c77",
+      "ok": true,
+      "protobuf": "080112056761702d301802",
+      "value": {
+        "coefficient": "1",
+        "gap_id": "gap-0",
+        "schema_version": 1
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockGapTerm",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "gap_id": "gap-1",
+        "coefficient": "-1"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000130000006563686f2e636c6f636b2d6761702d7465726d050000006761702d31ffffffffffffffff",
+      "digest": "71ccdb1af1bc5f702c984a45f75fd28e9dd1b2924beae70134f93f247e7549de",
+      "ok": true,
+      "protobuf": "080112056761702d311801",
+      "value": {
+        "coefficient": "-1",
+        "gap_id": "gap-1",
+        "schema_version": 1
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockGapTerm",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "gap_id": "gap-2",
+        "coefficient": "1"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000130000006563686f2e636c6f636b2d6761702d7465726d050000006761702d320100000000000000",
+      "digest": "9bbc2215705db562d943526cb075874d7ce646e3b89b38b9ce3b98b8f24368d8",
+      "ok": true,
+      "protobuf": "080112056761702d321802",
+      "value": {
+        "coefficient": "1",
+        "gap_id": "gap-2",
+        "schema_version": 1
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockSegmentDuration",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "branch_id": "test-branch-0",
+        "segment": {
+          "schema_version": 1,
+          "digest": "0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d",
+          "object_type": "fixture.segment",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "constant_ns": "0",
+        "terms": [
+          {
+            "schema_version": 1,
+            "gap_id": "tail",
+            "coefficient": "1"
+          }
+        ]
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e435631010000001b0000006563686f2e636c6f636b2d7365676d656e742d6475726174696f6e0d000000746573742d6272616e63682d306f0000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0f000000666978747572652e7365676d656e741100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000000000000000000010000002f0000004e43563101000000130000006563686f2e636c6f636b2d6761702d7465726d040000007461696c0100000000000000",
+      "digest": "4bada1c480cdcaf609ba76b350d6f3c76c3521757fa4a7ce245118ef7f87728c",
+      "ok": true,
+      "protobuf": "0801120d746573742d6272616e63682d301a4a080112200d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d1a0f666978747572652e7365676d656e74221173796e7468657469632d616472303033352864224a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d6164723030333528642800320a080112047461696c1802",
+      "value": {
+        "branch_id": "test-branch-0",
+        "constant_ns": "0",
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "schema_version": 1,
+        "segment": {
+          "byte_length": "100",
+          "digest": "0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d",
+          "object_type": "fixture.segment",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "terms": [
+          {
+            "coefficient": "1",
+            "gap_id": "tail",
+            "schema_version": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockSegmentDuration",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "branch_id": "test-branch-1",
+        "segment": {
+          "schema_version": 1,
+          "digest": "0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d",
+          "object_type": "fixture.segment",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "constant_ns": "5",
+        "terms": [
+          {
+            "schema_version": 1,
+            "gap_id": "tail",
+            "coefficient": "-1"
+          }
+        ]
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e435631010000001b0000006563686f2e636c6f636b2d7365676d656e742d6475726174696f6e0d000000746573742d6272616e63682d316f0000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0f000000666978747572652e7365676d656e741100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000500000000000000010000002f0000004e43563101000000130000006563686f2e636c6f636b2d6761702d7465726d040000007461696cffffffffffffffff",
+      "digest": "1f6d5a28e07db0ee94df416e635190ca929f97c9f8fb7f4668aec63adcb02d24",
+      "ok": true,
+      "protobuf": "0801120d746573742d6272616e63682d311a4a080112200d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d1a0f666978747572652e7365676d656e74221173796e7468657469632d616472303033352864224a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d6164723030333528642805320a080112047461696c1801",
+      "value": {
+        "branch_id": "test-branch-1",
+        "constant_ns": "5",
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "schema_version": 1,
+        "segment": {
+          "byte_length": "100",
+          "digest": "0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d",
+          "object_type": "fixture.segment",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "terms": [
+          {
+            "coefficient": "-1",
+            "gap_id": "tail",
+            "schema_version": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockSegmentDuration",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "branch_id": "test-branch-2",
+        "segment": {
+          "schema_version": 1,
+          "digest": "0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d",
+          "object_type": "fixture.segment",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "constant_ns": "0",
+        "terms": [
+          {
+            "schema_version": 1,
+            "gap_id": "tail",
+            "coefficient": "1"
+          }
+        ]
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e435631010000001b0000006563686f2e636c6f636b2d7365676d656e742d6475726174696f6e0d000000746573742d6272616e63682d326f0000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0f000000666978747572652e7365676d656e741100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000000000000000000010000002f0000004e43563101000000130000006563686f2e636c6f636b2d6761702d7465726d040000007461696c0100000000000000",
+      "digest": "c4c5a5a74902c023bf84cb4c919664162ee615276cb64b65e8f8556b4f842613",
+      "ok": true,
+      "protobuf": "0801120d746573742d6272616e63682d321a4a080112200d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d1a0f666978747572652e7365676d656e74221173796e7468657469632d616472303033352864224a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d6164723030333528642800320a080112047461696c1802",
+      "value": {
+        "branch_id": "test-branch-2",
+        "constant_ns": "0",
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "schema_version": 1,
+        "segment": {
+          "byte_length": "100",
+          "digest": "0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d",
+          "object_type": "fixture.segment",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "terms": [
+          {
+            "coefficient": "1",
+            "gap_id": "tail",
+            "schema_version": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockTimeFact",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "role": 5,
+        "subject": {
+          "schema_version": 1,
+          "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+          "object_type": "fixture.capture",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "observer_id": "local",
+        "evidence": {
+          "schema_version": 1,
+          "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+          "object_type": "fixture.trace",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "unknown_reason": "completion proof pending"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000140000006563686f2e636c6f636b2d74696d652d66616374050000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000004040404040404040404040404040404040404040404040404040404040404040f000000666978747572652e636170747572651100000073796e7468657469632d616472303033356400000000000000050000006c6f63616c6d0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000005050505050505050505050505050505050505050505050505050505050505050d000000666978747572652e74726163651100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d616472303033356400000000000000000900000018000000636f6d706c6574696f6e2070726f6f662070656e64696e67",
+      "digest": "b084701123f01a12d46aae601a19e4adfb9cf096da529a1b7c950fbcbc4040e6",
+      "ok": true,
+      "protobuf": "080110051a4a0801122004040404040404040404040404040404040404040404040404040404040404041a0f666978747572652e63617074757265221173796e7468657469632d61647230303335286422056c6f63616c2a480801122005050505050505050505050505050505050505050505050505050505050505051a0d666978747572652e7472616365221173796e7468657469632d616472303033352864324a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d6164723030333528644a18636f6d706c6574696f6e2070726f6f662070656e64696e67",
+      "value": {
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "evidence": {
+          "byte_length": "100",
+          "digest": "0505050505050505050505050505050505050505050505050505050505050505",
+          "object_type": "fixture.trace",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "observer_id": "local",
+        "role": 5,
+        "schema_version": 1,
+        "subject": {
+          "byte_length": "100",
+          "digest": "0404040404040404040404040404040404040404040404040404040404040404",
+          "object_type": "fixture.capture",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "unknown_reason": "completion proof pending"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockReading",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "scale": 2,
+        "source": {
+          "schema_version": 1,
+          "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+          "object_type": "fixture.clock-source",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "epoch": "mono-A",
+        "boot_id": "A",
+        "instance_id": "core-A",
+        "lower_calendar_ns": "-9223372036854775808",
+        "upper_calendar_ns": "9223372036854775807"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000120000006563686f2e636c6f636b2d72656164696e6702000000740000004e435631010000000f0000006563686f2e6f626a6563742d726566200000001e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e14000000666978747572652e636c6f636b2d736f757263651100000073796e7468657469632d616472303033356400000000000000060000006d6f6e6f2d410101000000410106000000636f72652d41000001000000000000008001ffffffffffffff7f",
+      "digest": "918f87a035d7ca8244ed076dd834199dd48541c9a7e5e0df45531d37b84662f7",
+      "ok": true,
+      "protobuf": "080110021a4f080112201e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1a14666978747572652e636c6f636b2d736f75726365221173796e7468657469632d61647230303335286422066d6f6e6f2d412a01413206636f72652d4148ffffffffffffffffff0150feffffffffffffffff01",
+      "value": {
+        "boot_id": "A",
+        "epoch": "mono-A",
+        "instance_id": "core-A",
+        "lower_calendar_ns": "-9223372036854775808",
+        "scale": 2,
+        "schema_version": 1,
+        "source": {
+          "byte_length": "100",
+          "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+          "object_type": "fixture.clock-source",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "upper_calendar_ns": "9223372036854775807"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockReading",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "scale": 3,
+        "source": {
+          "schema_version": 1,
+          "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+          "object_type": "fixture.clock-source",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "epoch": "mono-A",
+        "boot_id": "A",
+        "instance_id": "core-A",
+        "lower_ns": "18446744073709551615"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000120000006563686f2e636c6f636b2d72656164696e6703000000740000004e435631010000000f0000006563686f2e6f626a6563742d726566200000001e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e14000000666978747572652e636c6f636b2d736f757263651100000073796e7468657469632d616472303033356400000000000000060000006d6f6e6f2d410101000000410106000000636f72652d4101ffffffffffffffff000000",
+      "digest": "d72be0e34200754478c482a6fc72f6aa86060239f79b0ca3b5ff7dcf5205074c",
+      "ok": true,
+      "protobuf": "080110031a4f080112201e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1a14666978747572652e636c6f636b2d736f75726365221173796e7468657469632d61647230303335286422066d6f6e6f2d412a01413206636f72652d4138ffffffffffffffffff01",
+      "value": {
+        "boot_id": "A",
+        "epoch": "mono-A",
+        "instance_id": "core-A",
+        "lower_ns": "18446744073709551615",
+        "scale": 3,
+        "schema_version": 1,
+        "source": {
+          "byte_length": "100",
+          "digest": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+          "object_type": "fixture.clock-source",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        }
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockGapBound",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "branch_id": "test-branch-0",
+        "gap_id": "tail",
+        "evidence": {
+          "schema_version": 1,
+          "digest": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+          "object_type": "fixture.gap-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000140000006563686f2e636c6f636b2d6761702d626f756e640d000000746573742d6272616e63682d30040000007461696c0000710000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c11000000666978747572652e6761702d70726f6f661100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d61647230303335640000000000000000",
+      "digest": "a122e7bf0dbc888c85926a17fa2c67544ea047669727079913988c2bcf1df985",
+      "ok": true,
+      "protobuf": "0801120d746573742d6272616e63682d301a047461696c324c080112200c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c1a11666978747572652e6761702d70726f6f66221173796e7468657469632d6164723030333528643a4a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864",
+      "value": {
+        "branch_id": "test-branch-0",
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "evidence": {
+          "byte_length": "100",
+          "digest": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+          "object_type": "fixture.gap-proof",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "gap_id": "tail",
+        "schema_version": 1
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockGapBound",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "branch_id": "test-branch-0",
+        "gap_id": "tail",
+        "evidence": {
+          "schema_version": 1,
+          "digest": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+          "object_type": "fixture.gap-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "lower_ns": "0"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000140000006563686f2e636c6f636b2d6761702d626f756e640d000000746573742d6272616e63682d30040000007461696c01000000000000000000710000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c11000000666978747572652e6761702d70726f6f661100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d61647230303335640000000000000000",
+      "digest": "4496bc75f50d27f2a0915781d5cf41351b1c226c146f929204a2182a63fa9dd3",
+      "ok": true,
+      "protobuf": "0801120d746573742d6272616e63682d301a047461696c2000324c080112200c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c1a11666978747572652e6761702d70726f6f66221173796e7468657469632d6164723030333528643a4a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864",
+      "value": {
+        "branch_id": "test-branch-0",
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "evidence": {
+          "byte_length": "100",
+          "digest": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+          "object_type": "fixture.gap-proof",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "gap_id": "tail",
+        "lower_ns": "0",
+        "schema_version": 1
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockGapBound",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "branch_id": "test-branch-0",
+        "gap_id": "tail",
+        "lower_ns": "0",
+        "upper_ns": "0",
+        "evidence": {
+          "schema_version": 1,
+          "digest": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+          "object_type": "fixture.gap-proof",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        }
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000140000006563686f2e636c6f636b2d6761702d626f756e640d000000746573742d6272616e63682d30040000007461696c010000000000000000010000000000000000710000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c11000000666978747572652e6761702d70726f6f661100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d61647230303335640000000000000000",
+      "digest": "4a9090a68659f773776ac9fe78794230149df38ce7cf082794fe84b500cd96ea",
+      "ok": true,
+      "protobuf": "0801120d746573742d6272616e63682d301a047461696c20002800324c080112200c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c1a11666978747572652e6761702d70726f6f66221173796e7468657469632d6164723030333528643a4a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d616472303033352864",
+      "value": {
+        "branch_id": "test-branch-0",
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "evidence": {
+          "byte_length": "100",
+          "digest": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+          "object_type": "fixture.gap-proof",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "gap_id": "tail",
+        "lower_ns": "0",
+        "schema_version": 1,
+        "upper_ns": "0"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockSegmentDuration",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "branch_id": "test-branch-0",
+        "segment": {
+          "schema_version": 1,
+          "digest": "0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e",
+          "object_type": "fixture.segment",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "effective_h": {
+          "schema_version": 1,
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "byte_length": "100"
+        },
+        "constant_ns": "5",
+        "terms": [
+          {
+            "schema_version": 1,
+            "gap_id": "tail",
+            "coefficient": "-1"
+          }
+        ]
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e435631010000001b0000006563686f2e636c6f636b2d7365676d656e742d6475726174696f6e0d000000746573742d6272616e63682d306f0000004e435631010000000f0000006563686f2e6f626a6563742d726566200000000e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0f000000666978747572652e7365676d656e741100000073796e7468657469632d6164723030333564000000000000006f0000004e435631010000000f0000006563686f2e6f626a6563742d7265662000000002020202020202020202020202020202020202020202020202020202020202020f000000666978747572652e686973746f72791100000073796e7468657469632d6164723030333564000000000000000500000000000000010000002f0000004e43563101000000130000006563686f2e636c6f636b2d6761702d7465726d040000007461696cffffffffffffffff",
+      "digest": "9c7808a06d5d3acb10791da4c9d12cbb9427554196611408e106025ed1fd464a",
+      "ok": true,
+      "protobuf": "0801120d746573742d6272616e63682d301a4a080112200e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e1a0f666978747572652e7365676d656e74221173796e7468657469632d616472303033352864224a0801122002020202020202020202020202020202020202020202020202020202020202021a0f666978747572652e686973746f7279221173796e7468657469632d6164723030333528642805320a080112047461696c1801",
+      "value": {
+        "branch_id": "test-branch-0",
+        "constant_ns": "5",
+        "effective_h": {
+          "byte_length": "100",
+          "digest": "0202020202020202020202020202020202020202020202020202020202020202",
+          "object_type": "fixture.history",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "schema_version": 1,
+        "segment": {
+          "byte_length": "100",
+          "digest": "0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e",
+          "object_type": "fixture.segment",
+          "resource_version": "synthetic-adr0035",
+          "schema_version": 1
+        },
+        "terms": [
+          {
+            "coefficient": "-1",
+            "gap_id": "tail",
+            "schema_version": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockElapsedRange",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "lower_ns": "18446744073709551612",
+        "upper_ns": "18446744073709551615"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000180000006563686f2e636c6f636b2d656c61707365642d72616e6765fcffffffffffffffffffffffffffffff00",
+      "digest": "deed444e9f8a7e6bb53bd7c53e98c9ebf6e022768ac5a6c3523123b642b83ddf",
+      "ok": true,
+      "protobuf": "080110fcffffffffffffffff0118ffffffffffffffffff01",
+      "value": {
+        "lower_ns": "18446744073709551612",
+        "schema_version": 1,
+        "upper_ns": "18446744073709551615"
+      }
+    }
+  },
+  {
+    "request": {
+      "name": "ClockElapsedRange",
+      "op": "encode",
+      "value": {
+        "schema_version": 1,
+        "lower_ns": "3",
+        "upper_ns": "10",
+        "nominal_ns": "9"
+      },
+      "limits": {
+        "max_bytes": 1048576,
+        "max_items": 4096,
+        "max_depth": 32
+      }
+    },
+    "expected": {
+      "canonical": "4e43563101000000180000006563686f2e636c6f636b2d656c61707365642d72616e676503000000000000000a00000000000000010900000000000000",
+      "digest": "88840d7d282d7fc37342d006b8038023a2ecf8c7037e020c3b4a47672bc19e96",
+      "ok": true,
+      "protobuf": "08011003180a2009",
+      "value": {
+        "lower_ns": "3",
+        "nominal_ns": "9",
+        "schema_version": 1,
+        "upper_ns": "10"
+      }
+    }
   }
 ]

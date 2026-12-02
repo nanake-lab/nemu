@@ -1,4 +1,5 @@
 // Generated runtime template. No clocks, stores or authority writes.
+import { clockError } from './clock_evidence.js';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { schema, type MessageMap } from './schema.js';
@@ -213,6 +214,10 @@ export function normalize(
       (out[key] as number) >= Math.abs(out[signed] as number),
       'absolute evidence below signed magnitude',
     );
+  if (m.file === 'clock_evidence.proto') {
+    const problem = clockError(name, out);
+    if (problem) throw new Error(problem);
+  }
   return out;
 }
 

@@ -1,0 +1,146 @@
+syntax = "proto3";
+package nemu.echo.v1;
+import "base.proto";
+
+// DESIGN-CLOCK-01 §§4–6. Source resources fix the scale, origin, resolution,
+// suspend behaviour and error model. UTC labels alone do not provide a mapping.
+enum ClockScale { CLOCK_SCALE_UNSPECIFIED = 0; CLOCK_MONOTONIC = 1; CLOCK_CALENDAR = 2; CLOCK_PROCESS = 3; }
+enum ClockFactRole { CLOCK_ROLE_UNSPECIFIED = 0; CLOCK_OCCURRED = 1; CLOCK_OBSERVED = 2; CLOCK_RECEIVED = 3; CLOCK_PROCESS_CAPTURE = 4; CLOCK_COMPLETION_OBSERVED = 5; CLOCK_CREDENTIAL_BOUNDARY = 6; }
+enum ClockCoverageKind { CLOCK_COVERAGE_UNSPECIFIED = 0; CLOCK_RUNNING = 1; CLOCK_STOPPED = 2; CLOCK_UNKNOWN_COVERAGE = 3; }
+enum ClockRecoveryMethod { CLOCK_METHOD_UNSPECIFIED = 0; CLOCK_SAME_EPOCH = 1; CLOCK_MAPPED = 2; }
+
+// @message echo.clock-reading | DESIGN-CLOCK-01 §4.1–4.2; U2
+message ClockReading {
+  // Inclusive integer bounds; one side may be absent. See ClockTimeFact for wholly unknown.
+  // @rules {"discriminator":"scale","common":["source","epoch","boot_id","instance_id"],"cases":{"1":{"optional":["lower_ns","upper_ns"]},"2":{"optional":["lower_calendar_ns","upper_calendar_ns"]},"3":{"optional":["lower_ns","upper_ns"]}}}
+  optional uint32 schema_version = 1; // required
+  optional ClockScale scale = 2; // required
+  optional ObjectRef source = 3; // required
+  optional string epoch = 4; // required,nonempty
+  optional string boot_id = 5; // optional,nonempty
+  optional string instance_id = 6; // optional,nonempty
+  optional uint64 lower_ns = 7; // optional
+  optional uint64 upper_ns = 8; // optional
+  optional sint64 lower_calendar_ns = 9; // optional
+  optional sint64 upper_calendar_ns = 10; // optional
+}
+
+// @message echo.clock-time-fact | DESIGN-CLOCK-01 §§4.2,5.2,9; U3
+message ClockTimeFact {
+  optional uint32 schema_version = 1; // required
+  optional ClockFactRole role = 2; // required
+  optional ObjectRef subject = 3; // required
+  optional string observer_id = 4; // required,nonempty
+  optional ObjectRef evidence = 5; // required
+  optional ObjectRef effective_h = 6; // required
+  optional ObjectRef corrects = 7; // optional
+  oneof location { // required
+    ClockReading reading = 8; // optional
+    string unknown_reason = 9; // optional,nonempty
+  }
+}
+
+// @message echo.clock-checkpoint | DESIGN-CLOCK-01 §5.1; U1–U3
+message ClockCheckpoint {
+  // The committed manifest binds H/x/R/theta/L/Q/U, pending actions and consumption.
+  // The evidence prefix includes open run boundaries and pending completion observations.
+  optional uint32 schema_version = 1; // required
+  optional string store_id = 2; // required,nonempty
+  optional string branch_id = 3; // required,nonempty
+  optional LineageHeaderV2 lineage = 4; // required
+  optional string commit_id = 5; // required,nonempty
+  optional ObjectRef committed_manifest = 6; // required
+  optional ObjectRef durable_ingress_frontier = 7; // required
+  optional ObjectRef evidence_h = 8; // required
+  optional uint64 process_anchor_ns = 9; // required
+  optional ClockTimeFact anchor_sample = 10; // required
+}
+
+// @message echo.clock-elapsed-range | DESIGN-CLOCK-01 §5.3; U1–U2
+message ClockElapsedRange {
+  optional uint32 schema_version = 1; // required
+  optional uint64 lower_ns = 2; // required
+  optional uint64 upper_ns = 3; // required
+  optional uint64 nominal_ns = 4; // optional
+}
+
+// @message echo.clock-mapped-endpoints | DESIGN-CLOCK-01 §§4.2–4.3
+message ClockMappedEndpoints {
+  // On one continuous signed-ns scale. Each versioned transform binds source
+  // and target epochs, valid window, offset/rate and propagated error model.
+  optional uint32 schema_version = 1; // required
+  optional ObjectRef target_source = 2; // required
+  optional string target_epoch = 3; // required,nonempty
+  optional ObjectRef start_transform = 4; // required
+  optional sint64 start_lower_ns = 5; // required
+  optional sint64 start_upper_ns = 6; // required
+  optional ObjectRef end_transform = 7; // required
+  optional sint64 end_lower_ns = 8; // required
+  optional sint64 end_upper_ns = 9; // required
+}
+
+// @message echo.clock-recovery-evidence | DESIGN-CLOCK-01 §§4.3,5.3,8
+message ClockRecoveryEvidence {
+  // Proof binds both observations, calibrated uncertainty and suspend policy.
+  // Mapped mode also resolves a versioned mapping covering both endpoints.
+  // @rules {"discriminator":"method","common":["checkpoint","start","end","elapsed","proof","effective_h"],"cases":{"1":{},"2":{"required":["mapping"]}}}
+  optional uint32 schema_version = 1; // required
+  optional ClockRecoveryMethod method = 2; // required
+  optional ObjectRef checkpoint = 3; // required
+  optional ClockTimeFact start = 4; // required
+  optional ClockTimeFact end = 5; // required
+  optional ClockElapsedRange elapsed = 6; // required
+  optional ObjectRef proof = 7; // required
+  optional ClockMappedEndpoints mapping = 8; // optional
+  optional ObjectRef effective_h = 9; // required
+}
+
+// @message echo.clock-coverage | DESIGN-CLOCK-01 §§4.3,6.1–6.4
+message ClockCoverage {
+  // Half-open intervals on a resolved process axis. Only authenticated run
+  // proofs contribute their union. A clock mapping cannot serve as a run proof.
+  // @rules {"common":["branch_id","process_epoch","start_ns","end_ns","proof","effective_h"],"cases":{"1":{"required":["boot_id","instance_id"]},"2":{},"3":{"required":["gap_id"]}}}
+  optional uint32 schema_version = 1; // required
+  optional ClockCoverageKind kind = 2; // required
+  optional string branch_id = 3; // required,nonempty
+  optional string process_epoch = 4; // required,nonempty
+  optional uint64 start_ns = 5; // required
+  optional uint64 end_ns = 6; // required
+  optional ObjectRef proof = 7; // required
+  optional ObjectRef effective_h = 8; // required
+  optional string boot_id = 9; // optional,nonempty
+  optional string instance_id = 10; // optional,nonempty
+  optional string gap_id = 11; // optional,nonempty
+}
+
+// @message echo.clock-gap-bound | MATH-RANGE-C-01 §4; DESIGN-CLOCK-01 §6.4
+message ClockGapBound {
+  // Stable within the branch through subsequent refinements. No guessed upper limit.
+  optional uint32 schema_version = 1; // required
+  optional string branch_id = 2; // required,nonempty
+  optional string gap_id = 3; // required,nonempty
+  optional uint64 lower_ns = 4; // optional
+  optional uint64 upper_ns = 5; // optional
+  optional ObjectRef evidence = 6; // required
+  optional ObjectRef effective_h = 7; // required
+  optional ObjectRef corrects = 8; // optional
+}
+
+// @message echo.clock-gap-term | MATH-RANGE-C-01 §4 eqs. 3–4
+message ClockGapTerm {
+  optional uint32 schema_version = 1; // required
+  optional string gap_id = 2; // required,nonempty
+  optional sint64 coefficient = 3; // required
+}
+
+// @message echo.clock-segment-duration | MATH-RANGE-C-01 §4; U4 option B, candidate A
+message ClockSegmentDuration {
+  // constant_ns + sum(coefficient * shared gap). Evidence at this prefix
+  // supplies the feasible bounds. Never treat per-segment marginals as independent.
+  optional uint32 schema_version = 1; // required
+  optional string branch_id = 2; // required,nonempty
+  optional ObjectRef segment = 3; // required
+  optional ObjectRef effective_h = 4; // required
+  optional uint64 constant_ns = 5; // required
+  repeated ClockGapTerm terms = 6; // required,set=gap_id
+}

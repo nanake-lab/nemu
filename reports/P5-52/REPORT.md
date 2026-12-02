@@ -1,3 +1,31 @@
+# P5-52　重档 · 时钟与可信恢复契约（2/3）
+
+本部分定义了核心怎样记录时间采样、证明两次采样相隔多久，并区分运行、停止和未知。
+在合成契约测试中，关机一周后重启和连续开机空闲一周都经过 604,800 秒。前者的已证运行时长为 0，后者为 604,800 秒。
+请交叉审查时钟契约，并确认 ADR 0054 和 V2-199。本部分在草稿 PR #281 交付。[设计决定](../../docs/adr/0054-clock-evidence.md) · [规格与验收追踪](../../docs/traceability/P5-52.md)
+
+## 契约及实测结果
+
+| 检查 | 本机结果 |
+| --- | --- |
+| 域、采样与恢复 | 新增 10 种消息。Rust 从规范字节解出 checkpoint 和两端采样，用当前证据前缀和独立的合成来源核验恢复。替换 checkpoint 分支、证据前缀、终点观察者或移除受信来源均被拒绝。跨 boot 的合法样例通过显式映射恢复。同域的连续运行另有实例级凭据。[IDL](../../core/contracts/clock_evidence.proto) · [恢复与反例](../../core/crates/core-types/tests/clock_evidence.rs) |
+| U1 与 U4 乙候选 A | 有可信名义值时使用名义值，仅给闭区间时对 Φ 取向下整数中点，覆盖接近 u64 上限的区间。共享缺口夹具从同一分支、同一历史前缀解出两段，在 u 取 1 至 4 的每个整数纳秒时分别得到 u 和 5−u。 |
+| SYS21 与黄金向量 | `pnpm test:core-contracts` 通过。Rust、Python、TypeScript 各 23,557 项，其中合法 5,346 项、拒绝 18,211 项；官方 Protobuf 通过 960 项。新增长期冻结的合法向量 39 项、非法 54 项。既有 65 个核状态前缀经两种编码、两种非 Rust 语言往返后，260 份恢复及续算通过。 |
+| 终端入口（I02） | 在首块和完整对象入口提交 10 种内部类型，声明、长度、摘要和规范字节均匹配。三个实现共拒收 60/60 次，合法终端对象的正对照接受 6/6 次。另保留 513 次新时钟向量探针的逐请求输入、响应与期望。[验收入口](../../core/contracts/verify.py) |
+| 兼容与生成 | `python core/contracts/generate.py --check` 报告 0 个过期文件。`python core/contracts/check_compat.py --ref origin/main` 报告 0 项违规，265 个消息（其中 48 个 superseded）、97 个枚举。现有 `p5-49/` 的 17 份 IDL 和四组黄金前缀与起点 main 一致，沿用该基线。原有合法 921、非法 1,403、入口 63、Unicode 18 个向量全部保留。[基线说明](../../core/contracts/baselines/README.md) |
+| 工程检查 | `core-types` 全包测试、全部 targets 的 Clippy（警告视为错误）、工作区 Rust 格式检查通过。Node lint、typecheck、628 个根单测和命名管道传输测试通过。契约 Ruff、严格 mypy（23 个文件）、pytest（14 项）通过。首次 mypy 报 3 处夹具字典类型错误，补上类型标注后复验通过，原始失败日志随证据保留。 |
+
+基线与交付前普通 fetch 均为 `817e89ef287e7c7f9dbd1bd11a2f4502fc6c6894`，代码验收提交为 `9768cfa69159e8e03238149b1029a5f06ceb2fe2`。核对当时全部 9 个开放 PR，#279、#282 分别使用 V2-197、V2-198，ADR 0054 与 V2-199 由本部分使用。model-adapter 目录内的 5 个变更文件已逐一与仓库生成器输出比对；与 #242 的 30 个变更文件交集为空。依赖清单未新增条目。
+
+私有证据路径为 `P5-52/SYS21/clock-9768cfa6.zip`，SHA-256 为 `fc60de07e6cf8d009b6c946ccc9366779467c985fe9aa75fe56c6cd1a8b5906c`。归档包含逐请求记录、官方 Protobuf 产物、恢复检查的原始状态、失败及复验日志和逐文件哈希，已从证据提交 `5430f970e2c048af450e4ae2b414e83ed0942077` 读回并逐字节核对。[原始证据](https://github.com/nanake-lab/nemu-evidence/blob/5430f970e2c048af450e4ae2b414e83ed0942077/P5-52/SYS21/clock-9768cfa6.zip)
+
+## 验证边界与后继
+
+- 本机出现其他编译负载。全 Rust 工作区 Clippy 与测试（含 core-store）、Node 契约包覆盖率与构建、四个 Python 消费项目的整套检查在本机为 `not_run`。仓库现行范围脚本已选中托管 Ubuntu 的对应作业，CI 结论留待审查时核对。[PR 检查](https://github.com/nanake-lab/nemu/pull/281/checks)
+- 一周场景使用合成采样、映射和生命周期凭据。真实 Windows 关机重启、空闲一周、运行时恢复及 R/θ 不变性的产品级 SYS23、AC2-05 为 `not_run`，由 P5-53 接线验收。规律与区间估计器归数值后继，P5-52 的处理/提交身份与原子发布归 3/3。[时钟设计与分工](../DESIGN-CLOCK-01/REPORT.md)
+
+---
+
 # P5-52　重档 · 初始根的 SYS21 契约验收（1/3）
 
 本次定义了新存储的第一份状态。排练从空历史开始，正式人生的诞生记录把照料者给的名字与签署的原版 genesis 一起记入首条历史。
